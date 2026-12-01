@@ -1,0 +1,15 @@
+{
+  "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-13524963.894947186%2C4660635.9571973095%2C-13524113.894947186%2C4661485.9571973095&bboxSR=3857&imageSR=3857&size=1280%2C1280&format=png&pixelType=U8&renderingRule=%7B%22rasterFunction%22%3A+%22NaturalColor%22%7D&f=image",
+  "bbox_3857": [
+    -13524963.894947186,
+    4660635.9571973095,
+    -13524113.894947186,
+    4661485.9571973095
+  ],
+  "source": "USGS, USDA, The National Map NAIP",
+  "size": [
+    1280,
+    1280
+  ],
+  "kullanim": "Otomatik arazi analizi için park örneği; görüntü dışarı gönderilmez"
+}

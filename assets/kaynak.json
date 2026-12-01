@@ -1,0 +1,13 @@
+{
+  "dino_ekibi.png": {
+    "kaynak": "Kullanıcının bu çalışma için gönderdiği dinozor görseli",
+    "kullanim": "Sticker hazırlama referansı olarak saklanır; toplu görsel arayüzde gösterilmez",
+    "duzenleme": "Kaynak dosya değiştirilmedi"
+  },
+  "dinolar": {
+    "kaynak": "Kullanıcının kaynak görselindeki beş karakter",
+    "duzenleme": "Yerleşik ImageGen ile her karakter için ayrı şeffaf arka plan çıkarma düzenlemesi",
+    "dosyalar": ["dinolar/mavi.png", "dinolar/yesil.png", "dinolar/mint.png", "dinolar/sari.png", "dinolar/mor.png"],
+    "prompt_kaydi": "dinolar/uretim_kaydi.json"
+  }
+}

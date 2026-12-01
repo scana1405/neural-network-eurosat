@@ -1,0 +1,45 @@
+{
+  "goruntu_sayisi": 27000,
+  "sinif_sayilari": {
+    "egitim": {
+      "AnnualCrop": 2400,
+      "Forest": 2400,
+      "HerbaceousVegetation": 2400,
+      "Highway": 2000,
+      "Industrial": 2000,
+      "Pasture": 1600,
+      "PermanentCrop": 2000,
+      "Residential": 2400,
+      "River": 2000,
+      "SeaLake": 2400
+    },
+    "dogrulama": {
+      "AnnualCrop": 300,
+      "Forest": 300,
+      "HerbaceousVegetation": 300,
+      "Highway": 250,
+      "Industrial": 250,
+      "Pasture": 200,
+      "PermanentCrop": 250,
+      "Residential": 300,
+      "River": 250,
+      "SeaLake": 300
+    },
+    "test": {
+      "AnnualCrop": 300,
+      "Forest": 300,
+      "HerbaceousVegetation": 300,
+      "Highway": 250,
+      "Industrial": 250,
+      "Pasture": 200,
+      "PermanentCrop": 250,
+      "Residential": 300,
+      "River": 250,
+      "SeaLake": 300
+    }
+  },
+  "ayni_dosya_yolu_cakismasi": 0,
+  "ayni_piksel_gruplari": [],
+  "bolmeler_arasi_ayni_piksel_gruplari": [],
+  "not": "Tam piksel eşitliği kontrol edildi. Yakın kopya ve coğrafi örtüşme analizi yapılmadı."
+}

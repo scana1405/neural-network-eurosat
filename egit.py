@@ -9,6 +9,9 @@ Kullanım:
 import argparse
 import csv
 import random
+import hashlib
+import json
+import platform
 
 import matplotlib
 
@@ -69,15 +72,19 @@ def main():
     p.add_argument("--grup", type=int, default=128, help="batch boyutu")
     p.add_argument("--ogrenme-orani", type=float, default=1e-3)
     p.add_argument("--sabir", type=int, default=10, help="early stopping sabrı")
+    p.add_argument("--cihaz", choices=("auto", "cpu", "cuda", "mps"), default="auto")
+    p.add_argument("--cikti", type=str, help="Varsayılan sonuçları ezmeden yeni deney klasörü")
     args = p.parse_args()
+    if min(args.epoch, args.grup, args.sabir) < 1 or args.ogrenme_orani <= 0:
+        p.error("Epoch, grup, sabır ve öğrenme oranı pozitif olmalıdır.")
 
     random.seed(veri.TOHUM)
     np.random.seed(veri.TOHUM)
     torch.manual_seed(veri.TOHUM)
 
     ayar = dict(DENEYLER[args.deney])
-    cihaz = cihaz_sec()
-    cikti_klasoru = veri.KOK / "sonuclar" / args.deney
+    cihaz = cihaz_sec(args.cihaz)
+    cikti_klasoru = veri.KOK / (args.cikti or f"sonuclar/{args.deney}")
     cikti_klasoru.mkdir(parents=True, exist_ok=True)
 
     print("Görüntüler yükleniyor...")
@@ -127,7 +134,8 @@ def main():
         if d_kayip < en_iyi_kayip:
             en_iyi_kayip, beklenen = d_kayip, 0
             torch.save(
-                {"agirliklar": model.state_dict(), "ayar": ayar, "istatistik": istatistik, "tur": tur},
+                {"agirliklar": model.state_dict(), "ayar": ayar, "istatistik": istatistik,
+                 "tur": tur, "siniflar": veri.siniflari_bul()},
                 cikti_klasoru / "en_iyi_model.pt",
             )
         else:
@@ -141,6 +149,13 @@ def main():
         yazici.writeheader()
         yazici.writerows(gecmis)
     grafik_ciz(gecmis, cikti_klasoru / "egitim_egrileri.png")
+    (cikti_klasoru / "deney_ayarlari.json").write_text(json.dumps({
+        "komut_ayarlari": vars(args), "model_ayarlari": ayar, "tohum": veri.TOHUM,
+        "cihaz": str(cihaz), "python": platform.python_version(), "torch": str(torch.__version__),
+        "bolme_sha256": hashlib.sha256(veri.BOLME_DOSYASI.read_bytes()).hexdigest(),
+        "egitim_sayisi": len(egitim_x), "dogrulama_sayisi": len(dogrulama_x),
+        "parametre_sayisi": parametre,
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
 
     en_iyi = min(gecmis, key=lambda s: s["dogrulama_kayip"])
     print(f"\nEn iyi model: epoch {en_iyi['tur']}, doğrulama doğruluğu %{100 * en_iyi['dogrulama_dogruluk']:.2f}")

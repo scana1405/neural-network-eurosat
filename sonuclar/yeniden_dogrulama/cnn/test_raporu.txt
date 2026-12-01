@@ -1,0 +1,18 @@
+Test doğruluğu: %97.15
+
+                      precision    recall  f1-score   support
+
+          AnnualCrop      0.954     0.970     0.962       300
+              Forest      0.977     0.993     0.985       300
+HerbaceousVegetation      0.948     0.977     0.962       300
+             Highway      0.963     0.940     0.951       250
+          Industrial      0.972     0.980     0.976       250
+             Pasture      0.980     0.975     0.977       200
+       PermanentCrop      0.979     0.932     0.955       250
+         Residential      0.987     0.993     0.990       300
+               River      0.967     0.952     0.960       250
+             SeaLake      0.990     0.990     0.990       300
+
+            accuracy                          0.971      2700
+           macro avg      0.972     0.970     0.971      2700
+        weighted avg      0.972     0.971     0.971      2700

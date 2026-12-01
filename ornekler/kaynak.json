@@ -1,0 +1,5 @@
+{
+  "uydu.jpg": "Residential/Residential_2914.jpg",
+  "veri_kaynagi": "EuroSAT RGB https://zenodo.org/records/7711810",
+  "maske": "Gerçek bir yol veya engel etiketi değildir; A* gösterimi için elle tanımlanmış dikdörtgen engeldir."
+}

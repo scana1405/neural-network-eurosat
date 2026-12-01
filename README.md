@@ -1,0 +1,128 @@
+# Dino Atlas: EuroSAT CNN ve otomatik yaya arazi analizi
+
+Şeker pembe masaüstü arayüzünde beş ayrı dinozor karakteri, görüntüden arazi tahmini ve A* yaya rotası bulunur. Program yol, sert zemin, çimen, açık toprak ve tarım alanlarını kullanabilir. Bina, su, ağaç ve belirsiz bölgeler otomatik kapatılır; engel çizmek zorunlu değildir.
+
+İki farklı model vardır:
+
+- **EuroSAT CNN:** Projedeki üç bloklu, 10 sınıflı ağ; 64×64 görüntünün tamamına tek sınıf verir. Sabit EuroSAT testinde %97,15 doğruluk yeniden doğrulanmıştır.
+- **Arazi segmentasyonu:** OpenEarthMap projesinin hazır U-Net EfficientNet-B4 scSE modeli; yüksek çözünürlüklü görüntüde her pikselin sınıfını tahmin eder. Bu modeli biz eğitmedik. EuroSAT doğruluğu bu modele veya rota doğruluğuna ait değildir.
+
+Başlangıçta 1280×1280 Phoenix hava fotoğrafı otomatik analiz edilir. Tam veri seti ve internet bağlantısı gösterim için gerekmez; model ağırlıkları pakette bulunur. İlk kurulum internet gerektirir. Ayrı dinozor stickerları `assets/dinolar/` içindedir; kaynak ve üretim kaydı korunmuştur.
+
+## Doğrulanan sonuç
+
+29 Kasım 2026 tarihinde resmî EuroSAT RGB arşivi indirilerek mevcut model ağırlıkları sabit 2.700 görüntülük test bölmesinde yeniden değerlendirildi. Dört sonuç da başlangıç deposundaki raporlarla iki ondalık basamakta eşleşti. Modeller yeniden eğitilmedi; ağırlıklar korundu.
+
+| Deney | Test doğruluğu | Doğru / 2700 | Makro F1 | Parametre | Kayıtlı eğitim süresi | Seçilen epoch |
+|---|---:|---:|---:|---:|---:|---:|
+| Basit MLP | %63,07 | 1703 | 0,6298 | 6.457.482 | 16 epoch | 6 |
+| Geliştirilmiş MLP | %74,67 | 2016 | 0,7394 | 6.459.274 | 127 epoch | 117 |
+| Öznitelik MLP | %93,93 | 2536 | 0,9360 | 120.202 | 33 epoch | 23 |
+| **CNN** | **%97,15** | **2623** | **0,9709** | **94.986** | **100 epoch** | **95** |
+
+Kanıtlar: `sonuclar/yeniden_dogrulama/ozet.json`, deney klasörlerindeki `tahminler.csv` ve `metrikler.json`. Model ve bölme dosyalarının SHA256 değerleri metriklere kaydedilir. 27.000 görüntüde dosya yolları ve birebir piksel eşitliği kontrol edildi; bölmeler arası çakışma bulunmadı. Yakın kopya veya coğrafi örtüşme kontrolü yapılmadı.
+
+## Kurulum
+
+Doğrulanan ortam Windows, Python 3.13 ve PyTorch 2.9.1 CPU sürümüdür. Komutları bu klasörde PowerShell ile çalıştırın. `python --version` çıktısında Python 3.13 bulunduğunu kontrol edin.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+`requirements-kilit.txt`, doğrulama ortamının bütün paket sürümlerini saklar; Windows CPU ortamında tam kopya için ikinci komutta bu dosya da kullanılabilir. CUDA ile eğitim için PyTorch'un resmî kurulum sayfasından donanıma uygun sürüm seçilir. Kod CUDA, Apple MPS ve CPU seçimini destekler; bu teslimde yalnızca CPU sınanmıştır.
+
+Linux ve macOS'ta Python 3.13 sanal ortamı kullanın; `.venv/Scripts/python.exe` yerine `.venv/bin/python` yazın. Masaüstü arayüzü Tk gerektirir; Linux'ta dağıtımın `python3-tk` paketi gerekebilir. Linux/macOS bu çalışmada sınanmadı.
+
+## Hocanın önünde hızlı gösterim
+
+Kurulumdan sonra `BASLAT.cmd` dosyasına çift tıklayın veya `.\.venv\Scripts\python.exe arayuz.py` çalıştırın. Sağ panel sığmazsa panelin üzerinde kaydırın. Ayrıntılı akış `SUNUM_KILAVUZU.txt` ve paketteki `Dino_Atlas_Gosterim_Kilavuzu.pdf` içindedir.
+
+1. **Şehir haritası:** Analiz hazır mesajını bekleyin. **Arazi** modelin sınıflarını, **Geçiş** yeşil geçilebilir ve kırmızı kapalı alanları gösterir. Başlangıç A=(430,160), B=(1170,790). **Rotayı keşfet** ile yaklaşık 1232,9 piksel rota üretilir. Elle eklenen engel sayısı sıfırdır.
+2. **Bina hedefi:** Aynı görüntüde A'yı koruyun, B x=600 ve B y=400 yazıp **Rotayı keşfet** seçin. Program bina tahmininden dolayı hedefi reddeder; düz çizgiyle engelden geçmez.
+3. **Park alanı:** Örnek menüsünden seçin, analizi bekleyin ve **Rotayı keşfet** seçin. Hazır A=(900,600), B=(1000,600) çimendedir. Yaklaşık 106,6 piksel rotanın tüm pikselleri çimen tahminidir.
+4. **Su kıyısı:** Hazır A=(1000,1000) geçilebilir yol, B=(700,100) su tahminidir. Hesaplama hedefi otomatik reddeder. **Engel çiz** kullanmayın; amaç görüntüden kapanmayı göstermektir.
+5. **Rastgele EuroSAT:** Düğmeye her basışta paketteki 200 özgün 64×64 EuroSAT test örneğinden rastgele biri gelir ve CNN sınıfını/softmax skorunu gösterir. Arka arkaya aynı fotoğraf seçilmez. Bu küçük görüntülerde rota üretilmez. Dosyadan görüntü açma kaldırılmıştır; rota için menüdeki şehir, park ve su örnekleri kullanılır.
+6. **Sonucu kaydet:** Son hesaplamayı `sonuclar/arayuz/` içine PNG ve JSON olarak yazar. Reddedilen hedef de kaydedilebilir. Sonraki kaydetme aynı dosyaları günceller. `sonuc.json`, model/görüntü özetini, geçiş kuralını, durumu, elle engel sayısını ve rota varsa uzunluk/maliyeti saklar.
+
+Haritaya tıklamak için **A noktası** veya **B noktası** seçin. Sol üst (0,0), x sağa, y aşağı artar; koordinatlar özgün görüntü pikselidir. Tıklanan noktanın tahmini ve geçiş kararı haritanın altında açıklanır. **Engel çiz**, **Ek engeli sil** ve **Ek kısıt** sadece otomatik sonuca ek kısıt koyar. Silme veya tamamen beyaz dış maske, otomatik kapalı bina/suyu açamaz. Örnek görüntüyü yeniden seçmek ek kısıtları sıfırlar.
+
+## Otomatik analizin yöntemi ve sınırları
+
+`arazi_analizi.py`, resmî OpenEarthMap RGB modelini 512 piksel parçalar ve örtüşmeli birleştirme ile çalıştırır. Model mimarisi ve RGB/255 dönüşümü resmî örnek defterine uygundur. Ağırlık SHA256 özeti yüklemede denetlenir; yalnızca güvenli ağırlık yükleme kullanılır. Aynı görüntü/model/sürüm sonucu yerel önbellekten okunabilir. Önceki elle yol çizilmiş Phoenix maskesi yeni arayüzde kullanılmaz.
+
+Geçiş maliyetleri: yol 1, diğer sert zemin 1,15, çimen 1,4, çıplak toprak 1,7, tarım 2 maliyetlidir. Modelin en yüksek sınıf skoru 0,50 altındaysa alan kapatılır; bina/su etrafına 2 piksel pay eklenir. Ağaç, bina, su ve belirsiz sınıf kapalıdır. Tarım/açık alan görsel olarak geçilebilir kabul edilse de özel mülk, çit, yamaç, kaldırım ve yasal erişim bilgisi yoktur. Görüntü tahmini hatalı olabilir; gerçek yaya navigasyonu değildir.
+
+A*, sekiz komşuluk ve engel köşesini kesmeden çalışır. Kenar maliyeti adım uzunluğu ile iki pikselin ortalama arazi maliyetinin çarpımıdır. En düşük arazi maliyetli rota seçilir; bunun geometrik olarak en kısa rota olması gerekmez. Mesafe piksel, arazi maliyeti ayrı birimsiz değerdir; metre veya seyahat süresi gösterilmez. Uç nokta kapalıysa ya da bağlantı yoksa rota üretilmez. Başarısız analizin ardından bütün alanı açık kabul eden bir geri dönüş yoktur.
+
+Görüntü girişi: EuroSAT için 64×64; segmentasyon için her kenarı 256–2048 piksel. Phoenix, Sacramento parkı ve Tempe su kıyısı [USGS/USDA NAIP hava fotoğraflarıdır](https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer); uydu veya EuroSAT test görüntüsü değildir. Kaynak URL/bbox bilgileri `ornekler/*_kaynak.json` dosyalarındadır.
+
+## Komut satırından gösterim
+
+```powershell
+.\.venv\Scripts\python.exe otomatik_demo.py
+.\.venv\Scripts\python.exe otomatik_demo.py --bitis 600 400 --cikti sonuclar/bina
+.\.venv\Scripts\python.exe otomatik_demo.py --goruntu ornekler/park_1280.png --baslangic 900 600 --bitis 1000 600 --cikti sonuclar/park
+.\.venv\Scripts\python.exe tahmin.py ornekler/cnn/Highway_2366.jpg
+```
+
+`otomatik_demo.py` arayüzle aynı `rota_hesapla` fonksiyonunu kullanır ve elle maske olmadan arazi/otomatik geçiş/rota panellerini üretir. Kanıtlar `sonuclar/otomatik_demo`, `otomatik_bina_engeli`, `otomatik_park`, `otomatik_su_engeli` klasörlerindedir. Yalnızca birkaç örneğin görsel kontrolü yapılmıştır; segmentasyon için yerel piksel etiketli doğruluk ölçümü yapılmamıştır.
+
+Eski `demo.py` ve `rota_goster.py`, verilen elle maskede en kısa yol karşılaştırmaları olarak korunmuştur. Bunlarda maske verilmezse açık ızgara kullanılır; otomatik analiz gösterimi için `otomatik_demo.py` kullanın.
+
+## Veri setini indirme ve test
+
+```powershell
+.\.venv\Scripts\python.exe hazirla_veri.py
+.\.venv\Scripts\python.exe degerlendir.py cnn --cikti sonuclar/yeni_test
+.\.venv\Scripts\python.exe dogrula.py --cikti sonuclar/yeni_dogrulama
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+İndirme yaklaşık 95 MB'dır. Zenodo'nun yayımladığı MD5 değeri `f46e308c4d50d4bf32fedad2d3d62f3b` doğrulanır. Veri `EuroSAT_RGB/<sinif>/*.jpg` biçiminde açılır. İstenirse `EUROSAT_VERI` ortam değişkeni başka veri klasörüne yönlendirir. `bolme.json` bütün modeller için aynı 21.600 eğitim / 2.700 doğrulama / 2.700 test örneğini korur.
+
+Test sonuçlarına göre model ayarı yapmayın; ayarları doğrulama bölmesinde seçin. Buradaki yeniden test mevcut raporların tekrarlanabilirlik kontrolüdür; yeni bir bağımsız test seti değildir.
+
+29 test başarılıdır. A* optimalitesi 150 ikili haritada, arazi maliyetli A* ise 40 haritada bağımsız NetworkX Dijkstra ile eşleşmiştir. Otomatik bina/su engeli, çimen geçişi, düşük skor, ek maskenin bina açamaması, köşe kesmeme ve kopuk haritada rota üretmeme sınanır. Gerçek görüntü kontrolleri, şehirde maskesiz rota ve bina reddi ile su fotoğrafındaki beş su noktasını içerir. Bunlar kapsamlı segmentasyon doğruluk testi değildir.
+
+## Yeniden eğitim
+
+```powershell
+.\.venv\Scripts\python.exe egit.py cnn --epoch 100 --cihaz auto --cikti sonuclar/cnn_yeni
+.\.venv\Scripts\python.exe egit.py sade --epoch 60 --cikti sonuclar/sade_yeni
+.\.venv\Scripts\python.exe egit.py gelismis --epoch 200 --cikti sonuclar/gelismis_yeni
+.\.venv\Scripts\python.exe egit.py oznitelik --epoch 60 --cikti sonuclar/oznitelik_yeni
+.\.venv\Scripts\python.exe degerlendir.py cnn --model sonuclar/cnn_yeni/en_iyi_model.pt --cikti sonuclar/cnn_yeni/test
+```
+
+Yeni eğitimde varsayılanlar Adam, öğrenme oranı 0,001, batch 128, tohum 42 ve erken durdurma sabrı 10'dur. Kayıp CrossEntropyLoss'tur. En iyi ağırlık doğrulama kaybına göre seçilir. CNN için weight decay 0,0001 ve rastgele yatay/dikey çevirme ile 90 derece yönelim artırması kullanılır. Yeni koşullar `deney_ayarlari.json` dosyasına kaydedilir. Başlangıç deposundaki özgün çalıştırma komutları ve ortam sürümleri kaydedilmediği için tarihî eğitimlerin bütün koşulları kesin olarak bilinmez; aynı doğruluğun her eğitimde oluşacağı garanti edilmez.
+
+`--cikti` mevcut sonuçların üzerine yazmamak için yeni klasör seçer. `--model` yeni eğitimin ağırlığını doğrudan değerlendirir. `grafik.py` başlangıç deney klasörlerindeki CSV'lerden karşılaştırma grafiklerini yeniden üretir.
+
+## Dosyalar
+
+| Dosya | Görev |
+|---|---|
+| `model.py`, `ozellik.py` | CNN/MLP mimarileri, normalizasyon, 332 öznitelik |
+| `veri.py`, `bolme.json`, `hazirla_veri.py` | Veri indirme, sabit bölme, yükleme |
+| `egit.py`, `grafik.py` | Eğitim, model kaydı ve eğitim grafikleri |
+| `cikarim.py`, `tahmin.py` | Veri klasörü olmadan model yükleme ve tek görüntü tahmini |
+| `degerlendir.py`, `dogrula.py` | Test raporu, CSV, matris ve veri denetimi |
+| `rota.py`, `arazi_analizi.py`, `otomatik_demo.py`, `arayuz.py` | Maliyetli A*, otomatik segmentasyon, CLI ve masaüstü gösterimi |
+| `sonuclar/` | Özgün eğitim kayıtları, ağırlıklar ve yeni doğrulama kanıtları |
+| `tests/` | Optimalite ve çıkarım kontrolleri |
+
+## Kaynak ve katkı
+
+Başlangıç kodu ve dört eğitilmiş model: [scana1405/neural-network-eurosat](https://github.com/scana1405/neural-network-eurosat), temel commit `7728f647bac8807f529e5c0444729631c6146a34`. CNN bu sürümde zaten mevcuttu. Bu teslimde yeniden değerlendirme, tek görüntü tahmini, CPU/CUDA/MPS seçimi, veri indirme/doğrulama, deney metadata kaydı, A* rota, yerel arayüz, testler ve kullanım belgeleri eklendi. Başlangıç deposunda lisans dosyası yoktur; kodun lisansına ilişkin yeni bir varsayım yapılmamıştır.
+
+- [EuroSAT resmî deposu](https://github.com/phelber/EuroSAT)
+- [EuroSAT RGB veri kaydı ve lisansı](https://zenodo.org/records/7711810)
+- Helber, Bischke, Dengel ve Borth (2019), *EuroSAT: A Novel Dataset and Deep Learning Benchmark for Land Use and Land Cover Classification*, DOI: [10.1109/JSTARS.2019.2918242](https://doi.org/10.1109/JSTARS.2019.2918242).
+- [PyTorch kurulum rehberi](https://pytorch.org/get-started/locally/)
+
+Otomatik arazi modülü için [OpenEarthMap resmî kod/model sayfası](https://open-earth-map.org/code.html) ve WACV 2023 OpenEarthMap çalışması kullanılmıştır. Özgün ağırlık adı, indirme kimliği, SHA256 ve örnek defteri `agirliklar/openearthmap/` içindedir. Bu hazır model projeye entegre edilmiştir; bizim eğitimimiz olarak sunulmaz. Eksik ağırlık için `python hazirla_analiz_modeli.py` resmî indirmeyi ve özeti denetler.
+
+Rastgele örnek havuzunda on sınıftan 20’şer görüntü vardır. Görüntüler başarıya göre seçilmemiştir; yanlış tahmin de görülebilir. Kaynak/test bölmesi ve her dosyanın SHA256 özeti `ornekler/eurosat_rastgele/kaynak.json` içindedir. Tam veri seti ve internet gerekmez.

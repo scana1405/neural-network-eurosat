@@ -1,0 +1,87 @@
+{
+  "model": "OpenEarthMap U-Net EfficientNet-B4 scSE",
+  "revision": "u-efficientnet-b4_s0_CELoss_pretrained.pth",
+  "model_sha256": "a10b97b4b0caeed02aa292e822e702d21f9b99aa0a3d1d759dba57e93cf5f3ea",
+  "goruntu_sha256": "ee21538b0bd7b822d9fe435e1cd61be13e1ec11744a1782e7f962e367169b037",
+  "surum": "oem-rgb-yaya-v1",
+  "boyut": [
+    1280,
+    1280
+  ],
+  "parca": 512,
+  "adim": 384,
+  "normalizasyon_ortalama": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "normalizasyon_sapma": [
+    255.0,
+    255.0,
+    255.0
+  ],
+  "onbellekten": true,
+  "kaynak": "https://open-earth-map.org/code.html",
+  "not": "Piksel düzeyinde tahmin ve tanımlı geçiş kuralları. Gerçek geçiş uygunluğu ve kalibre edilmiş güven değildir.",
+  "sinif_dagilimi": [
+    {
+      "sinif": "Çıplak toprak",
+      "piksel": 105813,
+      "yuzde": 6.45831298828125
+    },
+    {
+      "sinif": "Çimen / açık bitki örtüsü",
+      "piksel": 401155,
+      "yuzde": 24.48455810546875
+    },
+    {
+      "sinif": "Diğer sert zemin",
+      "piksel": 312200,
+      "yuzde": 19.05517578125
+    },
+    {
+      "sinif": "Yol",
+      "piksel": 129187,
+      "yuzde": 7.88494873046875
+    },
+    {
+      "sinif": "Ağaç",
+      "piksel": 56575,
+      "yuzde": 3.45306396484375
+    },
+    {
+      "sinif": "Su",
+      "piksel": 388625,
+      "yuzde": 23.71978759765625
+    },
+    {
+      "sinif": "Tarım alanı",
+      "piksel": 1479,
+      "yuzde": 0.09027099609375
+    },
+    {
+      "sinif": "Bina",
+      "piksel": 243366,
+      "yuzde": 14.8538818359375
+    }
+  ],
+  "gecis_kurali": "Yol, sert zemin ve uygun açık arazi",
+  "gecilebilir_yuzde": 50.7584228515625,
+  "elle_maske_kullanildi": false,
+  "baslangic": [
+    1000,
+    1000
+  ],
+  "bitis": [
+    700,
+    100
+  ],
+  "rota": [],
+  "maske_kaynagi": "Görüntüden otomatik model tahmini",
+  "elle_engel_pikseli": 0,
+  "dis_kisit_kullanildi": false,
+  "A_aciklama": "Yol tahmini; geçilebilir",
+  "B_aciklama": "Su tahmini; geçiş kapalı",
+  "durum": "nokta_kapali",
+  "aciklama": "B: Su tahmini; geçiş kapalı. Bu noktadan rota başlatılamaz veya bitirilemez."
+}

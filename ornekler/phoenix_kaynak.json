@@ -1,0 +1,18 @@
+{
+  "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-12476445.611165343%2C3954628.9822520213%2C-12475595.611165343%2C3955478.9822520213&bboxSR=3857&imageSR=3857&size=1280%2C1280&format=png&pixelType=U8&renderingRule=%7B%22rasterFunction%22%3A+%22NaturalColor%22%7D&f=image",
+  "bbox_3857": [
+    -12476445.611165343,
+    3954628.9822520213,
+    -12475595.611165343,
+    3955478.9822520213
+  ],
+  "source": "USGS, USDA, The National Map NAIP",
+  "size": [
+    1280,
+    1280
+  ],
+  "gorsel_turu": "Hava fotoğrafı; EuroSAT uydu verisi değildir",
+  "lisans": "Public domain orthoimagery; USGS/USDA atfı korunur",
+  "cnn_uygulandi": false,
+  "maske": "Görünen yol koridorlarının elle çizimi; tek yön ve trafik kuralları modellenmez"
+}

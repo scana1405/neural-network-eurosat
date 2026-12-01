@@ -1,0 +1,13 @@
+{
+  "ornekler": [
+    "Highway/Highway_2366.jpg",
+    "River/River_455.jpg",
+    "AnnualCrop/AnnualCrop_1658.jpg",
+    "Residential/Residential_655.jpg"
+  ],
+  "secim": "Anlaşılır arazi örüntüleri için görsel seçim; yeni başarı ölçümü değildir",
+  "boyut": [
+    64,
+    64
+  ]
+}

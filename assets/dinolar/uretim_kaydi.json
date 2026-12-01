@@ -1,0 +1,27 @@
+{
+  "mode": "Built-in ImageGen",
+  "source": "../dino_ekibi.png",
+  "use": "Beş ayrı şeffaf dinozor stickerı; arayüzün farklı bölgelerinde kullanılır",
+  "assets": [
+    {
+      "file": "mavi.png",
+      "prompt": "Use case: background-extraction. Edit target: the provided dinosaur sticker sheet. Extract ONLY the BLUE TRICERATOPS at the UPPER LEFT, with three horns and its long tail extending to the right. Remove the other four dinosaurs and remove the entire pale gray/off-white rectangular background. Preserve the selected dinosaur's original identity, exact pose and orientation, silhouette, facial expression, black hand-drawn outlines, pastel fill colors and white die-cut sticker border. Do not redesign, do not add texture, text or objects. Output exactly ONE isolated dinosaur sticker on a genuinely transparent background, tightly framed with a small transparent margin, fully visible including tail, horns, neck and feet. This asset will be a separate decoration in a pastel pink desktop interface."
+    },
+    {
+      "file": "yesil.png",
+      "prompt": "Use case: background-extraction. Edit target: the provided dinosaur sticker sheet. Extract ONLY the GREEN small upright TYRANNOSAURUS at the UPPER RIGHT, with light yellow belly and spikes along its back. Remove the other four dinosaurs and remove the entire pale gray/off-white rectangular background. Preserve the selected dinosaur's original identity, exact pose and orientation, silhouette, facial expression, black hand-drawn outlines, pastel fill colors and white die-cut sticker border. Do not redesign, do not add texture, text or objects. Output exactly ONE isolated dinosaur sticker on a genuinely transparent background, tightly framed with a small transparent margin, fully visible including tail, horns, neck and feet. This asset will be a separate decoration in a pastel pink desktop interface."
+    },
+    {
+      "file": "sari.png",
+      "prompt": "Use case: background-extraction. Edit target: the provided dinosaur sticker sheet. Extract ONLY the YELLOW ORANGE upright baby dinosaur in the CENTER, with pale yellow belly and tail curving up to the right. Remove the other four dinosaurs and remove the entire pale gray/off-white rectangular background. Preserve the selected dinosaur's original identity, exact pose and orientation, silhouette, facial expression, black hand-drawn outlines, pastel fill colors and white die-cut sticker border. Do not redesign, do not add texture, text or objects. Output exactly ONE isolated dinosaur sticker on a genuinely transparent background, tightly framed with a small transparent margin, fully visible including tail, horns, neck and feet. This asset will be a separate decoration in a pastel pink desktop interface."
+    },
+    {
+      "file": "mint.png",
+      "prompt": "Use case: background-extraction. Edit target: the provided dinosaur sticker sheet. Extract ONLY the MINT GREEN long-neck BRONTOSAURUS at the LOWER LEFT. Remove the other four dinosaurs and remove the entire pale gray/off-white rectangular background. Preserve the selected dinosaur's original identity, exact pose and orientation, silhouette, facial expression, black hand-drawn outlines, pastel fill colors and white die-cut sticker border. Do not redesign, do not add texture, text or objects. Output exactly ONE isolated dinosaur sticker on a genuinely transparent background, tightly framed with a small transparent margin, fully visible including tail, horns, neck and feet. This asset will be a separate decoration in a pastel pink desktop interface."
+    },
+    {
+      "file": "mor.png",
+      "prompt": "Use case: background-extraction. Edit target: the provided dinosaur sticker sheet. Extract ONLY the LILAC PURPLE STEGOSAURUS at the LOWER RIGHT, with purple plates along its back. Remove the other four dinosaurs and remove the entire pale gray/off-white rectangular background. Preserve the selected dinosaur's original identity, exact pose and orientation, silhouette, facial expression, black hand-drawn outlines, pastel fill colors and white die-cut sticker border. Do not redesign, do not add texture, text or objects. Output exactly ONE isolated dinosaur sticker on a genuinely transparent background, tightly framed with a small transparent margin, fully visible including tail, horns, neck and feet. This asset will be a separate decoration in a pastel pink desktop interface."
+    }
+  ]
+}

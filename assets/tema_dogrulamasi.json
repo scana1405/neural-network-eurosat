@@ -1,0 +1,18 @@
+{
+  "arayuz": "Dino Atlas",
+  "tasarim_becerisi": "UI UX Pro Max",
+  "yon": "Şeker pembe, yuvarlatılmış kartlar, arayüze dağıtılmış beş ayrı dinozor stickerı",
+  "dinolar_ayri_dosyalarda": true,
+  "tum_stickerlarda_seffaf_alfa": true,
+  "toplu_gorsel_arayuzde_yok": true,
+  "bes_sticker_ekranda_goruldu": true,
+  "metin_zemin_kontrasti": 10.38,
+  "ikincil_metin_hero_kontrasti": 4.92,
+  "beyaz_metin_ana_dugme_kontrasti": 5.87,
+  "en_boy_orani_korunur": true,
+  "kenar_bosluguna_tiklama_yok_sayilir": true,
+  "hesaplama_arka_planda": true,
+  "yerel_gorunum_dogrulandi": true,
+  "rota_dugmesi_tiklamasi_dogrulandi": true,
+  "sinir": "Kaydetme ve örnek menüsünün tüm seçenekleri bu UI oturumunda sınanmadı"
+}

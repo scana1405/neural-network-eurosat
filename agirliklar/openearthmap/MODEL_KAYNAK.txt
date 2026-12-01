@@ -1,0 +1,26 @@
+OpenEarthMap önceden eğitilmiş arazi segmentasyon modeli
+
+Kaynak proje: https://open-earth-map.org/
+Resmî kod ve demo bağlantısı: https://open-earth-map.org/code.html
+Notebook klasörü: https://drive.google.com/drive/folders/1hQNzryBg7Mx8JU3IBxXt82FhkCvT5ZOn
+Özgün dosya: u-efficientnet-b4_s0_CELoss_pretrained.pth
+Dosya kimliği: 1j6Os_c4RmiJlJd6EsPTGhJizVlfLeiZv
+SHA256: a10b97b4b0caeed02aa292e822e702d21f9b99aa0a3d1d759dba57e93cf5f3ea
+
+Mimari: U-Net, EfficientNet-B4 encoder, scSE decoder attention, 9 çıkış.
+Girdi: RGB / 255. Sınıflar: diğer, çıplak toprak, çimen/rangeland,
+geliştirilmiş alan/sert zemin, yol, ağaç, su, tarım alanı, bina.
+Kaynak notebook kaynak_demo.ipynb olarak korunmuştur.
+Bu projede ağırlıklar yeniden eğitilmemiştir.
+Sınıflardan yaya geçişi çıkaran politika ve A* entegrasyonu bu projede eklenmiştir.
+
+Kaynakça:
+Junshi Xia, Naoto Yokoya, Bruno Adriano, Clifford Broni-Bediako.
+OpenEarthMap A Benchmark Dataset for Global High Resolution Land Cover Mapping.
+IEEE CVF Winter Conference on Applications of Computer Vision, 2023.
+Makale: https://openaccess.thecvf.com/content/WACV2023/papers/Xia_OpenEarthMap_A_Benchmark_Dataset_for_Global_High-Resolution_Land_Cover_Mapping_WACV_2023_paper.pdf
+
+OpenEarthMap verisi ve kaynak materyallerinin kullanım koşulları kaynak projede
+korunur. Bu paket ders ve araştırma gösterimi için hazırlanmıştır.
+Yeni görüntülerde bir segmentasyon başarı oranı ölçülmemiştir. EuroSAT %97,15
+sonucu bu modelin veya yaya geçiş analizinin doğruluğu değildir.

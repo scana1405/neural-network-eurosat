@@ -1,0 +1,66 @@
+{
+  "model": "OpenEarthMap U-Net EfficientNet-B4 scSE",
+  "revision": "u-efficientnet-b4_s0_CELoss_pretrained.pth",
+  "model_sha256": "a10b97b4b0caeed02aa292e822e702d21f9b99aa0a3d1d759dba57e93cf5f3ea",
+  "goruntu_sha256": "3152bd47f807d021eebf5bedf8a4aa36e75f35c623eca3d2f419088633d59406",
+  "surum": "oem-rgb-yaya-v1",
+  "boyut": [
+    1280,
+    1280
+  ],
+  "parca": 512,
+  "adim": 384,
+  "normalizasyon_ortalama": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "normalizasyon_sapma": [
+    255.0,
+    255.0,
+    255.0
+  ],
+  "onbellekten": true,
+  "kaynak": "https://open-earth-map.org/code.html",
+  "not": "OpenEarthMap hazır U-Net modeli. EuroSAT CNN başarısından bağımsızdır. Farklı coğrafya ve çözünürlükte hata yapabilir.",
+  "sinif_dagilimi": [
+    {
+      "sinif": "Çıplak toprak",
+      "piksel": 1,
+      "yuzde": 6.103515625e-05
+    },
+    {
+      "sinif": "Çimen / açık bitki örtüsü",
+      "piksel": 194778,
+      "yuzde": 11.8883056640625
+    },
+    {
+      "sinif": "Diğer sert zemin",
+      "piksel": 228701,
+      "yuzde": 13.95880126953125
+    },
+    {
+      "sinif": "Yol",
+      "piksel": 159936,
+      "yuzde": 9.76171875
+    },
+    {
+      "sinif": "Ağaç",
+      "piksel": 507508,
+      "yuzde": 30.975830078125
+    },
+    {
+      "sinif": "Su",
+      "piksel": 146,
+      "yuzde": 0.0089111328125
+    },
+    {
+      "sinif": "Bina",
+      "piksel": 547330,
+      "yuzde": 33.4063720703125
+    }
+  ],
+  "gecis_kurali": "Yol, sert zemin ve uygun açık arazi",
+  "gecilebilir_yuzde": 29.28179931640625,
+  "elle_maske_kullanildi": false
+}

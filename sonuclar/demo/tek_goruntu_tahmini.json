@@ -1,0 +1,61 @@
+{
+  "goruntu": "uydu.jpg",
+  "orijinal_boyut": [
+    64,
+    64
+  ],
+  "yeniden_boyutlandirildi": false,
+  "tahminler": [
+    {
+      "sinif": "Residential",
+      "turkce": "Yerleşim",
+      "softmax_skoru": 0.9935426712036133
+    },
+    {
+      "sinif": "Highway",
+      "turkce": "Karayolu",
+      "softmax_skoru": 0.0051163481548428535
+    },
+    {
+      "sinif": "Industrial",
+      "turkce": "Sanayi",
+      "softmax_skoru": 0.0011033331975340843
+    },
+    {
+      "sinif": "River",
+      "turkce": "Nehir",
+      "softmax_skoru": 0.00012006306496914476
+    },
+    {
+      "sinif": "PermanentCrop",
+      "turkce": "Kalıcı tarım",
+      "softmax_skoru": 7.004124927334487e-05
+    },
+    {
+      "sinif": "HerbaceousVegetation",
+      "turkce": "Otsu bitki örtüsü",
+      "softmax_skoru": 4.554481711238623e-05
+    },
+    {
+      "sinif": "Pasture",
+      "turkce": "Mera",
+      "softmax_skoru": 1.917171857712674e-06
+    },
+    {
+      "sinif": "SeaLake",
+      "turkce": "Deniz ve göl",
+      "softmax_skoru": 6.369972549435943e-09
+    },
+    {
+      "sinif": "Forest",
+      "turkce": "Orman",
+      "softmax_skoru": 2.628504636170703e-10
+    },
+    {
+      "sinif": "AnnualCrop",
+      "turkce": "Yıllık tarım",
+      "softmax_skoru": 6.323180173906096e-11
+    }
+  ],
+  "not": "Softmax skoru kalibre edilmiş güven veya doğruluk oranı değildir."
+}

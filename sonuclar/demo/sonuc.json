@@ -1,0 +1,346 @@
+{
+  "goruntu": "uydu.jpg",
+  "maske": "gecis_maskesi.png",
+  "maske_kaynagi": "Kullanıcı girdisi",
+  "baslangic": [
+    5,
+    8
+  ],
+  "bitis": [
+    58,
+    55
+  ],
+  "komsuluk": 8,
+  "rota_uzunlugu_piksel": 81.254833995939,
+  "rota": [
+    [
+      5,
+      8
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      8,
+      11
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      12,
+      15
+    ],
+    [
+      13,
+      16
+    ],
+    [
+      14,
+      17
+    ],
+    [
+      15,
+      18
+    ],
+    [
+      16,
+      19
+    ],
+    [
+      17,
+      20
+    ],
+    [
+      18,
+      21
+    ],
+    [
+      19,
+      22
+    ],
+    [
+      19,
+      23
+    ],
+    [
+      19,
+      24
+    ],
+    [
+      19,
+      25
+    ],
+    [
+      19,
+      26
+    ],
+    [
+      19,
+      27
+    ],
+    [
+      19,
+      28
+    ],
+    [
+      19,
+      29
+    ],
+    [
+      19,
+      30
+    ],
+    [
+      19,
+      31
+    ],
+    [
+      19,
+      32
+    ],
+    [
+      19,
+      33
+    ],
+    [
+      19,
+      34
+    ],
+    [
+      19,
+      35
+    ],
+    [
+      20,
+      36
+    ],
+    [
+      21,
+      37
+    ],
+    [
+      22,
+      38
+    ],
+    [
+      23,
+      39
+    ],
+    [
+      24,
+      40
+    ],
+    [
+      25,
+      41
+    ],
+    [
+      26,
+      42
+    ],
+    [
+      27,
+      43
+    ],
+    [
+      28,
+      44
+    ],
+    [
+      28,
+      45
+    ],
+    [
+      28,
+      46
+    ],
+    [
+      29,
+      47
+    ],
+    [
+      30,
+      48
+    ],
+    [
+      31,
+      49
+    ],
+    [
+      32,
+      50
+    ],
+    [
+      33,
+      51
+    ],
+    [
+      34,
+      52
+    ],
+    [
+      35,
+      53
+    ],
+    [
+      36,
+      54
+    ],
+    [
+      37,
+      54
+    ],
+    [
+      38,
+      54
+    ],
+    [
+      39,
+      54
+    ],
+    [
+      40,
+      54
+    ],
+    [
+      41,
+      54
+    ],
+    [
+      42,
+      54
+    ],
+    [
+      43,
+      54
+    ],
+    [
+      44,
+      54
+    ],
+    [
+      45,
+      54
+    ],
+    [
+      46,
+      54
+    ],
+    [
+      47,
+      54
+    ],
+    [
+      48,
+      54
+    ],
+    [
+      49,
+      54
+    ],
+    [
+      50,
+      54
+    ],
+    [
+      51,
+      54
+    ],
+    [
+      52,
+      54
+    ],
+    [
+      53,
+      54
+    ],
+    [
+      54,
+      54
+    ],
+    [
+      55,
+      54
+    ],
+    [
+      56,
+      54
+    ],
+    [
+      57,
+      54
+    ],
+    [
+      58,
+      55
+    ]
+  ],
+  "tahminler": [
+    {
+      "sinif": "Residential",
+      "turkce": "Yerleşim",
+      "softmax_skoru": 0.9935426712036133
+    },
+    {
+      "sinif": "Highway",
+      "turkce": "Karayolu",
+      "softmax_skoru": 0.0051163481548428535
+    },
+    {
+      "sinif": "Industrial",
+      "turkce": "Sanayi",
+      "softmax_skoru": 0.0011033331975340843
+    },
+    {
+      "sinif": "River",
+      "turkce": "Nehir",
+      "softmax_skoru": 0.00012006306496914476
+    },
+    {
+      "sinif": "PermanentCrop",
+      "turkce": "Kalıcı tarım",
+      "softmax_skoru": 7.004124927334487e-05
+    },
+    {
+      "sinif": "HerbaceousVegetation",
+      "turkce": "Otsu bitki örtüsü",
+      "softmax_skoru": 4.554481711238623e-05
+    },
+    {
+      "sinif": "Pasture",
+      "turkce": "Mera",
+      "softmax_skoru": 1.917171857712674e-06
+    },
+    {
+      "sinif": "SeaLake",
+      "turkce": "Deniz ve göl",
+      "softmax_skoru": 6.369972549435943e-09
+    },
+    {
+      "sinif": "Forest",
+      "turkce": "Orman",
+      "softmax_skoru": 2.628504636170703e-10
+    },
+    {
+      "sinif": "AnnualCrop",
+      "turkce": "Yıllık tarım",
+      "softmax_skoru": 6.323180173906096e-11
+    }
+  ],
+  "not": "Geçilebilirlik CNN'den üretilmez. Uzunluk verilen maskede ızgara uzaklığıdır; metre veya gerçek yol güzergâhı değildir."
+}

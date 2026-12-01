@@ -1,2 +1,9 @@
 .venv/
 EuroSAT_RGB
+veri_arsivi/
+__pycache__/
+*.pyc
+sonuclar/analiz_onbellek/
+sonuclar/arayuz/
+agirliklar/flair/
+*.part

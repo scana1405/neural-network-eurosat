@@ -1,0 +1,65 @@
+DINO ATLAS - HOCANIN ÖNÜNDE 4 DAKİKALIK GÖSTERİM
+
+HAZIRLIK
+ZIP'i çıkar, README kurulumunu bir kez tamamla. BASLAT.cmd ile aç.
+Model ağırlıkları pakette; sonraki gösterim internet ve tam veri kümesi istemez.
+Şehir haritasında "Otomatik analiz hazır" mesajını bekle.
+Sağ panel sığmazsa panelin üzerinde kaydır. X sağa, Y aşağı artar.
+
+1) ARAZİYİ GÖSTER
+"Arazi" görünümünde renkli sınıfları göster. Bina pembe, su mavi,
+ağaç koyu yeşil, çimen açık yeşil, yol gri. Sonra "Geçiş" seç.
+Kırmızı alanlar kapalı, yeşil alanlar geçilebilir. Engel çizme.
+Söyle: "Model piksellerin arazi sınıfını tahmin ediyor. Geçiş kuralları
+bu tahminleri yaya için uygun ve kapalı bölgelere dönüştürüyor."
+
+2) ENGEL EKLEMEDEN ROTA
+Şehir haritası: A x=430, A y=160, B x=1170, B y=790.
+"Rotayı keşfet" seç. Sarı rota yaklaşık 1232,9 piksel.
+Elle eklenen engel: 0 piksel. Arazi maliyeti yaklaşık 1260,0.
+Söyle: "A*, bina ve su gibi otomatik kapalı alanlara girmeden,
+arazi maliyetini en aza indiren yaya rotasını arıyor."
+
+3) BİNA HEDEFİNİ REDDETTİR
+A'yı koru. B x=600, B y=400 yaz. "Rotayı keşfet" seç.
+Beklenen: Bina tahmini, geçiş kapalı; rota çizilmez.
+Söyle: "Bu binanın üzerine ben engel çizmedim. Program görüntüden
+bina tahmin ettiği için hedefi uygun bulmadı."
+
+4) AÇIK ARAZİDEN GEÇİŞİ GÖSTER
+Örnek görüntü menüsü > Park alanı. Analizi bekle.
+Hazır A=(900,600), B=(1000,600). Rotayı keşfet.
+Yaklaşık 106,6 piksel; bu örnekte rotanın tüm pikselleri çimen tahmini.
+
+5) SU ENGELİ
+Örnek menüsü > Su kıyısı. Analizi bekle. Rotayı keşfet.
+A=(1000,1000) yol; B=(700,100) su tahmini. Hedef reddedilir.
+Elle engel eklemeden suyun da kapandığını göster.
+
+6) DERSİN CNN KISMI
+Rastgele EuroSAT düğmesine bas. CNN tahmini kendiliğinden gelir.
+Her basışta 200 örneklik havuzdan farklı bir fotoğraf seçilir.
+Bu örnekler 64x64 EuroSAT görüntüleridir; görüntüye tek sınıf atanır.
+Söyle: "Dersin CNN'i on arazi sınıfını ayırıyor. 2700 test görüntüsünde
+2623 doğru tahmin, %97,15 doğruluk elde edilmiş ve yeniden doğrulanmış."
+Bu küçük görüntülerde piksel düzeyinde rota çıkarılmadığını belirt.
+
+7) KAYIT
+Yüksek çözünürlüklü örneğe dön, hesapla, Sonucu kaydet.
+sonuclar/arayuz içinde rota.png, maske.png, goruntu.png, sonuc.json,
+arazi_siniflari.png, otomatik_gecis_maskesi.png ve arazi_analizi.json
+üretilir; ek engel katmanı da ayrı saklanır. Sonraki kayıt aynı dosyaları yeniler.
+
+HOCA SORARSA
+- İki model: EuroSAT CNN görüntü sınıflandırır; hazır OpenEarthMap
+  U-Net EfficientNet-B4 piksel sınıflandırır. Hazır modeli biz eğitmedik.
+- %97,15 sadece EuroSAT testidir; segmentasyon/rota doğruluğu değildir.
+- Geçiş maliyeti: yol 1, sert zemin 1,15, çimen 1,4, toprak 1,7, tarım 2.
+  Bina, su, ağaç ve belirsiz alanlar kapalı; 0,50 altı sınıf skoru kapalı.
+- Maliyetli A* en düşük arazi maliyetini bulur. Mesafe piksel; metre değil.
+- Piksel tahmini hata yapabilir. Çit, eğim, özel mülk/yasal erişim ve
+  güncel koşullar bilinmiyor; gerçek navigasyon uygulaması değil.
+- Ek engel çizme isteğe bağlıdır. Silmek otomatik bina/suyu açamaz.
+- Bağlı geçiş yoksa rota bulunamadı der; engelden geçen düz çizgi üretmez.
+- Örnekler aynı ağırlıkla tekrarlanabilir gösterimlerdir; yeni rastgele
+  fotoğraflarda aynı kalite garanti edilmez.

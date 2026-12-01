@@ -31,7 +31,7 @@ DENEYLER = {
         "veri_cogaltma": False,  # çoğaltma ham görüntü içindir
         "oznitelik": True,
     },
-    # Deney 4 (cnn) karşılaştırma içindir: ham görüntüyü kare olarak işler.
+    # Ana model CNN'dir. MLP deneyleri karşılaştırma için korunur.
     "cnn": {
         "cnn": True,
         "filtreler": [32, 64, 128],
@@ -112,8 +112,19 @@ def istatistik_hesapla(x):
     return kanal_istatistikleri(x.numpy())
 
 
-def cihaz_sec():
-    return torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+def cihaz_sec(secim="auto"):
+    if secim == "auto":
+        secim = "cuda" if torch.cuda.is_available() else (
+            "mps" if torch.backends.mps.is_available() else "cpu")
+    if secim not in ("cpu", "cuda", "mps"):
+        raise ValueError(f"Bilinmeyen cihaz: {secim}")
+    if secim == "cuda" and not torch.cuda.is_available():
+        raise ValueError("CUDA kullanılamıyor. CPU seçin veya CUDA destekli PyTorch kurun.")
+    if secim == "mps" and not torch.backends.mps.is_available():
+        raise ValueError("MPS bu bilgisayarda kullanılamıyor.")
+    if secim == "cpu":
+        torch.set_num_threads(min(torch.get_num_threads(), 8))
+    return torch.device(secim)
 
 
 def normalize_et(x, ortalama, sapma):

@@ -1,5 +1,10 @@
-torch
-numpy
-pillow
-scikit-learn
-matplotlib
+torch==2.9.1
+numpy==2.5.5
+pillow==13.0.0
+scikit-learn==1.9.1
+matplotlib==3.11.2
+customtkinter==5.2.2
+torchvision==0.24.1
+segmentation-models-pytorch==0.5.0
+scipy==1.18.1
+gdown==5.2.0

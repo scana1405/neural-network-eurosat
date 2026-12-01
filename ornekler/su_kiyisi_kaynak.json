@@ -1,0 +1,14 @@
+{
+  "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-12461158.521435872%2C3952019.349484906%2C-12460158.521435872%2C3953019.349484906&bboxSR=3857&imageSR=3857&size=1280%2C1280&format=png&pixelType=U8&renderingRule=%7B%22rasterFunction%22%3A+%22NaturalColor%22%7D&f=image",
+  "bbox_3857": [
+    -12461158.521435872,
+    3952019.349484906,
+    -12460158.521435872,
+    3953019.349484906
+  ],
+  "source": "USGS, USDA, The National Map NAIP",
+  "size": [
+    1280,
+    1280
+  ]
+}

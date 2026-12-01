@@ -1,5 +1,6 @@
 """EuroSAT RGB verisini yükler ve %80 / %10 / %10 olarak böler."""
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -7,13 +8,28 @@ from PIL import Image
 from sklearn.model_selection import train_test_split
 
 KOK = Path(__file__).resolve().parent
-VERI_KLASORU = KOK / "EuroSAT_RGB"
+VERI_KLASORU = Path(os.environ.get("EUROSAT_VERI", str(KOK / "EuroSAT_RGB")))
 BOLME_DOSYASI = KOK / "bolme.json"
 TOHUM = 42
+SINIFLAR = (
+    "AnnualCrop", "Forest", "HerbaceousVegetation", "Highway", "Industrial",
+    "Pasture", "PermanentCrop", "Residential", "River", "SeaLake",
+)
+SINIF_ADLARI = dict(zip(SINIFLAR, (
+    "Yıllık tarım", "Orman", "Otsu bitki örtüsü", "Karayolu", "Sanayi",
+    "Mera", "Kalıcı tarım", "Yerleşim", "Nehir", "Deniz ve göl",
+)))
 
 
 def siniflari_bul():
-    return sorted(k.name for k in VERI_KLASORU.iterdir() if k.is_dir())
+    if not VERI_KLASORU.is_dir():
+        raise FileNotFoundError(
+            f"Veri seti bulunamadı: {VERI_KLASORU}. Önce python hazirla_veri.py çalıştırın."
+        )
+    bulunan = sorted(k.name for k in VERI_KLASORU.iterdir() if k.is_dir() and not k.name.startswith('.'))
+    if bulunan != list(SINIFLAR):
+        raise ValueError(f"Beklenen 10 sınıf klasörü bulunamadı: {bulunan}")
+    return bulunan
 
 
 def bolmeyi_hazirla():

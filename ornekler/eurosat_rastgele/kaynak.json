@@ -1,0 +1,1207 @@
+{
+  "kaynak": "EuroSAT RGB / sabit test bölmesi",
+  "secim": "Her sınıftan sabit tohumla rastgele 20 örnek; başarıya göre seçilmedi.",
+  "ornek_sayisi": 200,
+  "dosyalar": [
+    {
+      "dosya": "AnnualCrop_1091.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_1091.jpg",
+      "bolme": "test",
+      "sha256": "a191250e203dfbfffa883c237ba8dae55fe764c30be666fe6c0e7e8d63f691e5"
+    },
+    {
+      "dosya": "AnnualCrop_300.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_300.jpg",
+      "bolme": "test",
+      "sha256": "02db25795f7a8d9c7b602a977c4b90afb0c6f3b4ede27b84026f79ba0db842a8"
+    },
+    {
+      "dosya": "AnnualCrop_2367.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_2367.jpg",
+      "bolme": "test",
+      "sha256": "26961c2ba53969feef6df07db94d5ee0f0b52cee213143c7ac15c4f6406e05c2"
+    },
+    {
+      "dosya": "AnnualCrop_1716.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_1716.jpg",
+      "bolme": "test",
+      "sha256": "1adb6a2feab65ac0593fc56b050f6c7fe3b73f1cca1606b7b95a7f971cd646e0"
+    },
+    {
+      "dosya": "AnnualCrop_1234.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_1234.jpg",
+      "bolme": "test",
+      "sha256": "f1716429db8a51d7ef5c81a3591117b9593abcc9d473d2a39b92829d40b8e78f"
+    },
+    {
+      "dosya": "AnnualCrop_2866.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_2866.jpg",
+      "bolme": "test",
+      "sha256": "91f5e9672d2fd3c9b0dcf1d69562af545b98d0f006dc99f751b2323ee6d0a2cd"
+    },
+    {
+      "dosya": "AnnualCrop_2392.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_2392.jpg",
+      "bolme": "test",
+      "sha256": "cb65a4d709301fde98586c2a50a28f235d7ed7acb10a83c40f30f9031d452d1e"
+    },
+    {
+      "dosya": "AnnualCrop_1732.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_1732.jpg",
+      "bolme": "test",
+      "sha256": "c07632b4753c751857b8ed9817cf9c3f64219439062161e17fd173e262e957c3"
+    },
+    {
+      "dosya": "AnnualCrop_1881.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_1881.jpg",
+      "bolme": "test",
+      "sha256": "db4728d4e08afcdb03a971829cec961a30934651a36232073ed65aacdc547c2d"
+    },
+    {
+      "dosya": "AnnualCrop_1105.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_1105.jpg",
+      "bolme": "test",
+      "sha256": "68ddb51ef355926de149df00301fcd6c3a98ea30b9869c8564d74ed9646a3962"
+    },
+    {
+      "dosya": "AnnualCrop_1361.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_1361.jpg",
+      "bolme": "test",
+      "sha256": "a1ed4fdde27dcefe9bf0a474af73a16afbede8cecbe7f0df13f0f2acfff70f73"
+    },
+    {
+      "dosya": "AnnualCrop_567.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_567.jpg",
+      "bolme": "test",
+      "sha256": "d86af7bbfb5259e1b77101dc2e57e89956ead390bb174a3e9fee2ec0ef115b43"
+    },
+    {
+      "dosya": "AnnualCrop_1654.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_1654.jpg",
+      "bolme": "test",
+      "sha256": "60fb0ed48fe2c49c46ec877dae33f75a6699f41c34ff2bf2edf42d2f899a739f"
+    },
+    {
+      "dosya": "AnnualCrop_1262.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_1262.jpg",
+      "bolme": "test",
+      "sha256": "5aeefb7968230e79760fcbea0865ac8699a0dd4ad136c407c8963437b1144b9b"
+    },
+    {
+      "dosya": "AnnualCrop_2091.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_2091.jpg",
+      "bolme": "test",
+      "sha256": "a48cf560bb06a3e0862160f3bda397c21b8f01d3e5d8ee1433c8846b6a63c591"
+    },
+    {
+      "dosya": "AnnualCrop_2771.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_2771.jpg",
+      "bolme": "test",
+      "sha256": "95f9cf35f961ffbfdb9f21c39e1fe25e9979f8bbf5e8ea69e4261c4402ed375e"
+    },
+    {
+      "dosya": "AnnualCrop_755.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_755.jpg",
+      "bolme": "test",
+      "sha256": "d9fc8a267df8a7c1f4245931ae4e58873cc75ff0421f143caff8506b87935892"
+    },
+    {
+      "dosya": "AnnualCrop_661.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_661.jpg",
+      "bolme": "test",
+      "sha256": "7ab70dca8aa65f222058045d0a65b1983bfd1a5317feba65d6916f34f4598317"
+    },
+    {
+      "dosya": "AnnualCrop_1411.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_1411.jpg",
+      "bolme": "test",
+      "sha256": "c2ab4629e42525096a345d52209e1a354d45da976456b9c253920898d89c3343"
+    },
+    {
+      "dosya": "AnnualCrop_1017.jpg",
+      "kaynak": "AnnualCrop/AnnualCrop_1017.jpg",
+      "bolme": "test",
+      "sha256": "c48d6d38ba2fa5e3778c9abbe6e4a2e892631885ffc6210daf171555f44b38c1"
+    },
+    {
+      "dosya": "Forest_844.jpg",
+      "kaynak": "Forest/Forest_844.jpg",
+      "bolme": "test",
+      "sha256": "e45ced670182a1e52ce79ad157c1dd786e414e1cd04ba8268a08074b67004646"
+    },
+    {
+      "dosya": "Forest_1239.jpg",
+      "kaynak": "Forest/Forest_1239.jpg",
+      "bolme": "test",
+      "sha256": "c094391e61280f69aaae107f28f91b137b99aed04377fede4167ad941f0afe0e"
+    },
+    {
+      "dosya": "Forest_2246.jpg",
+      "kaynak": "Forest/Forest_2246.jpg",
+      "bolme": "test",
+      "sha256": "d5fa3385d081bd844e42dcd064c0253a098415a3d508def4c21874da1d3e4da1"
+    },
+    {
+      "dosya": "Forest_387.jpg",
+      "kaynak": "Forest/Forest_387.jpg",
+      "bolme": "test",
+      "sha256": "276b175c08ba230c17ef21f27c8223607545502b7897370aa5059efb9ef86a17"
+    },
+    {
+      "dosya": "Forest_102.jpg",
+      "kaynak": "Forest/Forest_102.jpg",
+      "bolme": "test",
+      "sha256": "4e0ae476c1e6bf9b03095582c0bb19c3e7f48968bb28b4fdfca8bc3c0f4bde9b"
+    },
+    {
+      "dosya": "Forest_2239.jpg",
+      "kaynak": "Forest/Forest_2239.jpg",
+      "bolme": "test",
+      "sha256": "c2ab08eee877b21e7885a84d53e0bb78c1b7e73389d75563b2e6dbc4de41e903"
+    },
+    {
+      "dosya": "Forest_573.jpg",
+      "kaynak": "Forest/Forest_573.jpg",
+      "bolme": "test",
+      "sha256": "fa1ad0719cde9ffc1ec792d6b0a11c5ce38f24c92f249d8b32fb136c742fb5f3"
+    },
+    {
+      "dosya": "Forest_2842.jpg",
+      "kaynak": "Forest/Forest_2842.jpg",
+      "bolme": "test",
+      "sha256": "aa4e0514527efb7eb700a9e92292dbb22e2227e762cbd4cda29e4952cf32b99f"
+    },
+    {
+      "dosya": "Forest_1247.jpg",
+      "kaynak": "Forest/Forest_1247.jpg",
+      "bolme": "test",
+      "sha256": "0ce3dc31607985ff9e1cfc69f1aa6795e3b33cb0d28305e94cb10cec671688a5"
+    },
+    {
+      "dosya": "Forest_11.jpg",
+      "kaynak": "Forest/Forest_11.jpg",
+      "bolme": "test",
+      "sha256": "e4332bcdf698e5788054d67e0acb8c229609d7979e2daafdc55b1cac679de95a"
+    },
+    {
+      "dosya": "Forest_853.jpg",
+      "kaynak": "Forest/Forest_853.jpg",
+      "bolme": "test",
+      "sha256": "9ccf996d22141f9b1e0821652c8c4eb9b67143c62b9d9557dd1e7f2237580984"
+    },
+    {
+      "dosya": "Forest_379.jpg",
+      "kaynak": "Forest/Forest_379.jpg",
+      "bolme": "test",
+      "sha256": "b8e5b6e6a94eaf3d93ef53ae1826112bd901ece577723e246a3614e6b90cb84e"
+    },
+    {
+      "dosya": "Forest_600.jpg",
+      "kaynak": "Forest/Forest_600.jpg",
+      "bolme": "test",
+      "sha256": "41a7618f4afaef74347bdc6fc0c1fb8d4f6e5948e220b1c9e64e45b5ae26a6c6"
+    },
+    {
+      "dosya": "Forest_1.jpg",
+      "kaynak": "Forest/Forest_1.jpg",
+      "bolme": "test",
+      "sha256": "0f695a651c815c3fb84e46c8c9b08ac62f6cb24ef1c174f7cb0382fa93a40039"
+    },
+    {
+      "dosya": "Forest_799.jpg",
+      "kaynak": "Forest/Forest_799.jpg",
+      "bolme": "test",
+      "sha256": "ac4ea5bd42654029ed3c2b091a4d3805cc08bf889b76d09f0c9b98d84cfbf930"
+    },
+    {
+      "dosya": "Forest_2463.jpg",
+      "kaynak": "Forest/Forest_2463.jpg",
+      "bolme": "test",
+      "sha256": "6c3c16feb2628547078b9d2d4d076f879d6e880c8a5ceca39705f00f5fcad914"
+    },
+    {
+      "dosya": "Forest_884.jpg",
+      "kaynak": "Forest/Forest_884.jpg",
+      "bolme": "test",
+      "sha256": "596eb46eaa1621800f7b3d91464ba588ced2f0de5d73b202a6bb5562a94713d2"
+    },
+    {
+      "dosya": "Forest_1059.jpg",
+      "kaynak": "Forest/Forest_1059.jpg",
+      "bolme": "test",
+      "sha256": "e9041c3260e2803ccab7aea242b1bb0939a372d66a650b8e25681fce1303dab9"
+    },
+    {
+      "dosya": "Forest_2102.jpg",
+      "kaynak": "Forest/Forest_2102.jpg",
+      "bolme": "test",
+      "sha256": "b0ee43d3a8872b4c596fa70514fc014516323ebe443cd02bd3925bc0df1c19df"
+    },
+    {
+      "dosya": "Forest_97.jpg",
+      "kaynak": "Forest/Forest_97.jpg",
+      "bolme": "test",
+      "sha256": "c0dd40b4f303c1094f88d00031dcfa9d742691004bc40c4ecacf15c54c59bdf1"
+    },
+    {
+      "dosya": "HerbaceousVegetation_117.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_117.jpg",
+      "bolme": "test",
+      "sha256": "075afd6f3e8906e8351d00833316ec57be9f043ed7d495f83a252788368148f9"
+    },
+    {
+      "dosya": "HerbaceousVegetation_2626.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_2626.jpg",
+      "bolme": "test",
+      "sha256": "b6a849f81aba2371164b8a1e7cfde65bf7a9899ce3baba85c16a94f040d156ec"
+    },
+    {
+      "dosya": "HerbaceousVegetation_51.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_51.jpg",
+      "bolme": "test",
+      "sha256": "b272e01339ae947dbbac514a92119037d590dc757182fb2167369c2914880609"
+    },
+    {
+      "dosya": "HerbaceousVegetation_363.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_363.jpg",
+      "bolme": "test",
+      "sha256": "5d08e1d2816c11b7a3e8e909f203c05560fefba2cab7af7af03612b8db2668b5"
+    },
+    {
+      "dosya": "HerbaceousVegetation_2018.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_2018.jpg",
+      "bolme": "test",
+      "sha256": "a98c9a88904142848cb2631cccd6a658d39b59bc485163057b0bd7336080dbdc"
+    },
+    {
+      "dosya": "HerbaceousVegetation_1152.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_1152.jpg",
+      "bolme": "test",
+      "sha256": "45298474379d33fe464dfcc39a5a11bb0b635273a05afc61ff0581112296b101"
+    },
+    {
+      "dosya": "HerbaceousVegetation_1101.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_1101.jpg",
+      "bolme": "test",
+      "sha256": "23e31a6c89174b79c091658bd51f7ab34b82aadd0b0c5c395c9d0dd706c9dff6"
+    },
+    {
+      "dosya": "HerbaceousVegetation_677.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_677.jpg",
+      "bolme": "test",
+      "sha256": "a0fdd384b5afaaf298e66b1bbf8852da200e67c55f86f13799d17e3b437ef074"
+    },
+    {
+      "dosya": "HerbaceousVegetation_1820.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_1820.jpg",
+      "bolme": "test",
+      "sha256": "a4c95ca9a216679b4917d51fc0d3724c921e315ad400f70b888002f877fc400d"
+    },
+    {
+      "dosya": "HerbaceousVegetation_353.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_353.jpg",
+      "bolme": "test",
+      "sha256": "5a910b6e5bd535798434ea25ec15786aa8b25773d9ff2384e30b93a35782f3b4"
+    },
+    {
+      "dosya": "HerbaceousVegetation_2582.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_2582.jpg",
+      "bolme": "test",
+      "sha256": "92f429f47ca8bbc09051536e0b13c76dc42d998ee7a511a285802f55b8dcfa57"
+    },
+    {
+      "dosya": "HerbaceousVegetation_919.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_919.jpg",
+      "bolme": "test",
+      "sha256": "f6ca6cedfe03a4217734615804a1e664da6c74f41896a29d62376b5bc70ecb6c"
+    },
+    {
+      "dosya": "HerbaceousVegetation_1455.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_1455.jpg",
+      "bolme": "test",
+      "sha256": "b6e9f04cb6b153902c3e923b1947e43ce6b23c61b3202a84279477305795daa2"
+    },
+    {
+      "dosya": "HerbaceousVegetation_2885.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_2885.jpg",
+      "bolme": "test",
+      "sha256": "7c180fc2e6d46cadf9a6f56c7d689e29487125b178e480bb5ebbcea5c8854674"
+    },
+    {
+      "dosya": "HerbaceousVegetation_2281.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_2281.jpg",
+      "bolme": "test",
+      "sha256": "b268d61ba64d8c3be8e3df51e072b2a2de3f6452c437ae54151a2c53b6709349"
+    },
+    {
+      "dosya": "HerbaceousVegetation_2289.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_2289.jpg",
+      "bolme": "test",
+      "sha256": "cde97d22900b22bfc04f90006460d837fa94eff9f2874a39c8e6ee96fdbd4ced"
+    },
+    {
+      "dosya": "HerbaceousVegetation_2250.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_2250.jpg",
+      "bolme": "test",
+      "sha256": "7c973f60501e1f087606581c3484c3d799194633f3323b627e6a54ef20d3efe2"
+    },
+    {
+      "dosya": "HerbaceousVegetation_1052.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_1052.jpg",
+      "bolme": "test",
+      "sha256": "1d23b843bebb08ec0d86954253daa12757837a572d5aaa32d10c004ec1bf78e9"
+    },
+    {
+      "dosya": "HerbaceousVegetation_1214.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_1214.jpg",
+      "bolme": "test",
+      "sha256": "c2834e3ab4e9dd8fd30fcd6d5671f2135bf12ed56383469fafebe4a9c030640d"
+    },
+    {
+      "dosya": "HerbaceousVegetation_2244.jpg",
+      "kaynak": "HerbaceousVegetation/HerbaceousVegetation_2244.jpg",
+      "bolme": "test",
+      "sha256": "2df7ac87a9083d03c54a88f753a8ba65f2a55d836d190858298de974520084cb"
+    },
+    {
+      "dosya": "Highway_422.jpg",
+      "kaynak": "Highway/Highway_422.jpg",
+      "bolme": "test",
+      "sha256": "7fafb6dacde890f37bcb30b0f0935be70a472b9df8545fc2aeae8221331782cd"
+    },
+    {
+      "dosya": "Highway_1777.jpg",
+      "kaynak": "Highway/Highway_1777.jpg",
+      "bolme": "test",
+      "sha256": "f4513c872c6d37fc1cda50c2b78382d720353c8d764dcb01397bc74a72826705"
+    },
+    {
+      "dosya": "Highway_2338.jpg",
+      "kaynak": "Highway/Highway_2338.jpg",
+      "bolme": "test",
+      "sha256": "63dd00d45f09d38b368cdd6d353842aecbe389e6582bbda9c9d90a0eeeae7576"
+    },
+    {
+      "dosya": "Highway_1340.jpg",
+      "kaynak": "Highway/Highway_1340.jpg",
+      "bolme": "test",
+      "sha256": "5fb5114bb1aa9a4e7e3a4a8f601d3d079cced54e794f3d3609a0afdb6947bb93"
+    },
+    {
+      "dosya": "Highway_1553.jpg",
+      "kaynak": "Highway/Highway_1553.jpg",
+      "bolme": "test",
+      "sha256": "b479a0e5c1a602130699f095a93ed885a4606669bea1f8568a52db8aaa807aaf"
+    },
+    {
+      "dosya": "Highway_1027.jpg",
+      "kaynak": "Highway/Highway_1027.jpg",
+      "bolme": "test",
+      "sha256": "acd9b08578bda153f327ed3dc3ceaf86c3d7a8283d02d5433be22c9c6919d844"
+    },
+    {
+      "dosya": "Highway_2279.jpg",
+      "kaynak": "Highway/Highway_2279.jpg",
+      "bolme": "test",
+      "sha256": "f0302b9d7e9a937d00113d8bfc7ee5f49c3d6c344f6626cb4b5ade51c8ca3f6d"
+    },
+    {
+      "dosya": "Highway_2041.jpg",
+      "kaynak": "Highway/Highway_2041.jpg",
+      "bolme": "test",
+      "sha256": "207a38c0f5188b59c14811d1819bcca3562c2487988f4dc76884b1d6e65485d3"
+    },
+    {
+      "dosya": "Highway_844.jpg",
+      "kaynak": "Highway/Highway_844.jpg",
+      "bolme": "test",
+      "sha256": "9991bce99cd852f9c3d163f2f4c1bd4bf8bbcd6a4604d4a427825b16390e3388"
+    },
+    {
+      "dosya": "Highway_32.jpg",
+      "kaynak": "Highway/Highway_32.jpg",
+      "bolme": "test",
+      "sha256": "4c92e71b7e715b174e09bd900e7f8b941670447a254e167b1fd4d89c56da247a"
+    },
+    {
+      "dosya": "Highway_300.jpg",
+      "kaynak": "Highway/Highway_300.jpg",
+      "bolme": "test",
+      "sha256": "6d90a6be3c6d34dfb96f0b99de3742ffe473d98af3d031d3e2326139e79371b7"
+    },
+    {
+      "dosya": "Highway_1751.jpg",
+      "kaynak": "Highway/Highway_1751.jpg",
+      "bolme": "test",
+      "sha256": "548a11b90bd4aa3dfdacc681ad531c2c8d239786befbe704befd8f4c9be866b5"
+    },
+    {
+      "dosya": "Highway_2159.jpg",
+      "kaynak": "Highway/Highway_2159.jpg",
+      "bolme": "test",
+      "sha256": "f2884db0cbb0a6ef671668ea1649791b7f58662360da68677c53cc75d066db0a"
+    },
+    {
+      "dosya": "Highway_1468.jpg",
+      "kaynak": "Highway/Highway_1468.jpg",
+      "bolme": "test",
+      "sha256": "02f08b382941b1563dd8d3e06ecbcad796f81398513f8bf8d22046794e5e42ef"
+    },
+    {
+      "dosya": "Highway_20.jpg",
+      "kaynak": "Highway/Highway_20.jpg",
+      "bolme": "test",
+      "sha256": "f7a4158c29b11d62a5feba76c8bf327c68632d132b8ccbed761525cd5729d762"
+    },
+    {
+      "dosya": "Highway_1523.jpg",
+      "kaynak": "Highway/Highway_1523.jpg",
+      "bolme": "test",
+      "sha256": "f23fe200ac6a371a0da3a0d7cc0adada1f7799beb66886c8ad4e08a598b0efaf"
+    },
+    {
+      "dosya": "Highway_2058.jpg",
+      "kaynak": "Highway/Highway_2058.jpg",
+      "bolme": "test",
+      "sha256": "bbd1c0f7c2ca3de5f9a66b6db62ea0aa77b2cb2fec9c77426b797d6087c34a84"
+    },
+    {
+      "dosya": "Highway_156.jpg",
+      "kaynak": "Highway/Highway_156.jpg",
+      "bolme": "test",
+      "sha256": "1dfbc1905e00c6ace74f16c945e3f44fa9640859cad85e16706616a9d9e6fafd"
+    },
+    {
+      "dosya": "Highway_150.jpg",
+      "kaynak": "Highway/Highway_150.jpg",
+      "bolme": "test",
+      "sha256": "e5dadb67bdf2ac0eb7eed8724de4dde5279fd8224b396f8e4f5e08e41056cfc5"
+    },
+    {
+      "dosya": "Highway_172.jpg",
+      "kaynak": "Highway/Highway_172.jpg",
+      "bolme": "test",
+      "sha256": "0607eef50fc099452cbcfc42671f75c3f30243babbd7f04a7833edefe78d7936"
+    },
+    {
+      "dosya": "Industrial_2440.jpg",
+      "kaynak": "Industrial/Industrial_2440.jpg",
+      "bolme": "test",
+      "sha256": "c9faaa5d5d71b05acfd0ecd671d4fb450b722affc4ee7030aa726c580f2c2f3a"
+    },
+    {
+      "dosya": "Industrial_1286.jpg",
+      "kaynak": "Industrial/Industrial_1286.jpg",
+      "bolme": "test",
+      "sha256": "f5b2534ae911baea2dc78aa2bcc090e573d129563f048a38b11f16832c2d0721"
+    },
+    {
+      "dosya": "Industrial_1889.jpg",
+      "kaynak": "Industrial/Industrial_1889.jpg",
+      "bolme": "test",
+      "sha256": "e987fbb59422c3a58cd2a08ac8569c3176c9946a3421f09e3efbd402a9a86acc"
+    },
+    {
+      "dosya": "Industrial_625.jpg",
+      "kaynak": "Industrial/Industrial_625.jpg",
+      "bolme": "test",
+      "sha256": "3fc18e06f01990a7c2efd806c8abef474cde564df1e21f8411fc49574393af90"
+    },
+    {
+      "dosya": "Industrial_72.jpg",
+      "kaynak": "Industrial/Industrial_72.jpg",
+      "bolme": "test",
+      "sha256": "8e326f7a27811dbcd9434f2cc0114a56107261df267189624752cec0fe49840d"
+    },
+    {
+      "dosya": "Industrial_429.jpg",
+      "kaynak": "Industrial/Industrial_429.jpg",
+      "bolme": "test",
+      "sha256": "a9f7a423473be6186af77d0e617ccb2a0f82a182a8cca8b7f68860e3f36f0825"
+    },
+    {
+      "dosya": "Industrial_1511.jpg",
+      "kaynak": "Industrial/Industrial_1511.jpg",
+      "bolme": "test",
+      "sha256": "9e2d63fbbad10aecafd9285807dda310e1aff3ca197dfb8156f424f1376f27b6"
+    },
+    {
+      "dosya": "Industrial_1476.jpg",
+      "kaynak": "Industrial/Industrial_1476.jpg",
+      "bolme": "test",
+      "sha256": "ae97f061d2b62aed4d60f7e15e940f0a90f9ad46e4de095ca46c09bb04ba7246"
+    },
+    {
+      "dosya": "Industrial_2423.jpg",
+      "kaynak": "Industrial/Industrial_2423.jpg",
+      "bolme": "test",
+      "sha256": "c61b8cedd3fde3a02dd2ca4eadb2845f34cd71d04dbbab59c8db8ed0222e7a7d"
+    },
+    {
+      "dosya": "Industrial_1003.jpg",
+      "kaynak": "Industrial/Industrial_1003.jpg",
+      "bolme": "test",
+      "sha256": "8e7aefab0910d00bd9ea7b4b14caf0df64953009a2044134d59676885fcb0242"
+    },
+    {
+      "dosya": "Industrial_778.jpg",
+      "kaynak": "Industrial/Industrial_778.jpg",
+      "bolme": "test",
+      "sha256": "2d33c44d2988adfd13950e57d20711aaa42249b12d0cedf5ef085edbb8765ca8"
+    },
+    {
+      "dosya": "Industrial_1430.jpg",
+      "kaynak": "Industrial/Industrial_1430.jpg",
+      "bolme": "test",
+      "sha256": "4af2334f8125ce9da9d9cee729d0b76fd6bc29c3fef70c8ca589e1e606a21e6f"
+    },
+    {
+      "dosya": "Industrial_173.jpg",
+      "kaynak": "Industrial/Industrial_173.jpg",
+      "bolme": "test",
+      "sha256": "6e606af57acaa5bc9f5b15b6212097df5b7cc249838cbcb431034c2556c5c3a5"
+    },
+    {
+      "dosya": "Industrial_2395.jpg",
+      "kaynak": "Industrial/Industrial_2395.jpg",
+      "bolme": "test",
+      "sha256": "4b52bfaa728844c985e9b0d9fde0b64922ce3c92940d69285548c1363f16162f"
+    },
+    {
+      "dosya": "Industrial_1500.jpg",
+      "kaynak": "Industrial/Industrial_1500.jpg",
+      "bolme": "test",
+      "sha256": "aa20e2c9e4e6cf37c3d4727a70f723e37ea9bf45b11c3117e5b9d6395bc1ffc7"
+    },
+    {
+      "dosya": "Industrial_570.jpg",
+      "kaynak": "Industrial/Industrial_570.jpg",
+      "bolme": "test",
+      "sha256": "26ece9bc0c134af651f738e9b7b99d795dc9891ceb9db2403b95fa976b30d9c2"
+    },
+    {
+      "dosya": "Industrial_2408.jpg",
+      "kaynak": "Industrial/Industrial_2408.jpg",
+      "bolme": "test",
+      "sha256": "67dd0b22ac804db80558f3889ead070c7b2b37eeadd4d6eec0a2283af8147765"
+    },
+    {
+      "dosya": "Industrial_1504.jpg",
+      "kaynak": "Industrial/Industrial_1504.jpg",
+      "bolme": "test",
+      "sha256": "adb00887964aeff2a5f0b0150deca29130bbe7a4056a809a6d61cc8eced73e7c"
+    },
+    {
+      "dosya": "Industrial_2111.jpg",
+      "kaynak": "Industrial/Industrial_2111.jpg",
+      "bolme": "test",
+      "sha256": "a9446f075906a5c66d50c5267b166488c704c8c4fcf66008ff573e24f48c4f1e"
+    },
+    {
+      "dosya": "Industrial_1086.jpg",
+      "kaynak": "Industrial/Industrial_1086.jpg",
+      "bolme": "test",
+      "sha256": "289f337472f2c62a1b03e07eade493cddb07e34c723a9f3c593a066862701379"
+    },
+    {
+      "dosya": "Pasture_792.jpg",
+      "kaynak": "Pasture/Pasture_792.jpg",
+      "bolme": "test",
+      "sha256": "21168b3d89dc024df1651e187b81c6c09dd3858a85310e3520a7fba46b3b766c"
+    },
+    {
+      "dosya": "Pasture_222.jpg",
+      "kaynak": "Pasture/Pasture_222.jpg",
+      "bolme": "test",
+      "sha256": "931a21638a3be1b52c6410fc4e978e5f2e38d613e05ce593737036722ad0f173"
+    },
+    {
+      "dosya": "Pasture_1747.jpg",
+      "kaynak": "Pasture/Pasture_1747.jpg",
+      "bolme": "test",
+      "sha256": "d26efa5b8d70caf3c57740a18e83d81f7e630b7dc6ae8324e28d9ddb88918987"
+    },
+    {
+      "dosya": "Pasture_442.jpg",
+      "kaynak": "Pasture/Pasture_442.jpg",
+      "bolme": "test",
+      "sha256": "5d06eae211779b4d7f686274c39ea0887fbbc443c3a9cdefe80ea408f2e427a6"
+    },
+    {
+      "dosya": "Pasture_48.jpg",
+      "kaynak": "Pasture/Pasture_48.jpg",
+      "bolme": "test",
+      "sha256": "18673113e5200ec0d87716131652bab41ae297da37d5ed889ff733bd2657dd7c"
+    },
+    {
+      "dosya": "Pasture_534.jpg",
+      "kaynak": "Pasture/Pasture_534.jpg",
+      "bolme": "test",
+      "sha256": "bb604414a022931a5bb2a73ba397ca2cc6a52e7fd2c46829c671f091df104548"
+    },
+    {
+      "dosya": "Pasture_1759.jpg",
+      "kaynak": "Pasture/Pasture_1759.jpg",
+      "bolme": "test",
+      "sha256": "68e7168c7f3278715ae5d7f84ed4ee8a12f5c343dfbf8c1d50d63225e87b94a2"
+    },
+    {
+      "dosya": "Pasture_1476.jpg",
+      "kaynak": "Pasture/Pasture_1476.jpg",
+      "bolme": "test",
+      "sha256": "4ae16b3412669344026701a8b8df1e9c0b7f92787c147a5dfba52e3de7315000"
+    },
+    {
+      "dosya": "Pasture_1710.jpg",
+      "kaynak": "Pasture/Pasture_1710.jpg",
+      "bolme": "test",
+      "sha256": "1f69e133e409702a4d1b0cf23aae0ef6ad8ddddd6cc7269d0b1e582ae6e88239"
+    },
+    {
+      "dosya": "Pasture_1059.jpg",
+      "kaynak": "Pasture/Pasture_1059.jpg",
+      "bolme": "test",
+      "sha256": "58af204a2fd6be18fa98e168040508f0caa163d4295a568d9b85d48ff5fbdf0a"
+    },
+    {
+      "dosya": "Pasture_1831.jpg",
+      "kaynak": "Pasture/Pasture_1831.jpg",
+      "bolme": "test",
+      "sha256": "8298271874728e28c56e3c05389235cf64223795a8fff37729e23ec70e9da996"
+    },
+    {
+      "dosya": "Pasture_258.jpg",
+      "kaynak": "Pasture/Pasture_258.jpg",
+      "bolme": "test",
+      "sha256": "58069bee099612fdb27caba47a06cfe9485dc5b797a4a4cbcebf887883f443a5"
+    },
+    {
+      "dosya": "Pasture_359.jpg",
+      "kaynak": "Pasture/Pasture_359.jpg",
+      "bolme": "test",
+      "sha256": "93bcc23d40136466604fbda622d6df8d58075e1ac989a686f063712abad3461c"
+    },
+    {
+      "dosya": "Pasture_1903.jpg",
+      "kaynak": "Pasture/Pasture_1903.jpg",
+      "bolme": "test",
+      "sha256": "d02df8b569cf4da7d8da043c9f8cabffa46354cc8b32205c53388fb720b96575"
+    },
+    {
+      "dosya": "Pasture_311.jpg",
+      "kaynak": "Pasture/Pasture_311.jpg",
+      "bolme": "test",
+      "sha256": "75835cd8a5f5a50efca2951fd6ec089badb42ca5e5cc146e99a8b4882414a198"
+    },
+    {
+      "dosya": "Pasture_971.jpg",
+      "kaynak": "Pasture/Pasture_971.jpg",
+      "bolme": "test",
+      "sha256": "0e4a01c1c7adf9b9760b5943ae4c0567625a35080918f6b487ca45a5c5880ef5"
+    },
+    {
+      "dosya": "Pasture_1481.jpg",
+      "kaynak": "Pasture/Pasture_1481.jpg",
+      "bolme": "test",
+      "sha256": "0a43168c11e92f31d18f5e61798749ee7a9f5b4c3e480ca02050e06de8a90338"
+    },
+    {
+      "dosya": "Pasture_67.jpg",
+      "kaynak": "Pasture/Pasture_67.jpg",
+      "bolme": "test",
+      "sha256": "3f4aa0f2bf73baa2410af76ffe415e5c4bc3d69d139b9780d584998960162a95"
+    },
+    {
+      "dosya": "Pasture_1782.jpg",
+      "kaynak": "Pasture/Pasture_1782.jpg",
+      "bolme": "test",
+      "sha256": "df6209e6833e5cb7591a7f17daed9b90ea8d279dd53051ca3aeb6f8f5892c7ab"
+    },
+    {
+      "dosya": "Pasture_559.jpg",
+      "kaynak": "Pasture/Pasture_559.jpg",
+      "bolme": "test",
+      "sha256": "30ab0de84563b5be516823743ef69412fd06888911442abffefcd61fe0e94c2a"
+    },
+    {
+      "dosya": "PermanentCrop_280.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_280.jpg",
+      "bolme": "test",
+      "sha256": "42dbdbed69d3c3df715a9227e6e7646276cd7f27e8e55e569870341c1b9c2600"
+    },
+    {
+      "dosya": "PermanentCrop_1893.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_1893.jpg",
+      "bolme": "test",
+      "sha256": "77178bd9c480ea295044354386a7fc23f49cf8670b324a9a95217e602d05487e"
+    },
+    {
+      "dosya": "PermanentCrop_632.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_632.jpg",
+      "bolme": "test",
+      "sha256": "8e403bac949a40f7b2dc8cb2a14336781c0af88b5d645242c3d782b453a0d617"
+    },
+    {
+      "dosya": "PermanentCrop_1677.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_1677.jpg",
+      "bolme": "test",
+      "sha256": "9f8c23e20cc56ad664df1505a701e048a3cc426b0f36db440658abb22bb3cbed"
+    },
+    {
+      "dosya": "PermanentCrop_292.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_292.jpg",
+      "bolme": "test",
+      "sha256": "f06f6c8e2de483eac817cf985681aa57f0b79a80278bbc45d0231e780a287c9b"
+    },
+    {
+      "dosya": "PermanentCrop_679.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_679.jpg",
+      "bolme": "test",
+      "sha256": "1804aedadaee558fb3c0f226baf13373d61ce6e642c3010e17e518a8d527d0af"
+    },
+    {
+      "dosya": "PermanentCrop_1355.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_1355.jpg",
+      "bolme": "test",
+      "sha256": "d9d5717b89258c298d8ae942a166fa4debb1b361e1c5b4d9bcf026304978d9e7"
+    },
+    {
+      "dosya": "PermanentCrop_1235.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_1235.jpg",
+      "bolme": "test",
+      "sha256": "2d927aebe534716b451f947870573cbc9806a173a600d88f6a0922981c9d5f5c"
+    },
+    {
+      "dosya": "PermanentCrop_1562.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_1562.jpg",
+      "bolme": "test",
+      "sha256": "76dedd2425cc0a73622254c26b690b16cac2ed2ebec3a645c4456c58e1bad0a2"
+    },
+    {
+      "dosya": "PermanentCrop_293.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_293.jpg",
+      "bolme": "test",
+      "sha256": "7b0743810c8b3225d43b0debcae942157aea08926293976c3fc0fe6d986fd16a"
+    },
+    {
+      "dosya": "PermanentCrop_489.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_489.jpg",
+      "bolme": "test",
+      "sha256": "00ee153abb9802d584cd6f774d4566f937079947d7eba7db34010664ca391889"
+    },
+    {
+      "dosya": "PermanentCrop_1855.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_1855.jpg",
+      "bolme": "test",
+      "sha256": "9012da91eff4bb99860abe864f2922ff6377e3ce5dc62a354cd91a8b01a9181f"
+    },
+    {
+      "dosya": "PermanentCrop_551.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_551.jpg",
+      "bolme": "test",
+      "sha256": "5228e26b3ba3762bf7a3fcaecd5f2af34cc9c2ff2bc03d8e045a8d8a44daf641"
+    },
+    {
+      "dosya": "PermanentCrop_1337.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_1337.jpg",
+      "bolme": "test",
+      "sha256": "2314fc3a5700077b991cf82ff88af35241ab785a9e730788468d90cd22e968ac"
+    },
+    {
+      "dosya": "PermanentCrop_1895.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_1895.jpg",
+      "bolme": "test",
+      "sha256": "0327b13b06a3ec884a2a54dbbd9470c83fe30c0115709736c97b37413f3bdec6"
+    },
+    {
+      "dosya": "PermanentCrop_1966.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_1966.jpg",
+      "bolme": "test",
+      "sha256": "3c098b227ce13212a3987dd141535102314dd7f64ec5a9673d46e69cde673609"
+    },
+    {
+      "dosya": "PermanentCrop_1823.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_1823.jpg",
+      "bolme": "test",
+      "sha256": "48ee2706fb0929ec1abeab0bd98facaa90c86db9fb2b264eb734dbf5f59fb72b"
+    },
+    {
+      "dosya": "PermanentCrop_1226.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_1226.jpg",
+      "bolme": "test",
+      "sha256": "1f96ca251939ecacd41b7fa8a15d4c8b320e63be22d730543fb8294f975569cf"
+    },
+    {
+      "dosya": "PermanentCrop_124.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_124.jpg",
+      "bolme": "test",
+      "sha256": "9e74059391498b4a8ea510416c1e4bb62554ecb6bd5d21df2b71a30adf84f3a1"
+    },
+    {
+      "dosya": "PermanentCrop_53.jpg",
+      "kaynak": "PermanentCrop/PermanentCrop_53.jpg",
+      "bolme": "test",
+      "sha256": "a1fbc98e34c053e8eadad88c3c6e1b0df24253ccacb5c63c3e48119883d8dca2"
+    },
+    {
+      "dosya": "Residential_1256.jpg",
+      "kaynak": "Residential/Residential_1256.jpg",
+      "bolme": "test",
+      "sha256": "72b64f35564732cc7b2b23a061a9da8b23f5dfbaec937c7060a21378a7198b92"
+    },
+    {
+      "dosya": "Residential_222.jpg",
+      "kaynak": "Residential/Residential_222.jpg",
+      "bolme": "test",
+      "sha256": "313525aa267fb2b9074435110fb637fcfa647dca901a498cc3105d766b9965fb"
+    },
+    {
+      "dosya": "Residential_285.jpg",
+      "kaynak": "Residential/Residential_285.jpg",
+      "bolme": "test",
+      "sha256": "0defe7963e369f3c68e846fccc234976aa83307ad0a3e7cd1cc7189843edef6f"
+    },
+    {
+      "dosya": "Residential_2378.jpg",
+      "kaynak": "Residential/Residential_2378.jpg",
+      "bolme": "test",
+      "sha256": "13b9175d603e7cc987786e1b853eb3d99b27a948450e6d8c5a2354a7c75172c7"
+    },
+    {
+      "dosya": "Residential_875.jpg",
+      "kaynak": "Residential/Residential_875.jpg",
+      "bolme": "test",
+      "sha256": "820749a5058f50948200798871e2bc036a72e1e6804242db5e073808e76be970"
+    },
+    {
+      "dosya": "Residential_525.jpg",
+      "kaynak": "Residential/Residential_525.jpg",
+      "bolme": "test",
+      "sha256": "35e536b9a1d6ebf7c8356deac1f80c42a406d974a930b1e9f06ac3a1f4c3a8cf"
+    },
+    {
+      "dosya": "Residential_2523.jpg",
+      "kaynak": "Residential/Residential_2523.jpg",
+      "bolme": "test",
+      "sha256": "77b8188425cfc4b8ff9f5eb045ffe1934e74eac3d05815c08ee97450673fa2b6"
+    },
+    {
+      "dosya": "Residential_22.jpg",
+      "kaynak": "Residential/Residential_22.jpg",
+      "bolme": "test",
+      "sha256": "d9578bfe85290c53eec34fa2ebe99ba603360849a796c3a6f966e915b00da91c"
+    },
+    {
+      "dosya": "Residential_230.jpg",
+      "kaynak": "Residential/Residential_230.jpg",
+      "bolme": "test",
+      "sha256": "e4d47c1772823c3be200f0ba1a40ad94a21fe7bc90d2f50015d2376525af681d"
+    },
+    {
+      "dosya": "Residential_2382.jpg",
+      "kaynak": "Residential/Residential_2382.jpg",
+      "bolme": "test",
+      "sha256": "c7aa4a0552f043b26349b88b893fbaebbf301c99ab058b59a9147f508519a27d"
+    },
+    {
+      "dosya": "Residential_2336.jpg",
+      "kaynak": "Residential/Residential_2336.jpg",
+      "bolme": "test",
+      "sha256": "d759a09bcc3e53da2d013a4d44c6f3a62882d98f723a725872cf79d3f61af874"
+    },
+    {
+      "dosya": "Residential_2236.jpg",
+      "kaynak": "Residential/Residential_2236.jpg",
+      "bolme": "test",
+      "sha256": "44c873d706ca817e956e091ac31925c81a8af78250dddb23719f1ba5e0201364"
+    },
+    {
+      "dosya": "Residential_451.jpg",
+      "kaynak": "Residential/Residential_451.jpg",
+      "bolme": "test",
+      "sha256": "644c0d75e6e9f3e7d9ac0ba84da38be79afa93544ef3904466b15e0decdbe1ad"
+    },
+    {
+      "dosya": "Residential_2375.jpg",
+      "kaynak": "Residential/Residential_2375.jpg",
+      "bolme": "test",
+      "sha256": "884d75328e92b8813ee3b3671c2fdd001273487b7133d3b014014aca3cc31190"
+    },
+    {
+      "dosya": "Residential_2463.jpg",
+      "kaynak": "Residential/Residential_2463.jpg",
+      "bolme": "test",
+      "sha256": "043871c7d80b2524b84af6acdf0933af18618064f9e53a67804225b76866a460"
+    },
+    {
+      "dosya": "Residential_365.jpg",
+      "kaynak": "Residential/Residential_365.jpg",
+      "bolme": "test",
+      "sha256": "638281ecf0b89229164898761ec6c39b668ab6c5f4d7097f46b5f897ece1499a"
+    },
+    {
+      "dosya": "Residential_900.jpg",
+      "kaynak": "Residential/Residential_900.jpg",
+      "bolme": "test",
+      "sha256": "3f1dba997f5e9ee47120af0d47e9d49c224d6456c651eddd55ee4d7cda868e31"
+    },
+    {
+      "dosya": "Residential_1658.jpg",
+      "kaynak": "Residential/Residential_1658.jpg",
+      "bolme": "test",
+      "sha256": "f2540f323fa47c6397a11ef8f505dd7622656e2a48d8d86054e98a1d7fe64c63"
+    },
+    {
+      "dosya": "Residential_114.jpg",
+      "kaynak": "Residential/Residential_114.jpg",
+      "bolme": "test",
+      "sha256": "fcbf44700e466818fa789c1fec26bb6fc74a4d77f6f59856221cd47c801564ee"
+    },
+    {
+      "dosya": "Residential_1210.jpg",
+      "kaynak": "Residential/Residential_1210.jpg",
+      "bolme": "test",
+      "sha256": "0a0285251dd8466bc48023e701f3ab36632cf9063ae9a5c4957b13a061b1ebb4"
+    },
+    {
+      "dosya": "River_867.jpg",
+      "kaynak": "River/River_867.jpg",
+      "bolme": "test",
+      "sha256": "61fe93ffacfe118073d3afb11cf3a454403e47601a63f12e3313ec35da195138"
+    },
+    {
+      "dosya": "River_485.jpg",
+      "kaynak": "River/River_485.jpg",
+      "bolme": "test",
+      "sha256": "4f8750d283a28f7b869d3d553b0e16053e2034d294726534cc16faa3836f7722"
+    },
+    {
+      "dosya": "River_1345.jpg",
+      "kaynak": "River/River_1345.jpg",
+      "bolme": "test",
+      "sha256": "630019ccf990a8fd4ab7f878b1215939c69963153e06e8ed12fdba61b69a78cd"
+    },
+    {
+      "dosya": "River_1354.jpg",
+      "kaynak": "River/River_1354.jpg",
+      "bolme": "test",
+      "sha256": "5abd0ef38e4e4e0e5795322cc4aa81a1eb416ffd57022a92f5decfe321137d64"
+    },
+    {
+      "dosya": "River_2057.jpg",
+      "kaynak": "River/River_2057.jpg",
+      "bolme": "test",
+      "sha256": "bd9779658c2f64175f208acce4c5ad046308a27e4fb4f13875489b191dda98d3"
+    },
+    {
+      "dosya": "River_1795.jpg",
+      "kaynak": "River/River_1795.jpg",
+      "bolme": "test",
+      "sha256": "b6fa8f817d42112438cd372f4efcb2abf06da5f6929274ff81c6644c95287e28"
+    },
+    {
+      "dosya": "River_2088.jpg",
+      "kaynak": "River/River_2088.jpg",
+      "bolme": "test",
+      "sha256": "5929f2b90d7a7f986fda2a832879d76cff0995f382070275ce0d5cac054f4a85"
+    },
+    {
+      "dosya": "River_1487.jpg",
+      "kaynak": "River/River_1487.jpg",
+      "bolme": "test",
+      "sha256": "c581939ae867a965216ef7a1612b7a157952741a2bb90a1011292a5d7edc5e70"
+    },
+    {
+      "dosya": "River_1657.jpg",
+      "kaynak": "River/River_1657.jpg",
+      "bolme": "test",
+      "sha256": "bd23d0510f00cd7f02d686c4668518b60294da7d3405c19e938794b0ed626fb1"
+    },
+    {
+      "dosya": "River_792.jpg",
+      "kaynak": "River/River_792.jpg",
+      "bolme": "test",
+      "sha256": "2ef214de8a6ff691f2bd12f4d23274591f5cbc60788df2b1c772c59e0aa0cdc3"
+    },
+    {
+      "dosya": "River_163.jpg",
+      "kaynak": "River/River_163.jpg",
+      "bolme": "test",
+      "sha256": "4d37b32bbd0b26190a12ebde5a15b8b80a35135df56eafa53222eb4ffaaba353"
+    },
+    {
+      "dosya": "River_2007.jpg",
+      "kaynak": "River/River_2007.jpg",
+      "bolme": "test",
+      "sha256": "19e2ceeaf387ca3e3934bf44b964d61eed451e7d421555e39dd6791e4b6ba528"
+    },
+    {
+      "dosya": "River_1340.jpg",
+      "kaynak": "River/River_1340.jpg",
+      "bolme": "test",
+      "sha256": "d5efbe3285df4055e09d71cbb690f6eeaddb40946c4679c3ae539ea8e5c7bb6f"
+    },
+    {
+      "dosya": "River_1800.jpg",
+      "kaynak": "River/River_1800.jpg",
+      "bolme": "test",
+      "sha256": "04eb990c5097b488e6d838d4f8a596529730ccbcad88073c2799952b458f7d1a"
+    },
+    {
+      "dosya": "River_1995.jpg",
+      "kaynak": "River/River_1995.jpg",
+      "bolme": "test",
+      "sha256": "d5795fbc51be3c6dbb108df6d9cfe209b46cc163954ceef84c619066adb0d599"
+    },
+    {
+      "dosya": "River_2413.jpg",
+      "kaynak": "River/River_2413.jpg",
+      "bolme": "test",
+      "sha256": "f45e3eed5a85de5be4e0203f4c46393c86baaa7f704fc7891491803cf3bd330f"
+    },
+    {
+      "dosya": "River_250.jpg",
+      "kaynak": "River/River_250.jpg",
+      "bolme": "test",
+      "sha256": "6d2801a1e805cae39474c82f53b9ee623f1ca24b3dd468f02019d533daa11b1a"
+    },
+    {
+      "dosya": "River_1969.jpg",
+      "kaynak": "River/River_1969.jpg",
+      "bolme": "test",
+      "sha256": "dc2d6504425745afcce580f9fbc6983666d8d4ffd09728afeb302fca2631afda"
+    },
+    {
+      "dosya": "River_1949.jpg",
+      "kaynak": "River/River_1949.jpg",
+      "bolme": "test",
+      "sha256": "f07209647edb1f00e8f2bb94377bda051674c243200d99f8a37245b6830b4feb"
+    },
+    {
+      "dosya": "River_2035.jpg",
+      "kaynak": "River/River_2035.jpg",
+      "bolme": "test",
+      "sha256": "0bb1b1c6d9d0612df11aa6a3700852b24ee27e0b0e9c70ccd91765b9a48c2386"
+    },
+    {
+      "dosya": "SeaLake_2861.jpg",
+      "kaynak": "SeaLake/SeaLake_2861.jpg",
+      "bolme": "test",
+      "sha256": "e2fc02a240da6a6283801f4aa18c23feaba1291757e622339fe01f420da2d7af"
+    },
+    {
+      "dosya": "SeaLake_1891.jpg",
+      "kaynak": "SeaLake/SeaLake_1891.jpg",
+      "bolme": "test",
+      "sha256": "f1e24a6a562c8d3b428516c61f6043f1618ffe9d0721bac808b2a6b5835fde23"
+    },
+    {
+      "dosya": "SeaLake_1018.jpg",
+      "kaynak": "SeaLake/SeaLake_1018.jpg",
+      "bolme": "test",
+      "sha256": "3e956141a07096870a58aefa891c5536d21bd082684b29d1606fd5534606b1ee"
+    },
+    {
+      "dosya": "SeaLake_1832.jpg",
+      "kaynak": "SeaLake/SeaLake_1832.jpg",
+      "bolme": "test",
+      "sha256": "e47faab1e372af5325acaf4de69fa4f72e010a34abcd9706a30d3ee2db6988e8"
+    },
+    {
+      "dosya": "SeaLake_2143.jpg",
+      "kaynak": "SeaLake/SeaLake_2143.jpg",
+      "bolme": "test",
+      "sha256": "4579853eb265b7c4419230d4290e226318a38525ed2927e8dee75e105d7178c8"
+    },
+    {
+      "dosya": "SeaLake_229.jpg",
+      "kaynak": "SeaLake/SeaLake_229.jpg",
+      "bolme": "test",
+      "sha256": "3caacdda3e2a7a7dcc264a7b3801c3fb369121a0bc190a549bed9d5705b94118"
+    },
+    {
+      "dosya": "SeaLake_1007.jpg",
+      "kaynak": "SeaLake/SeaLake_1007.jpg",
+      "bolme": "test",
+      "sha256": "993f5674252bd544767f50e9bae4b8e10bec541064222221d9113b064ef2cec0"
+    },
+    {
+      "dosya": "SeaLake_301.jpg",
+      "kaynak": "SeaLake/SeaLake_301.jpg",
+      "bolme": "test",
+      "sha256": "1496bf91cb8f9f42c73915824f842230b274e60a0e5d7c42c769e6451dcf85b4"
+    },
+    {
+      "dosya": "SeaLake_2058.jpg",
+      "kaynak": "SeaLake/SeaLake_2058.jpg",
+      "bolme": "test",
+      "sha256": "72d1e6f6306f6671a32c6d4f637e8174ce9eef200bdfcd6ff968a09d291613ef"
+    },
+    {
+      "dosya": "SeaLake_93.jpg",
+      "kaynak": "SeaLake/SeaLake_93.jpg",
+      "bolme": "test",
+      "sha256": "e630ffafa33bc1c8aaeb98333e328c5ec772ef90f99ddac7dcbe793da4ed82f7"
+    },
+    {
+      "dosya": "SeaLake_506.jpg",
+      "kaynak": "SeaLake/SeaLake_506.jpg",
+      "bolme": "test",
+      "sha256": "bc83b859d8d47a71a091a144a50c0663e9bcbecf627d8f09b190726b1a6c3e78"
+    },
+    {
+      "dosya": "SeaLake_562.jpg",
+      "kaynak": "SeaLake/SeaLake_562.jpg",
+      "bolme": "test",
+      "sha256": "4ed83d71cc3964fa7614492650122c1b6d63093b881c2206788166c01256095b"
+    },
+    {
+      "dosya": "SeaLake_2976.jpg",
+      "kaynak": "SeaLake/SeaLake_2976.jpg",
+      "bolme": "test",
+      "sha256": "8c437b3fafddcce045c50ce3651df0f022d16fe501824ce7c629b4b16a281985"
+    },
+    {
+      "dosya": "SeaLake_942.jpg",
+      "kaynak": "SeaLake/SeaLake_942.jpg",
+      "bolme": "test",
+      "sha256": "01125d1447c6b34804e1932a47bd4fa2102a0720ab3a6987a5fe755f5128bb85"
+    },
+    {
+      "dosya": "SeaLake_1711.jpg",
+      "kaynak": "SeaLake/SeaLake_1711.jpg",
+      "bolme": "test",
+      "sha256": "c45e31f7eccfe2c388bb1e69f62babe2f90c2319d93b17096062693430d5884a"
+    },
+    {
+      "dosya": "SeaLake_3.jpg",
+      "kaynak": "SeaLake/SeaLake_3.jpg",
+      "bolme": "test",
+      "sha256": "54ac3dc0c65dcbfaefad6a62bac885118fb0e147869d47b3b8a0e9805af1dcc2"
+    },
+    {
+      "dosya": "SeaLake_1113.jpg",
+      "kaynak": "SeaLake/SeaLake_1113.jpg",
+      "bolme": "test",
+      "sha256": "7208bf71ff81dcd13ce7cf40b3990b534dcd8099d83ad63a1344936097779254"
+    },
+    {
+      "dosya": "SeaLake_2779.jpg",
+      "kaynak": "SeaLake/SeaLake_2779.jpg",
+      "bolme": "test",
+      "sha256": "0eda2efcd4babd12284b3f760737dc34181d32c605fade1a8177e33a929eb8d2"
+    },
+    {
+      "dosya": "SeaLake_888.jpg",
+      "kaynak": "SeaLake/SeaLake_888.jpg",
+      "bolme": "test",
+      "sha256": "fe55a3c987cd84765b28127dc51e8e81467b19a6ec23f5970327547085c44a6b"
+    },
+    {
+      "dosya": "SeaLake_1230.jpg",
+      "kaynak": "SeaLake/SeaLake_1230.jpg",
+      "bolme": "test",
+      "sha256": "6f792d1fdac5d7d4f86151fdb3f25b057b7dcf4c991cfba8293a2b452dfe42d5"
+    }
+  ]
+}
