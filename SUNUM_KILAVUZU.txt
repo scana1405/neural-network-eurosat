@@ -38,21 +38,19 @@ Elle engel eklemeden suyun da kapandığını göster.
 
 6) EUROSAT'TA CNN VE OTOMATİK ENGEL ANALİZİ
 Rastgele EuroSAT seç. CNN sınıfı ve ayrı CAM + yerel yapı ayırıcı ve RGB engel analizi gelir.
-Tahmini engeller kırmızı; kullanıcı tarafından açılan geçitler mavidir.
+Tahmini engeller kırmızı; elle çizilen engeller koyu kırmızıdır.
 Uygun açık alan varsa A/B önerilir. Rotayı keşfet seç; rota engellerin
 dışında kalır. Kapalı hedef veya tamamen kapalı fotoğrafta rota çizilmez.
-Engel çiz ile ek alan kapat; Engeli sil / aç ile hatalı kırmızıyı düzelt.
-Otomatik tahmin ve elle düzeltmeler ayrı kaydedilir.
+Engel çiz ile ek alan kapat; Engeli sil yalnızca elle çizdiğini kaldırır,
+otomatik kırmızıyı açmaz.
 %97,15 sadece CNN'in 2700 görüntülük sınıflandırma doğruluğudur.
 Engel modülünde yalnızca 5 sanayi görüntüsünün kısmi, uzman onaysız işaretli
 bölgelerinde ön karşılaştırma var; tüm EuroSAT veya gerçek geçiş doğruluğu değildir.
 Yeni ayırıcı, yanlış kapatmayı azaltırken bazı koyu çatıları kaçırabiliyor.
 
 7) KAYIT
-Yüksek çözünürlüklü örneğe dön, hesapla, Sonucu kaydet.
-sonuclar/arayuz/eurosat veya sonuclar/arayuz/arazi içinde rota.png, maske.png, goruntu.png, sonuc.json,
-arazi_siniflari.png, otomatik_gecis_maskesi.png ve arazi_analizi.json
-üretilir; ek engel katmanı da ayrı saklanır. Sonraki kayıt aynı dosyaları yeniler.
+Arayüzde kaydetme düğmesi yoktur. Dosya çıktısı gerekirse komut satırında
+python eurosat_demo.py veya python otomatik_demo.py çalıştırılır.
 
 HOCA SORARSA
 - Sınıflandırmada üç MLP deneyi ve CNN karşılaştırılır. Hazır OpenEarthMap

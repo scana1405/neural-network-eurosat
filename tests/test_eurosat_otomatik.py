@@ -61,12 +61,17 @@ class OtomatikEuroSATTestleri(unittest.TestCase):
         self.assertEqual(s['durum'],'rota_hazir');np.testing.assert_array_equal(a.engel,once)
         self.assertIsNone(nokta_oner(np.zeros((64,64),bool)))
 
-    def test_arayuz_silgi_otomatik_engeli_acar_ek_engel_kapatir(self):
+    def test_arayuz_silgi_yalnizca_cizilen_engeli_siler(self):
         u=uygulama();u.eurosat_analiz=bos_analiz();u.eurosat_analiz.engel[30:35,30:35]=True
+        # Otomatik tahmin üzerinde silgi: tahmin kapalı kalır, mavi geçit izi oluşmaz.
         u.mod.get.return_value='sil';u._tikla(SimpleNamespace(x=315,y=325))
-        self.assertTrue(u.maske[32,31]);self.assertTrue(u.ek_gecit[32,31])
-        u.mod.get.return_value='engel';u._tikla(SimpleNamespace(x=315,y=325))
-        self.assertFalse(u.maske[32,31]);self.assertFalse(u.ek_gecit[32,31])
+        self.assertFalse(u.maske[32,31]);self.assertFalse(u.ek_gecit.any())
+        # Açık alana çizilen engel silgiyle tamamen kalkar.
+        u.mod.get.return_value='engel';u._tikla(SimpleNamespace(x=105,y=105))
+        self.assertTrue(u.ek_engel[10,10]);self.assertFalse(u.maske[10,10])
+        u.mod.get.return_value='sil';u._tikla(SimpleNamespace(x=105,y=105))
+        self.assertFalse(u.ek_engel.any());self.assertTrue(u.maske[10,10]);self.assertFalse(u.ek_gecit.any())
+        self.assertTrue(u.eurosat_analiz.engel[32,31])
 
     def test_analiz_beklerken_rota_engellenir(self):
         u=uygulama();u.eurosat_analiz=None;u._hesapla()

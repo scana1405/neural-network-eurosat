@@ -26,6 +26,7 @@ from veri import SINIFLAR
 from yapi_ayirici import tahmin_et as yapi_tahmini, model_bilgisi as yapi_model_bilgisi
 
 SURUM="eurosat-cam-yapi-v2"
+YAPI_SURUMLERI={'v2':"eurosat-cam-yapi-v2",'v3':"eurosat-cam-yapi-v3"}
 YONTEM="EuroSAT CNN CAM + yerel RGB yapı ayırıcı + su/bitki kuralları"
 NEDENLER=("Tahmini açık alan", "Su / su benzeri bölge", "Yoğun bitki örtüsü", "Yapı / çatı tahmini", "Çok karanlık / belirsiz", "Engel sınır payı")
 RENKLER=np.array([[179,214,152],[65,143,225],[56,137,91],[225,75,132],[145,137,153],[235,164,117]],dtype=np.uint8)
@@ -71,8 +72,12 @@ def _temizle(mask,en_az=4):
     return tut[labels]
 
 
-def rgb_doku_haritasi(resim,yerel,genel,yapi_kaniti=None):
-    """Saf işleme adımı: yerel kanıt + renk/doku; eşikler açıkça deneyimseldir."""
+def rgb_doku_haritasi(resim,yerel,genel,yapi_kaniti=None,yapi_kapisi='carpim'):
+    """Saf işleme adımı: yerel kanıt + renk/doku; eşikler açıkça deneyimseldir.
+
+    yapi_kapisi: 'carpim' (v2: ayırıcı × CNN kapısı) veya 'yumusak' (deney:
+    ayırıcı × (0,5+0,5·kapı)); yalnızca karşılaştırma için.
+    """
     rgb=ndi.gaussian_filter(np.asarray(resim.convert('RGB'),dtype=np.float32)/255,(.55,.55,0))
     if rgb.shape!=(64,64,3) or yerel.shape!=(10,64,64) or genel.shape!=(10,):
         raise ValueError("EuroSAT kanıt haritalarının boyutları uyuşmuyor.")
@@ -107,7 +112,10 @@ def rgb_doku_haritasi(resim,yerel,genel,yapi_kaniti=None):
     else:
         if yapi_kaniti.shape!=(64,64) or not np.isfinite(yapi_kaniti).all():
             raise ValueError('Yapı kanıtı haritası geçersiz.')
-        yapi_puan=np.clip(yapi_kaniti*np.clip(yapi/.5,0,1),0,1)
+        kapi=np.clip(yapi/.5,0,1)
+        if yapi_kapisi=='yumusak':kapi=.5+.5*kapi
+        elif yapi_kapisi!='carpim':raise ValueError('Bilinmeyen yapı kapısı.')
+        yapi_puan=np.clip(yapi_kaniti*kapi,0,1)
     puanlar=np.stack([su_puan,orman_puan,yapi_puan])
     ham=puanlar.max(0);sinif=puanlar.argmax(0)+1
     neden=np.zeros((64,64),dtype=np.uint8)
@@ -126,13 +134,16 @@ def rgb_doku_haritasi(resim,yerel,genel,yapi_kaniti=None):
     return engel,neden,ham.astype(np.float32),maliyet
 
 
-def analiz_et(resim,model,kayit,cihaz):
+def analiz_et(resim,model,kayit,cihaz,yapi_surumu='v2'):
+    """Varsayılan v2 yapı ayırıcısı. 'v3' deneyseldir: teşhis setinde daha iyi, nihai
+    testte tutarlı iyileşme göstermedi (sonuclar/yapi_v3/RAPOR.md)."""
+    if yapi_surumu not in YAPI_SURUMLERI:raise ValueError('Bilinmeyen yapı ayırıcı sürümü.')
     yerel,genel=sinif_kaniti(resim,model,kayit,cihaz)
-    engel,neden,puan,maliyet=rgb_doku_haritasi(resim,yerel,genel,yapi_tahmini(resim))
+    engel,neden,puan,maliyet=rgb_doku_haritasi(resim,yerel,genel,yapi_tahmini(resim,yapi_surumu))
     h=hashlib.sha256()
     for ad,t in sorted(model.state_dict().items()):
         h.update(ad.encode());h.update(t.detach().cpu().contiguous().numpy().tobytes())
-    bilgi={'analiz_turu':'eurosat_otomatik','yontem':YONTEM,'surum':SURUM,
+    bilgi={'analiz_turu':'eurosat_otomatik','yontem':YONTEM,'surum':YAPI_SURUMLERI[yapi_surumu],
            'goruntu_sha256':goruntu_ozeti(resim),'cnn_durum_sha256':h.hexdigest(),'boyut':[64,64],
            'otomatik_engel_tespiti':True,'engel_esigi':.57,'sinir_payi_piksel':{'su_bitki_belirsiz':1,'yapi':0},
            'cam_harita_boyutu':[8,8],'yonelim_sayisi':4,'cam_sicakligi':1.5,
@@ -140,7 +151,7 @@ def analiz_et(resim,model,kayit,cihaz):
            'nedenler':list(NEDENLER),'bagimsiz_tam_maske_dogrulugu_olculdu':False,'kismi_gorsel_dogrulama_var':True,
            'kaynak':'https://openaccess.thecvf.com/content_cvpr_2016/html/Zhou_Learning_Deep_Features_CVPR_2016_paper.html',
            'not':'CNN CAM kanıtı + kısmi görsel yapı/açık zemin referanslarıyla eğitilen ExtraTrees ayırıcı. Tam segmentasyon veya gerçek erişim etiketi değildir. Engel puanı kalibre edilmiş güven değildir. EuroSAT sınıflandırma doğruluğu bu maskenin doğruluğu değildir.',
-           **yapi_model_bilgisi()}
+           **yapi_model_bilgisi(yapi_surumu)}
     return EuroSATAnalizi(engel,neden,puan,maliyet,bilgi)
 
 

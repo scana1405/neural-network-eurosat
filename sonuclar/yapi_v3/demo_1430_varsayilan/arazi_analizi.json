@@ -1,0 +1,52 @@
+{
+  "analiz_turu": "eurosat_otomatik",
+  "yontem": "EuroSAT CNN CAM + yerel RGB yapı ayırıcı + su/bitki kuralları",
+  "surum": "eurosat-cam-yapi-v2",
+  "goruntu_sha256": "6b80e4ff313bba661ed3f6757906e358774d3959b1ed3743947faac9b319d8d8",
+  "cnn_durum_sha256": "04cb4762c6a1f2e51ad78955d97622b644474b67266156cf3e15f6b4afee6fb1",
+  "boyut": [
+    64,
+    64
+  ],
+  "otomatik_engel_tespiti": true,
+  "engel_esigi": 0.57,
+  "sinir_payi_piksel": {
+    "su_bitki_belirsiz": 1,
+    "yapi": 0
+  },
+  "cam_harita_boyutu": [
+    8,
+    8
+  ],
+  "yonelim_sayisi": 4,
+  "cam_sicakligi": 1.5,
+  "sinif_kaniti_genel": {
+    "AnnualCrop": 5.4915648417530605e-11,
+    "Forest": 1.3516688853257297e-12,
+    "HerbaceousVegetation": 1.2442727893358096e-05,
+    "Highway": 0.000886382011231035,
+    "Industrial": 0.9977622032165527,
+    "Pasture": 2.5518256734358147e-05,
+    "PermanentCrop": 0.00010843807103810832,
+    "Residential": 1.2479158613132313e-05,
+    "River": 0.0011925692670047283,
+    "SeaLake": 8.840748133565057e-10
+  },
+  "nedenler": [
+    "Tahmini açık alan",
+    "Su / su benzeri bölge",
+    "Yoğun bitki örtüsü",
+    "Yapı / çatı tahmini",
+    "Çok karanlık / belirsiz",
+    "Engel sınır payı"
+  ],
+  "bagimsiz_tam_maske_dogrulugu_olculdu": false,
+  "kismi_gorsel_dogrulama_var": true,
+  "kaynak": "https://openaccess.thecvf.com/content_cvpr_2016/html/Zhou_Learning_Deep_Features_CVPR_2016_paper.html",
+  "not": "CNN CAM kanıtı + kısmi görsel yapı/açık zemin referanslarıyla eğitilen ExtraTrees ayırıcı. Tam segmentasyon veya gerçek erişim etiketi değildir. Engel puanı kalibre edilmiş güven değildir. EuroSAT sınıflandırma doğruluğu bu maskenin doğruluğu değildir.",
+  "yapi_modeli": "ExtraTrees yapı/açık zemin ayırıcı",
+  "yapi_modeli_surumu": "v2",
+  "yapi_modeli_sha256": "371533d6fe62a1baaf6a606ab2eb589821c78f72eebdb5b4b39e5812dd209478",
+  "egitim_goruntu_sayisi": 4,
+  "referans_niteligi": "Codex görsel incelemesiyle kısmi iç bölge işaretlemesi. Kullanıcı/uzman onayı yok; gerçek erişim etiketi değildir."
+}

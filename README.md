@@ -39,16 +39,15 @@ Linux ve macOS'ta Python 3.13 sanal ortamı kullanın; `.venv/Scripts/python.exe
 
 ## Hocanın önünde hızlı gösterim
 
-Kurulumdan sonra `BASLAT.cmd` dosyasına çift tıklayın veya `.\.venv\Scripts\python.exe arayuz.py` çalıştırın. Sağ panel sığmazsa panelin üzerinde kaydırın. Ayrıntılı akış `SUNUM_KILAVUZU.txt` ve paketteki `Dino_Atlas_Gosterim_Kilavuzu.pdf` içindedir.
+Kurulumdan sonra `BASLAT.cmd` dosyasına çift tıklayın veya `.\.venv\Scripts\python.exe arayuz.py` çalıştırın. Sağ panel sığmazsa panelin üzerinde kaydırın. Ayrıntılı akış `SUNUM_KILAVUZU.txt` ve paketteki `Dino_Atlas_Gosterim_Kilavuzu.pdf` içindedir. PDF, `kilavuz_uret.py` ile yeniden üretilir (`pip install reportlab` gerekir); arayüz değişince betikteki metin güncellenip yeniden çalıştırılır.
 
 1. **Şehir haritası:** Analiz hazır mesajını bekleyin. **Arazi** modelin sınıflarını, **Geçiş** yeşil geçilebilir ve kırmızı kapalı alanları gösterir. Başlangıç A=(430,160), B=(1170,790). **Rotayı keşfet** ile yaklaşık 1232,9 piksel rota üretilir. Elle eklenen engel sayısı sıfırdır.
 2. **Bina hedefi:** Aynı görüntüde A'yı koruyun, B x=600 ve B y=400 yazıp **Rotayı keşfet** seçin. Program bina tahmininden dolayı hedefi reddeder; düz çizgiyle engelden geçmez.
 3. **Park alanı:** Örnek menüsünden seçin, analizi bekleyin ve **Rotayı keşfet** seçin. Hazır A=(900,600), B=(1000,600) çimendedir. Yaklaşık 106,6 piksel rotanın tüm pikselleri çimen tahminidir.
 4. **Su kıyısı:** Hazır A=(1000,1000) geçilebilir yol, B=(700,100) su tahminidir. Hesaplama hedefi otomatik reddeder. **Engel çiz** kullanmayın; amaç görüntüden kapanmayı göstermektir.
-5. **Rastgele EuroSAT:** 200 özgün 64×64 test örneğinden biri gelir. CNN sınıfının yanında, ayrı **CNN CAM + yerel yapı ayırıcı** modülü tahmini engelleri otomatik kırmızı boyar. Açık bileşende iki nokta önerilir; **Rotayı keşfet** aynı maskede rota arar. **Engel çiz** ek alan kapatır; **Engeli sil / aç** EuroSAT tahminindeki hatalı engeli açabilir. Açılan alanlar mavi, otomatik ve elle katmanlar ayrı kaydedilir. Yeni görüntü düzeltmeleri sıfırlar; yeniden Analiz et de eski düzeltmeleri sıfırlar. Başarısız analizde açık ızgaraya geri dönülmez. Tamamen kapalı görüntüde rota uydurulmaz.
-6. **Sonucu kaydet:** Son hesaplamayı EuroSAT için `sonuclar/arayuz/eurosat/`, yüksek çözünürlüklü arazi için `sonuclar/arayuz/arazi/` içine PNG ve JSON olarak yazar. Reddedilen hedef de kaydedilebilir. Sonraki kaydetme aynı dosyaları günceller. `sonuc.json`, model/görüntü özetini, geçiş kuralını, durumu, elle engel sayısını ve rota varsa uzunluk/maliyeti saklar.
+5. **Rastgele EuroSAT:** 200 özgün 64×64 test örneğinden biri gelir. CNN sınıfının yanında, ayrı **CNN CAM + yerel yapı ayırıcı** modülü tahmini engelleri otomatik kırmızı boyar. Açık bileşende iki nokta önerilir; **Rotayı keşfet** aynı maskede rota arar. **Engel çiz** ek alan kapatır (EuroSAT'ta tek piksel fırça). **Engeli sil** yalnızca elle çizilen engeli siler; otomatik tahmini açmaz. Yeni görüntü düzeltmeleri sıfırlar. Başarısız analizde açık ızgaraya geri dönülmez. Tamamen kapalı görüntüde rota uydurulmaz.
 
-Haritaya tıklamak için **A noktası** veya **B noktası** seçin. Sol üst (0,0), x sağa, y aşağı artar; koordinatlar özgün görüntü pikselidir. Tıklanan noktanın tahmini ve geçiş kararı haritanın altında açıklanır. Yüksek çözünürlüklü OpenEarthMap modunda silgi yalnızca elle eklenen engeli siler; otomatik engeli açmaz. EuroSAT’ın yaklaşık tahmininde ise **Engeli sil / aç** otomatik engeli de düzeltebilir. Dış kısıt her iki modda da yalnızca alan kapatabilir. Örnek görüntüyü yeniden seçmek ek kısıtları sıfırlar.
+Haritaya tıklamak için **A noktası** veya **B noktası** seçin. Sol üst (0,0), x sağa, y aşağı artar; koordinatlar özgün görüntü pikselidir. Tıklanan noktanın tahmini ve geçiş kararı haritanın altında açıklanır. Her iki modda da **Engeli sil** yalnızca elle eklenen engeli siler; otomatik engeli açmaz. Örnek görüntüyü yeniden seçmek elle çizilen engelleri sıfırlar. Arayüzde dış kısıt yükleme, ayrı "Analiz et" ve "Sonucu kaydet" düğmeleri yoktur; analiz örnek seçilince otomatik başlar. Tekrarlanabilir çıktılar için `eurosat_demo.py` ve `otomatik_demo.py` kullanılır.
 
 ## Otomatik analizin yöntemi ve sınırları
 
@@ -161,6 +160,17 @@ Yanlış kapatma azalırken bazı koyu/gri çatılar kaçırılır; özellikle I
 
 57 yazılım testi ve 200 görüntüde maske/rota tutarlılığı kontrolü yapılmıştır. Bunlar engel tespiti doğruluğu değildir. Yeni ayırıcıyla birlikte mevcut projede 4 EuroSAT sınıflandırma deneyi, hazır OpenEarthMap ve küçük ExtraTrees yapı ayırıcı olmak üzere **6 model yaklaşımı** vardır; gelismis_60 ayrı bir mimari değildir.
 
+## Gri çatı denemesi (v3, deneysel; varsayılan değil)
+
+Teşhis: Industrial_1430'da kaçırılan 51 çatı pikselinin 49'unda CNN yapı kanıtı yüksek (~0,97), yapı ayırıcı puanı ise düşük (~0,33). Yani sorun birleştirmede değil, ayırıcının gri çatıyı gri asfalttan ayıramamasında. Altı aday denendi: birleştirme değişikliği, eşik kontrolü, yeni veri, yeni öznitelik ve bunların birleşimleri. En iyisi v3 oldu: 7 geniş ölçek/şekil özniteliği, aynı eğitim verisi. v3 teşhis setinde FP 95→67 ve FN 51→47 verdi. Ancak seçimden önce görülmemiş 17 görüntülük nihai testte tutarlı iyileşme göstermedi (12 yapı görüntüsünün 3'ünde daha iyi, 7'sinde daha kötü). **Bu yüzden uygulama v2 ile çalışır.** v3 `analiz_et(..., yapi_surumu='v3')` ile kullanılabilir. Nihai test referansları Claude'un geçici görsel etiketleridir (`ornekler/yapi_referanslari_v3/`). Bütün sayılar, aday tablosu ve hâlâ hata veren örnekler `sonuclar/yapi_v3/RAPOR.md` içindedir.
+
+```powershell
+.\.venv\Scripts\python.exe deney\teshis.py            # hata kaynağı ayrıştırma
+.\.venv\Scripts\python.exe deney\adaylar.py teshis    # aday karşılaştırması (seçim)
+.\.venv\Scripts\python.exe karsilastir_v3.py          # v2/v3 teşhis + nihai test, önce/sonra ve A–B rota görselleri
+.\.venv\Scripts\python.exe -m pytest -q               # 63 test
+```
+
 ## Bağımsız engel değerlendirmesi
 
 Üç MLP ve CNN’in %63,07 / %74,67 / %93,93 / %97,15 sonuçları görüntü sınıflandırmasına aittir. Engel/rota doğruluğu olarak kullanılamaz. Bağımsız, kullanıcı/uzman onaylı ve tercihen tam piksel maskeleriyle yeni test hâlâ gereklidir.
@@ -175,6 +185,6 @@ Yanlış kapatma azalırken bazı koyu/gri çatılar kaçırılır; özellikle I
 .\.venv\Scripts\python.exe engel_degerlendir.py --referans referanslar/test.json --cikti sonuclar/engel_test.json
 ```
 
-Yeni nihai test için `ornekler/yapi_referanslari/` içindeki 9 görüntüyü ve önceki CAM eşiklerini ayarlarken kullanılan sınıf başına ilk iki demo fotoğrafını kullanmayın. Tam referans yokken sistemin kırmızı boyadığı yerleri doğru etiket kabul ederek başarı hesaplamayın.
+Yeni nihai test için `ornekler/yapi_referanslari/` içindeki 9 görüntüyü, `ornekler/yapi_referanslari_v3/` içindeki 25 görüntüyü (v3 deneyinin nihai testi artık kullanılmıştır) ve önceki CAM eşiklerini ayarlarken kullanılan sınıf başına ilk iki demo fotoğrafını kullanmayın. Tam referans yokken sistemin kırmızı boyadığı yerleri doğru etiket kabul ederek başarı hesaplamayın.
 
 Kaynaklar: [Zhou ve ark., CAM, CVPR 2016](https://openaccess.thecvf.com/content_cvpr_2016/html/Zhou_Learning_Deep_Features_CVPR_2016_paper.html), [scikit-learn ExtraTreesClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html). Bölgesel CNN kanıtı, piksel etiketi değildir. Yapı ayırıcı, referans işaretlemeleri ve geçiş birleştirmesi bu projenin deneysel katkısıdır.

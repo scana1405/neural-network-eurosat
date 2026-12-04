@@ -1,0 +1,87 @@
+[
+  {
+    "goruntu": "../eurosat_rastgele/Industrial_2408.jpg",
+    "maske": "Industrial_2408_referans.png",
+    "grup": "yapi"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Industrial_72.jpg",
+    "maske": "Industrial_72_referans.png",
+    "grup": "yapi"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Industrial_1476.jpg",
+    "maske": "Industrial_1476_referans.png",
+    "grup": "yapi"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Industrial_1889.jpg",
+    "maske": "Industrial_1889_referans.png",
+    "grup": "yapi"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Industrial_1286.jpg",
+    "maske": "Industrial_1286_referans.png",
+    "grup": "yapi"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Industrial_2423.jpg",
+    "maske": "Industrial_2423_referans.png",
+    "grup": "yapi"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Residential_2375.jpg",
+    "maske": "Residential_2375_referans.png",
+    "grup": "yapi"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Residential_285.jpg",
+    "maske": "Residential_285_referans.png",
+    "grup": "yapi"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Residential_22.jpg",
+    "maske": "Residential_22_referans.png",
+    "grup": "yapi"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Highway_2159.jpg",
+    "maske": "Highway_2159_referans.png",
+    "grup": "yapi"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Highway_422.jpg",
+    "maske": "Highway_422_referans.png",
+    "grup": "yapi"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Highway_2279.jpg",
+    "maske": "Highway_2279_referans.png",
+    "grup": "yapi"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/River_1949.jpg",
+    "maske": "River_1949_referans.png",
+    "grup": "su_bitki"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/River_2007.jpg",
+    "maske": "River_2007_referans.png",
+    "grup": "su_bitki"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/SeaLake_1891.jpg",
+    "maske": "SeaLake_1891_referans.png",
+    "grup": "su_bitki"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Forest_799.jpg",
+    "maske": "Forest_799_referans.png",
+    "grup": "su_bitki"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Forest_2842.jpg",
+    "maske": "Forest_2842_referans.png",
+    "grup": "su_bitki"
+  }
+]

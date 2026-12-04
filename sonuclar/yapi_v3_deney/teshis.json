@@ -1,0 +1,538 @@
+{
+ "egitim": {
+  "B_veri": {
+   "piksel": 2618,
+   "sinif": [
+    855,
+    1763
+   ]
+  },
+  "C_oz_eski": {
+   "piksel": 1017,
+   "sinif": [
+    567,
+    450
+   ]
+  },
+  "C_oz_veri": {
+   "piksel": 2618,
+   "sinif": [
+    855,
+    1763
+   ]
+  },
+  "D_dengeli": {
+   "piksel": 2618,
+   "sinif": [
+    855,
+    1763
+   ]
+  }
+ },
+ "adaylar": {
+  "v2": {
+   "toplam": {
+    "tp": 411,
+    "fp": 95,
+    "fn": 51,
+    "tn": 551,
+    "etiketli_piksel": 1108,
+    "dogruluk": 0.868231046931408,
+    "engel_precision": 0.8122529644268774,
+    "engel_recall": 0.8896103896103896,
+    "engel_f1": 0.8491735537190083,
+    "engel_iou": 0.7378815080789947,
+    "acik_iou": 0.7905308464849354
+   },
+   "gruplar": {
+    "yapi": {
+     "tp": 411,
+     "fp": 95,
+     "fn": 51,
+     "tn": 551,
+     "etiketli_piksel": 1108,
+     "dogruluk": 0.868231046931408,
+     "engel_precision": 0.8122529644268774,
+     "engel_recall": 0.8896103896103896,
+     "engel_f1": 0.8491735537190083,
+     "engel_iou": 0.7378815080789947,
+     "acik_iou": 0.7905308464849354
+    }
+   },
+   "goruntuler": [
+    {
+     "goruntu": "Industrial_2111",
+     "grup": "yapi",
+     "tp": 48,
+     "fp": 5,
+     "fn": 0,
+     "tn": 169
+    },
+    {
+     "goruntu": "Industrial_2395",
+     "grup": "yapi",
+     "tp": 74,
+     "fp": 20,
+     "fn": 0,
+     "tn": 67
+    },
+    {
+     "goruntu": "Industrial_625",
+     "grup": "yapi",
+     "tp": 118,
+     "fp": 34,
+     "fn": 0,
+     "tn": 207
+    },
+    {
+     "goruntu": "Industrial_2440",
+     "grup": "yapi",
+     "tp": 155,
+     "fp": 36,
+     "fn": 0,
+     "tn": 54
+    },
+    {
+     "goruntu": "Industrial_1430",
+     "grup": "yapi",
+     "tp": 16,
+     "fp": 0,
+     "fn": 51,
+     "tn": 54
+    }
+   ]
+  },
+  "A_yumusak": {
+   "toplam": {
+    "tp": 411,
+    "fp": 95,
+    "fn": 51,
+    "tn": 551,
+    "etiketli_piksel": 1108,
+    "dogruluk": 0.868231046931408,
+    "engel_precision": 0.8122529644268774,
+    "engel_recall": 0.8896103896103896,
+    "engel_f1": 0.8491735537190083,
+    "engel_iou": 0.7378815080789947,
+    "acik_iou": 0.7905308464849354
+   },
+   "gruplar": {
+    "yapi": {
+     "tp": 411,
+     "fp": 95,
+     "fn": 51,
+     "tn": 551,
+     "etiketli_piksel": 1108,
+     "dogruluk": 0.868231046931408,
+     "engel_precision": 0.8122529644268774,
+     "engel_recall": 0.8896103896103896,
+     "engel_f1": 0.8491735537190083,
+     "engel_iou": 0.7378815080789947,
+     "acik_iou": 0.7905308464849354
+    }
+   },
+   "goruntuler": [
+    {
+     "goruntu": "Industrial_2111",
+     "grup": "yapi",
+     "tp": 48,
+     "fp": 5,
+     "fn": 0,
+     "tn": 169
+    },
+    {
+     "goruntu": "Industrial_2395",
+     "grup": "yapi",
+     "tp": 74,
+     "fp": 20,
+     "fn": 0,
+     "tn": 67
+    },
+    {
+     "goruntu": "Industrial_625",
+     "grup": "yapi",
+     "tp": 118,
+     "fp": 34,
+     "fn": 0,
+     "tn": 207
+    },
+    {
+     "goruntu": "Industrial_2440",
+     "grup": "yapi",
+     "tp": 155,
+     "fp": 36,
+     "fn": 0,
+     "tn": 54
+    },
+    {
+     "goruntu": "Industrial_1430",
+     "grup": "yapi",
+     "tp": 16,
+     "fp": 0,
+     "fn": 51,
+     "tn": 54
+    }
+   ]
+  },
+  "K_esik050": {
+   "toplam": {
+    "tp": 420,
+    "fp": 134,
+    "fn": 42,
+    "tn": 512,
+    "etiketli_piksel": 1108,
+    "dogruluk": 0.8411552346570397,
+    "engel_precision": 0.7581227436823105,
+    "engel_recall": 0.9090909090909091,
+    "engel_f1": 0.8267716535433071,
+    "engel_iou": 0.7046979865771812,
+    "acik_iou": 0.7441860465116279
+   },
+   "gruplar": {
+    "yapi": {
+     "tp": 420,
+     "fp": 134,
+     "fn": 42,
+     "tn": 512,
+     "etiketli_piksel": 1108,
+     "dogruluk": 0.8411552346570397,
+     "engel_precision": 0.7581227436823105,
+     "engel_recall": 0.9090909090909091,
+     "engel_f1": 0.8267716535433071,
+     "engel_iou": 0.7046979865771812,
+     "acik_iou": 0.7441860465116279
+    }
+   },
+   "goruntuler": [
+    {
+     "goruntu": "Industrial_2111",
+     "grup": "yapi",
+     "tp": 48,
+     "fp": 7,
+     "fn": 0,
+     "tn": 167
+    },
+    {
+     "goruntu": "Industrial_2395",
+     "grup": "yapi",
+     "tp": 74,
+     "fp": 28,
+     "fn": 0,
+     "tn": 59
+    },
+    {
+     "goruntu": "Industrial_625",
+     "grup": "yapi",
+     "tp": 118,
+     "fp": 55,
+     "fn": 0,
+     "tn": 186
+    },
+    {
+     "goruntu": "Industrial_2440",
+     "grup": "yapi",
+     "tp": 155,
+     "fp": 44,
+     "fn": 0,
+     "tn": 46
+    },
+    {
+     "goruntu": "Industrial_1430",
+     "grup": "yapi",
+     "tp": 25,
+     "fp": 0,
+     "fn": 42,
+     "tn": 54
+    }
+   ]
+  },
+  "B_veri": {
+   "toplam": {
+    "tp": 436,
+    "fp": 114,
+    "fn": 26,
+    "tn": 532,
+    "etiketli_piksel": 1108,
+    "dogruluk": 0.8736462093862816,
+    "engel_precision": 0.7927272727272727,
+    "engel_recall": 0.9437229437229437,
+    "engel_f1": 0.8616600790513834,
+    "engel_iou": 0.7569444444444444,
+    "acik_iou": 0.7916666666666666
+   },
+   "gruplar": {
+    "yapi": {
+     "tp": 436,
+     "fp": 114,
+     "fn": 26,
+     "tn": 532,
+     "etiketli_piksel": 1108,
+     "dogruluk": 0.8736462093862816,
+     "engel_precision": 0.7927272727272727,
+     "engel_recall": 0.9437229437229437,
+     "engel_f1": 0.8616600790513834,
+     "engel_iou": 0.7569444444444444,
+     "acik_iou": 0.7916666666666666
+    }
+   },
+   "goruntuler": [
+    {
+     "goruntu": "Industrial_2111",
+     "grup": "yapi",
+     "tp": 48,
+     "fp": 5,
+     "fn": 0,
+     "tn": 169
+    },
+    {
+     "goruntu": "Industrial_2395",
+     "grup": "yapi",
+     "tp": 74,
+     "fp": 19,
+     "fn": 0,
+     "tn": 68
+    },
+    {
+     "goruntu": "Industrial_625",
+     "grup": "yapi",
+     "tp": 118,
+     "fp": 26,
+     "fn": 0,
+     "tn": 215
+    },
+    {
+     "goruntu": "Industrial_2440",
+     "grup": "yapi",
+     "tp": 155,
+     "fp": 44,
+     "fn": 0,
+     "tn": 46
+    },
+    {
+     "goruntu": "Industrial_1430",
+     "grup": "yapi",
+     "tp": 41,
+     "fp": 20,
+     "fn": 26,
+     "tn": 34
+    }
+   ]
+  },
+  "C_oz_eski": {
+   "toplam": {
+    "tp": 415,
+    "fp": 67,
+    "fn": 47,
+    "tn": 579,
+    "etiketli_piksel": 1108,
+    "dogruluk": 0.8971119133574007,
+    "engel_precision": 0.8609958506224067,
+    "engel_recall": 0.8982683982683982,
+    "engel_f1": 0.8792372881355932,
+    "engel_iou": 0.7844990548204159,
+    "acik_iou": 0.8354978354978355
+   },
+   "gruplar": {
+    "yapi": {
+     "tp": 415,
+     "fp": 67,
+     "fn": 47,
+     "tn": 579,
+     "etiketli_piksel": 1108,
+     "dogruluk": 0.8971119133574007,
+     "engel_precision": 0.8609958506224067,
+     "engel_recall": 0.8982683982683982,
+     "engel_f1": 0.8792372881355932,
+     "engel_iou": 0.7844990548204159,
+     "acik_iou": 0.8354978354978355
+    }
+   },
+   "goruntuler": [
+    {
+     "goruntu": "Industrial_2111",
+     "grup": "yapi",
+     "tp": 48,
+     "fp": 4,
+     "fn": 0,
+     "tn": 170
+    },
+    {
+     "goruntu": "Industrial_2395",
+     "grup": "yapi",
+     "tp": 74,
+     "fp": 20,
+     "fn": 0,
+     "tn": 67
+    },
+    {
+     "goruntu": "Industrial_625",
+     "grup": "yapi",
+     "tp": 118,
+     "fp": 21,
+     "fn": 0,
+     "tn": 220
+    },
+    {
+     "goruntu": "Industrial_2440",
+     "grup": "yapi",
+     "tp": 155,
+     "fp": 22,
+     "fn": 0,
+     "tn": 68
+    },
+    {
+     "goruntu": "Industrial_1430",
+     "grup": "yapi",
+     "tp": 20,
+     "fp": 0,
+     "fn": 47,
+     "tn": 54
+    }
+   ]
+  },
+  "C_oz_veri": {
+   "toplam": {
+    "tp": 440,
+    "fp": 150,
+    "fn": 22,
+    "tn": 496,
+    "etiketli_piksel": 1108,
+    "dogruluk": 0.8447653429602888,
+    "engel_precision": 0.7457627118644068,
+    "engel_recall": 0.9523809523809523,
+    "engel_f1": 0.8365019011406845,
+    "engel_iou": 0.7189542483660131,
+    "acik_iou": 0.7425149700598802
+   },
+   "gruplar": {
+    "yapi": {
+     "tp": 440,
+     "fp": 150,
+     "fn": 22,
+     "tn": 496,
+     "etiketli_piksel": 1108,
+     "dogruluk": 0.8447653429602888,
+     "engel_precision": 0.7457627118644068,
+     "engel_recall": 0.9523809523809523,
+     "engel_f1": 0.8365019011406845,
+     "engel_iou": 0.7189542483660131,
+     "acik_iou": 0.7425149700598802
+    }
+   },
+   "goruntuler": [
+    {
+     "goruntu": "Industrial_2111",
+     "grup": "yapi",
+     "tp": 48,
+     "fp": 20,
+     "fn": 0,
+     "tn": 154
+    },
+    {
+     "goruntu": "Industrial_2395",
+     "grup": "yapi",
+     "tp": 74,
+     "fp": 32,
+     "fn": 0,
+     "tn": 55
+    },
+    {
+     "goruntu": "Industrial_625",
+     "grup": "yapi",
+     "tp": 118,
+     "fp": 37,
+     "fn": 0,
+     "tn": 204
+    },
+    {
+     "goruntu": "Industrial_2440",
+     "grup": "yapi",
+     "tp": 155,
+     "fp": 37,
+     "fn": 0,
+     "tn": 53
+    },
+    {
+     "goruntu": "Industrial_1430",
+     "grup": "yapi",
+     "tp": 45,
+     "fp": 24,
+     "fn": 22,
+     "tn": 30
+    }
+   ]
+  },
+  "D_dengeli": {
+   "toplam": {
+    "tp": 444,
+    "fp": 154,
+    "fn": 18,
+    "tn": 492,
+    "etiketli_piksel": 1108,
+    "dogruluk": 0.8447653429602888,
+    "engel_precision": 0.7424749163879598,
+    "engel_recall": 0.961038961038961,
+    "engel_f1": 0.8377358490566038,
+    "engel_iou": 0.7207792207792207,
+    "acik_iou": 0.7409638554216867
+   },
+   "gruplar": {
+    "yapi": {
+     "tp": 444,
+     "fp": 154,
+     "fn": 18,
+     "tn": 492,
+     "etiketli_piksel": 1108,
+     "dogruluk": 0.8447653429602888,
+     "engel_precision": 0.7424749163879598,
+     "engel_recall": 0.961038961038961,
+     "engel_f1": 0.8377358490566038,
+     "engel_iou": 0.7207792207792207,
+     "acik_iou": 0.7409638554216867
+    }
+   },
+   "goruntuler": [
+    {
+     "goruntu": "Industrial_2111",
+     "grup": "yapi",
+     "tp": 48,
+     "fp": 17,
+     "fn": 0,
+     "tn": 157
+    },
+    {
+     "goruntu": "Industrial_2395",
+     "grup": "yapi",
+     "tp": 74,
+     "fp": 37,
+     "fn": 0,
+     "tn": 50
+    },
+    {
+     "goruntu": "Industrial_625",
+     "grup": "yapi",
+     "tp": 118,
+     "fp": 36,
+     "fn": 0,
+     "tn": 205
+    },
+    {
+     "goruntu": "Industrial_2440",
+     "grup": "yapi",
+     "tp": 155,
+     "fp": 33,
+     "fn": 0,
+     "tn": 57
+    },
+    {
+     "goruntu": "Industrial_1430",
+     "grup": "yapi",
+     "tp": 49,
+     "fp": 31,
+     "fn": 18,
+     "tn": 23
+    }
+   ]
+  }
+ }
+}

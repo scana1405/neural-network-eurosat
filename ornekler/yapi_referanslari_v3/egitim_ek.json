@@ -1,0 +1,42 @@
+[
+  {
+    "goruntu": "../eurosat_rastgele/Industrial_1500.jpg",
+    "maske": "Industrial_1500_referans.png",
+    "grup": "egitim"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Industrial_1511.jpg",
+    "maske": "Industrial_1511_referans.png",
+    "grup": "egitim"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Industrial_1504.jpg",
+    "maske": "Industrial_1504_referans.png",
+    "grup": "egitim"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Industrial_429.jpg",
+    "maske": "Industrial_429_referans.png",
+    "grup": "egitim"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Industrial_570.jpg",
+    "maske": "Industrial_570_referans.png",
+    "grup": "egitim"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Residential_451.jpg",
+    "maske": "Residential_451_referans.png",
+    "grup": "egitim"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Highway_172.jpg",
+    "maske": "Highway_172_referans.png",
+    "grup": "egitim"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Highway_1468.jpg",
+    "maske": "Highway_1468_referans.png",
+    "grup": "egitim"
+  }
+]
