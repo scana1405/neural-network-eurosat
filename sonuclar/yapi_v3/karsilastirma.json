@@ -1,0 +1,765 @@
+{
+  "not": "v2 ve v3 EuroSAT engel maskelerini aynı referanslarda karşılaştırır; A–B rota gösterimleri üretir.\n\nİki referans seti:\n  teshis  ornekler/yapi_referanslari/dogrulama.json — v2'nin 1.108 piksellik 5 görüntüsü\n          (Codex görsel işaretlemesi). Hata teşhisi ve aday seçimi burada yapıldı.\n  nihai   ornekler/yapi_referanslari_v3/nihai_test.json — 17 görüntü, aday seçiminden\n          önce görülmemiş; Claude'un GEÇİCİ GÖRSEL ETİKETLERİ (model çıktısı görülmeden).\nSonuçlar yalnızca işaretli piksellere aittir; tam görüntü veya gerçek erişim doğruluğu değildir.",
+  "setler": {
+    "teshis": {
+      "goruntuler": [
+        {
+          "goruntu": "Industrial_2111",
+          "grup": "yapi",
+          "v2": {
+            "tp": 48,
+            "fp": 5,
+            "fn": 0,
+            "tn": 169
+          },
+          "v2_tum_goruntu_engel_yuzde": 17.96875,
+          "v3": {
+            "tp": 48,
+            "fp": 4,
+            "fn": 0,
+            "tn": 170
+          },
+          "v3_tum_goruntu_engel_yuzde": 17.1875
+        },
+        {
+          "goruntu": "Industrial_2395",
+          "grup": "yapi",
+          "v2": {
+            "tp": 74,
+            "fp": 20,
+            "fn": 0,
+            "tn": 67
+          },
+          "v2_tum_goruntu_engel_yuzde": 32.03125,
+          "v3": {
+            "tp": 74,
+            "fp": 20,
+            "fn": 0,
+            "tn": 67
+          },
+          "v3_tum_goruntu_engel_yuzde": 33.10546875
+        },
+        {
+          "goruntu": "Industrial_625",
+          "grup": "yapi",
+          "v2": {
+            "tp": 118,
+            "fp": 34,
+            "fn": 0,
+            "tn": 207
+          },
+          "v2_tum_goruntu_engel_yuzde": 28.515625,
+          "v3": {
+            "tp": 118,
+            "fp": 21,
+            "fn": 0,
+            "tn": 220
+          },
+          "v3_tum_goruntu_engel_yuzde": 25.5615234375
+        },
+        {
+          "goruntu": "Industrial_2440",
+          "grup": "yapi",
+          "v2": {
+            "tp": 155,
+            "fp": 36,
+            "fn": 0,
+            "tn": 54
+          },
+          "v2_tum_goruntu_engel_yuzde": 59.5458984375,
+          "v3": {
+            "tp": 155,
+            "fp": 22,
+            "fn": 0,
+            "tn": 68
+          },
+          "v3_tum_goruntu_engel_yuzde": 52.9052734375
+        },
+        {
+          "goruntu": "Industrial_1430",
+          "grup": "yapi",
+          "v2": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 51,
+            "tn": 54
+          },
+          "v2_tum_goruntu_engel_yuzde": 12.1826171875,
+          "v3": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 47,
+            "tn": 54
+          },
+          "v3_tum_goruntu_engel_yuzde": 14.9169921875
+        }
+      ],
+      "toplam": {
+        "v2": {
+          "tp": 411,
+          "fp": 95,
+          "fn": 51,
+          "tn": 551,
+          "etiketli_piksel": 1108,
+          "dogruluk": 0.868231046931408,
+          "engel_precision": 0.8122529644268774,
+          "engel_recall": 0.8896103896103896,
+          "engel_f1": 0.8491735537190083,
+          "engel_iou": 0.7378815080789947,
+          "acik_iou": 0.7905308464849354
+        },
+        "v3": {
+          "tp": 415,
+          "fp": 67,
+          "fn": 47,
+          "tn": 579,
+          "etiketli_piksel": 1108,
+          "dogruluk": 0.8971119133574007,
+          "engel_precision": 0.8609958506224067,
+          "engel_recall": 0.8982683982683982,
+          "engel_f1": 0.8792372881355932,
+          "engel_iou": 0.7844990548204159,
+          "acik_iou": 0.8354978354978355
+        }
+      },
+      "gruplar": {
+        "yapi/v2": {
+          "tp": 411,
+          "fp": 95,
+          "fn": 51,
+          "tn": 551,
+          "etiketli_piksel": 1108,
+          "dogruluk": 0.868231046931408,
+          "engel_precision": 0.8122529644268774,
+          "engel_recall": 0.8896103896103896,
+          "engel_f1": 0.8491735537190083,
+          "engel_iou": 0.7378815080789947,
+          "acik_iou": 0.7905308464849354
+        },
+        "yapi/v3": {
+          "tp": 415,
+          "fp": 67,
+          "fn": 47,
+          "tn": 579,
+          "etiketli_piksel": 1108,
+          "dogruluk": 0.8971119133574007,
+          "engel_precision": 0.8609958506224067,
+          "engel_recall": 0.8982683982683982,
+          "engel_f1": 0.8792372881355932,
+          "engel_iou": 0.7844990548204159,
+          "acik_iou": 0.8354978354978355
+        }
+      }
+    },
+    "nihai": {
+      "goruntuler": [
+        {
+          "goruntu": "Industrial_2408",
+          "grup": "yapi",
+          "v2": {
+            "tp": 64,
+            "fp": 0,
+            "fn": 16,
+            "tn": 0
+          },
+          "v2_tum_goruntu_engel_yuzde": 30.419921875,
+          "v3": {
+            "tp": 66,
+            "fp": 0,
+            "fn": 14,
+            "tn": 0
+          },
+          "v3_tum_goruntu_engel_yuzde": 24.90234375
+        },
+        {
+          "goruntu": "Industrial_72",
+          "grup": "yapi",
+          "v2": {
+            "tp": 105,
+            "fp": 1,
+            "fn": 91,
+            "tn": 62
+          },
+          "v2_tum_goruntu_engel_yuzde": 23.9501953125,
+          "v3": {
+            "tp": 127,
+            "fp": 0,
+            "fn": 69,
+            "tn": 63
+          },
+          "v3_tum_goruntu_engel_yuzde": 20.0927734375
+        },
+        {
+          "goruntu": "Industrial_1476",
+          "grup": "yapi",
+          "v2": {
+            "tp": 225,
+            "fp": 0,
+            "fn": 3,
+            "tn": 0
+          },
+          "v2_tum_goruntu_engel_yuzde": 24.0478515625,
+          "v3": {
+            "tp": 224,
+            "fp": 0,
+            "fn": 4,
+            "tn": 0
+          },
+          "v3_tum_goruntu_engel_yuzde": 18.9208984375
+        },
+        {
+          "goruntu": "Industrial_1889",
+          "grup": "yapi",
+          "v2": {
+            "tp": 55,
+            "fp": 0,
+            "fn": 43,
+            "tn": 0
+          },
+          "v2_tum_goruntu_engel_yuzde": 14.2333984375,
+          "v3": {
+            "tp": 54,
+            "fp": 0,
+            "fn": 44,
+            "tn": 0
+          },
+          "v3_tum_goruntu_engel_yuzde": 13.7451171875
+        },
+        {
+          "goruntu": "Industrial_1286",
+          "grup": "yapi",
+          "v2": {
+            "tp": 69,
+            "fp": 0,
+            "fn": 44,
+            "tn": 0
+          },
+          "v2_tum_goruntu_engel_yuzde": 12.0361328125,
+          "v3": {
+            "tp": 62,
+            "fp": 0,
+            "fn": 51,
+            "tn": 0
+          },
+          "v3_tum_goruntu_engel_yuzde": 11.865234375
+        },
+        {
+          "goruntu": "Industrial_2423",
+          "grup": "yapi",
+          "v2": {
+            "tp": 42,
+            "fp": 0,
+            "fn": 20,
+            "tn": 35
+          },
+          "v2_tum_goruntu_engel_yuzde": 20.6298828125,
+          "v3": {
+            "tp": 42,
+            "fp": 0,
+            "fn": 20,
+            "tn": 35
+          },
+          "v3_tum_goruntu_engel_yuzde": 21.5576171875
+        },
+        {
+          "goruntu": "Residential_2375",
+          "grup": "yapi",
+          "v2": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 14,
+            "tn": 0
+          },
+          "v2_tum_goruntu_engel_yuzde": 0.48828125,
+          "v3": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 15,
+            "tn": 0
+          },
+          "v3_tum_goruntu_engel_yuzde": 0.1708984375
+        },
+        {
+          "goruntu": "Residential_285",
+          "grup": "yapi",
+          "v2": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 10,
+            "tn": 0
+          },
+          "v2_tum_goruntu_engel_yuzde": 4.9560546875,
+          "v3": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 16,
+            "tn": 0
+          },
+          "v3_tum_goruntu_engel_yuzde": 1.66015625
+        },
+        {
+          "goruntu": "Residential_22",
+          "grup": "yapi",
+          "v2": {
+            "tp": 0,
+            "fp": 31,
+            "fn": 68,
+            "tn": 153
+          },
+          "v2_tum_goruntu_engel_yuzde": 5.419921875,
+          "v3": {
+            "tp": 0,
+            "fp": 26,
+            "fn": 68,
+            "tn": 158
+          },
+          "v3_tum_goruntu_engel_yuzde": 5.56640625
+        },
+        {
+          "goruntu": "Highway_2159",
+          "grup": "yapi",
+          "v2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 400
+          },
+          "v2_tum_goruntu_engel_yuzde": 1.171875,
+          "v3": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 400
+          },
+          "v3_tum_goruntu_engel_yuzde": 1.171875
+        },
+        {
+          "goruntu": "Highway_422",
+          "grup": "yapi",
+          "v2": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 43,
+            "tn": 102
+          },
+          "v2_tum_goruntu_engel_yuzde": 4.296875,
+          "v3": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 44,
+            "tn": 102
+          },
+          "v3_tum_goruntu_engel_yuzde": 2.8564453125
+        },
+        {
+          "goruntu": "Highway_2279",
+          "grup": "yapi",
+          "v2": {
+            "tp": 36,
+            "fp": 0,
+            "fn": 23,
+            "tn": 186
+          },
+          "v2_tum_goruntu_engel_yuzde": 5.4931640625,
+          "v3": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 27,
+            "tn": 186
+          },
+          "v3_tum_goruntu_engel_yuzde": 4.0771484375
+        },
+        {
+          "goruntu": "River_1949",
+          "grup": "su_bitki",
+          "v2": {
+            "tp": 760,
+            "fp": 0,
+            "fn": 128,
+            "tn": 494
+          },
+          "v2_tum_goruntu_engel_yuzde": 43.06640625,
+          "v3": {
+            "tp": 760,
+            "fp": 0,
+            "fn": 128,
+            "tn": 494
+          },
+          "v3_tum_goruntu_engel_yuzde": 43.06640625
+        },
+        {
+          "goruntu": "River_2007",
+          "grup": "su_bitki",
+          "v2": {
+            "tp": 49,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "v2_tum_goruntu_engel_yuzde": 82.2265625,
+          "v3": {
+            "tp": 49,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "v3_tum_goruntu_engel_yuzde": 82.2265625
+        },
+        {
+          "goruntu": "SeaLake_1891",
+          "grup": "su_bitki",
+          "v2": {
+            "tp": 2109,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "v2_tum_goruntu_engel_yuzde": 100.0,
+          "v3": {
+            "tp": 2109,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0
+          },
+          "v3_tum_goruntu_engel_yuzde": 100.0
+        },
+        {
+          "goruntu": "Forest_799",
+          "grup": "su_bitki",
+          "v2": {
+            "tp": 3566,
+            "fp": 0,
+            "fn": 34,
+            "tn": 0
+          },
+          "v2_tum_goruntu_engel_yuzde": 99.169921875,
+          "v3": {
+            "tp": 3566,
+            "fp": 0,
+            "fn": 34,
+            "tn": 0
+          },
+          "v3_tum_goruntu_engel_yuzde": 99.169921875
+        },
+        {
+          "goruntu": "Forest_2842",
+          "grup": "su_bitki",
+          "v2": {
+            "tp": 3189,
+            "fp": 0,
+            "fn": 411,
+            "tn": 0
+          },
+          "v2_tum_goruntu_engel_yuzde": 89.55078125,
+          "v3": {
+            "tp": 3189,
+            "fp": 0,
+            "fn": 411,
+            "tn": 0
+          },
+          "v3_tum_goruntu_engel_yuzde": 89.55078125
+        }
+      ],
+      "toplam": {
+        "v2": {
+          "tp": 10309,
+          "fp": 32,
+          "fn": 948,
+          "tn": 1432,
+          "etiketli_piksel": 12721,
+          "dogruluk": 0.9229620312868485,
+          "engel_precision": 0.9969055217096993,
+          "engel_recall": 0.9157857333214888,
+          "engel_f1": 0.9546254282803963,
+          "engel_iou": 0.9131898308087519,
+          "acik_iou": 0.593698175787728
+        },
+        "v3": {
+          "tp": 10312,
+          "fp": 26,
+          "fn": 945,
+          "tn": 1438,
+          "etiketli_piksel": 12721,
+          "dogruluk": 0.923669522836255,
+          "engel_precision": 0.9974850067711356,
+          "engel_recall": 0.9160522341654082,
+          "engel_f1": 0.9550358879370224,
+          "engel_iou": 0.913941327661083,
+          "acik_iou": 0.5969281859692819
+        }
+      },
+      "gruplar": {
+        "yapi/v2": {
+          "tp": 636,
+          "fp": 32,
+          "fn": 375,
+          "tn": 938,
+          "etiketli_piksel": 1981,
+          "dogruluk": 0.7945482079757699,
+          "engel_precision": 0.9520958083832335,
+          "engel_recall": 0.629080118694362,
+          "engel_f1": 0.7575938058368076,
+          "engel_iou": 0.6097794822627037,
+          "acik_iou": 0.6973977695167286
+        },
+        "yapi/v3": {
+          "tp": 639,
+          "fp": 26,
+          "fn": 372,
+          "tn": 944,
+          "etiketli_piksel": 1981,
+          "dogruluk": 0.7990913679959616,
+          "engel_precision": 0.9609022556390977,
+          "engel_recall": 0.6320474777448071,
+          "engel_f1": 0.7625298329355609,
+          "engel_iou": 0.6162005785920925,
+          "acik_iou": 0.7034277198211625
+        },
+        "su_bitki/v2": {
+          "tp": 9673,
+          "fp": 0,
+          "fn": 573,
+          "tn": 494,
+          "etiketli_piksel": 10740,
+          "dogruluk": 0.9466480446927374,
+          "engel_precision": 1.0,
+          "engel_recall": 0.944075736872926,
+          "engel_f1": 0.9712334956574126,
+          "engel_iou": 0.944075736872926,
+          "acik_iou": 0.4629803186504217
+        },
+        "su_bitki/v3": {
+          "tp": 9673,
+          "fp": 0,
+          "fn": 573,
+          "tn": 494,
+          "etiketli_piksel": 10740,
+          "dogruluk": 0.9466480446927374,
+          "engel_precision": 1.0,
+          "engel_recall": 0.944075736872926,
+          "engel_f1": 0.9712334956574126,
+          "engel_iou": 0.944075736872926,
+          "acik_iou": 0.4629803186504217
+        }
+      }
+    }
+  },
+  "rota_gosterimleri": [
+    {
+      "goruntu": "Industrial_1430",
+      "yapi_surumu": "v2",
+      "A": [
+        58,
+        60
+      ],
+      "B": [
+        0,
+        0
+      ],
+      "acik_koridor": {
+        "durum": "rota_hazir",
+        "uzunluk_piksel": 104.46803743153548
+      },
+      "kapali_hedef": {
+        "nokta": [
+          42,
+          39
+        ],
+        "durum": "nokta_kapali",
+        "aciklama": "B: Yapı / çatı tahmini · geçiş kapalı. Açık bir nokta seç veya elle düzelt."
+      },
+      "elle_engel": {
+        "piksel": 25,
+        "durum": "rota_hazir",
+        "uzunluk_piksel": 104.46803743153548,
+        "rota_degisti": true,
+        "rota_engelden_gecmiyor": true
+      },
+      "elle_silme": {
+        "acilan_piksel": 16,
+        "durum": "rota_hazir",
+        "uzunluk_piksel": 39.87005768508881
+      }
+    },
+    {
+      "goruntu": "Industrial_1430",
+      "yapi_surumu": "v3",
+      "A": [
+        63,
+        63
+      ],
+      "B": [
+        0,
+        0
+      ],
+      "acik_koridor": {
+        "durum": "rota_hazir",
+        "uzunluk_piksel": 98.46803743153548
+      },
+      "kapali_hedef": {
+        "nokta": [
+          42,
+          37
+        ],
+        "durum": "nokta_kapali",
+        "aciklama": "B: Yapı / çatı tahmini · geçiş kapalı. Açık bir nokta seç veya elle düzelt."
+      },
+      "elle_engel": {
+        "piksel": 25,
+        "durum": "rota_hazir",
+        "uzunluk_piksel": 101.39696961967,
+        "rota_degisti": true,
+        "rota_engelden_gecmiyor": true
+      },
+      "elle_silme": {
+        "acilan_piksel": 19,
+        "durum": "rota_hazir",
+        "uzunluk_piksel": 37.04163056034262
+      }
+    },
+    {
+      "goruntu": "Industrial_72",
+      "yapi_surumu": "v2",
+      "A": [
+        60,
+        62
+      ],
+      "B": [
+        0,
+        0
+      ],
+      "acik_koridor": {
+        "durum": "rota_hazir",
+        "uzunluk_piksel": 97.05382386916237
+      },
+      "kapali_hedef": {
+        "nokta": [
+          25,
+          42
+        ],
+        "durum": "nokta_kapali",
+        "aciklama": "B: Yapı / çatı tahmini · geçiş kapalı. Açık bir nokta seç veya elle düzelt."
+      },
+      "elle_engel": {
+        "piksel": 25,
+        "durum": "rota_hazir",
+        "uzunluk_piksel": 95.29646455628166,
+        "rota_degisti": true,
+        "rota_engelden_gecmiyor": true
+      },
+      "elle_silme": {
+        "acilan_piksel": 47,
+        "durum": "rota_hazir",
+        "uzunluk_piksel": 62.698484809835
+      }
+    },
+    {
+      "goruntu": "Industrial_72",
+      "yapi_surumu": "v3",
+      "A": [
+        60,
+        62
+      ],
+      "B": [
+        0,
+        0
+      ],
+      "acik_koridor": {
+        "durum": "rota_hazir",
+        "uzunluk_piksel": 97.05382386916237
+      },
+      "kapali_hedef": {
+        "nokta": [
+          35,
+          40
+        ],
+        "durum": "nokta_kapali",
+        "aciklama": "B: Yapı / çatı tahmini · geçiş kapalı. Açık bir nokta seç veya elle düzelt."
+      },
+      "elle_engel": {
+        "piksel": 25,
+        "durum": "rota_hazir",
+        "uzunluk_piksel": 97.63961030678928,
+        "rota_degisti": true,
+        "rota_engelden_gecmiyor": true
+      },
+      "elle_silme": {
+        "acilan_piksel": 38,
+        "durum": "rota_hazir",
+        "uzunluk_piksel": 37.2842712474619
+      }
+    },
+    {
+      "goruntu": "Highway_2279",
+      "yapi_surumu": "v2",
+      "A": [
+        17,
+        63
+      ],
+      "B": [
+        0,
+        0
+      ],
+      "acik_koridor": {
+        "durum": "rota_hazir",
+        "uzunluk_piksel": 100.71067811865476
+      },
+      "kapali_hedef": {
+        "nokta": [
+          34,
+          46
+        ],
+        "durum": "nokta_kapali",
+        "aciklama": "B: Yapı / çatı tahmini · geçiş kapalı. Açık bir nokta seç veya elle düzelt."
+      },
+      "elle_engel": {
+        "piksel": 25,
+        "durum": "rota_hazir",
+        "uzunluk_piksel": 104.22539674441619,
+        "rota_degisti": true,
+        "rota_engelden_gecmiyor": true
+      },
+      "elle_silme": {
+        "acilan_piksel": 28,
+        "durum": "rota_hazir",
+        "uzunluk_piksel": 26.38477631085024
+      }
+    },
+    {
+      "goruntu": "Highway_2279",
+      "yapi_surumu": "v3",
+      "A": [
+        63,
+        63
+      ],
+      "B": [
+        0,
+        0
+      ],
+      "acik_koridor": {
+        "durum": "rota_hazir",
+        "uzunluk_piksel": 90.2670273047588
+      },
+      "kapali_hedef": {
+        "nokta": [
+          28,
+          47
+        ],
+        "durum": "nokta_kapali",
+        "aciklama": "B: Yapı / çatı tahmini · geçiş kapalı. Açık bir nokta seç veya elle düzelt."
+      },
+      "elle_engel": {
+        "piksel": 25,
+        "durum": "rota_hazir",
+        "uzunluk_piksel": 93.78174593052023,
+        "rota_degisti": true,
+        "rota_engelden_gecmiyor": true
+      },
+      "elle_silme": {
+        "acilan_piksel": 24,
+        "durum": "rota_hazir",
+        "uzunluk_piksel": 43.2842712474619
+      }
+    }
+  ]
+}

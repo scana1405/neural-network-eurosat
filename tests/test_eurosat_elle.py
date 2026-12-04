@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image
 
 from arayuz import Uygulama
+from veri import KOK
 from rota import elle_rota_hesapla, engel_boya
 from eurosat_analizi import EuroSATAnalizi
 
@@ -21,7 +22,8 @@ def uygulama():
     u.ek_gecit=np.zeros_like(u.ek_engel);u.eurosat_analiz=None
     u._alan=(0,0,640,640);u._son_firca=None
     u.mod=Mock();u.mod.get.return_value='engel'
-    for ad in ['mask_aciklama','nokta_metni','durum','boyut_etiketi','tahmin','kaydet']:
+    u.gorunum=Mock();u.gorunum.get.return_value='Geçiş'
+    for ad in ['mask_aciklama','nokta_metni','durum','boyut_etiketi','tahmin']:
         setattr(u,ad,Mock())
     u.noktalar=[Mock() for _ in range(4)]
     u._ciz=Mock();u._gecersiz_kil=Mock()
@@ -81,16 +83,39 @@ class EuroSATElleRotaTestleri(unittest.TestCase):
         u.resim=Image.new('RGB',(256,256));u._gorseli_sifirla((5,8,250,250))
         self.assertFalse(u.maske.any());self.assertIsNone(u.analiz)
 
-    def test_elle_rota_ve_maske_dogru_kaynagi_ile_kaydedilir(self):
-        u=uygulama();u.sonuc,u.maske=elle_rota_hesapla(u.ek_engel,(5,8),(58,55))
-        u.yol=u.sonuc['rota'];u._noktalari_al=Mock(return_value=((5,8),(58,55)))
-        with tempfile.TemporaryDirectory() as d,patch('arayuz.KOK',Path(d)):
-            u._kaydet()
-            hedef=Path(d)/'sonuclar/arayuz/eurosat'
-            kayit=json.loads((hedef/'sonuc.json').read_text(encoding='utf-8'))
-            self.assertFalse(kayit['otomatik_engel_tespiti'])
-            with Image.open(hedef/'maske.png') as im:self.assertEqual(im.size,(64,64))
-            self.assertTrue((hedef/'elle_eklenen_engeller.png').exists())
+    def test_engel_cizme_eurosatta_tek_piksel(self):
+        u=uygulama();u.eurosat_analiz=EuroSATAnalizi(np.zeros((64,64),bool),np.zeros((64,64),np.uint8),np.zeros((64,64)),np.ones((64,64)),{})
+        u._tikla(SimpleNamespace(x=315,y=325))
+        self.assertEqual(int(u.ek_engel.sum()),1);self.assertTrue(u.ek_engel[32,31])
+
+    def test_goruntu_sekmesi_yalnizca_ozgun_fotografi_gosterir(self):
+        u=uygulama();del u._ciz
+        u.resim=Image.open(KOK/'ornekler/eurosat_rastgele/Industrial_1430.jpg').convert('RGB')
+        e=np.zeros((64,64),bool);e[20:30,20:30]=True
+        u.eurosat_analiz=EuroSATAnalizi(e,np.zeros((64,64),np.uint8),np.zeros((64,64)),np.ones((64,64)),{})
+        u.maske=~e;u.ek_engel[40,40]=True;u.yol=None
+        u._noktalari_al=Mock(side_effect=ValueError)   # A/B işaretlerini bu karşılaştırmanın dışında tut
+        u.canvas=Mock();u.canvas.winfo_width.return_value=640;u.canvas.winfo_height.return_value=640
+        u.gorunum=Mock()
+        with patch('arayuz.ImageTk.PhotoImage'):
+            u.gorunum.get.return_value='Görüntü';u._ciz();goruntu=np.asarray(u.affiche)
+            u.gorunum.get.return_value='Geçiş';u._ciz();gecis=np.asarray(u.affiche)
+        ox,oy,vw,vh=u._alan
+        ozgun=np.asarray(u.resim.resize((vw,vh),Image.Resampling.NEAREST))
+        np.testing.assert_array_equal(goruntu,ozgun)
+        self.assertFalse(np.array_equal(gecis,ozgun))
+
+    def test_engel_araci_secilince_gecis_sekmesine_gecer_tiklamada_degismez(self):
+        u=uygulama();u.gorunum=Mock();u.gorunum.get.return_value='Görüntü'
+        u.eurosat_analiz=EuroSATAnalizi(np.zeros((64,64),bool),np.zeros((64,64),np.uint8),np.zeros((64,64)),np.ones((64,64)),{})
+        u._tikla(SimpleNamespace(x=315,y=325));u.gorunum.set.assert_not_called()   # tıklama görünümü değiştirmez
+        for mod in ['engel','sil']:
+            u.gorunum.reset_mock();u.mod.get.return_value=mod;u._mod_secildi();u.gorunum.set.assert_called_once_with('Geçiş')
+        u.gorunum.reset_mock();u.mod.get.return_value='A';u._mod_secildi();u.gorunum.set.assert_not_called()
+        u.gorunum.get.return_value='Arazi';u.mod.get.return_value='engel';u._mod_secildi();u.gorunum.set.assert_not_called()
+
+    def test_kaydet_dugmesi_kaldirildi(self):
+        self.assertFalse(hasattr(Uygulama,'_kaydet'));self.assertFalse(hasattr(Uygulama,'_maske_ac'))
 
 
 if __name__=='__main__':unittest.main()

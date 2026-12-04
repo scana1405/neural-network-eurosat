@@ -1,12 +1,10 @@
 """Dino Atlas: şeker pembe, dinozorlu yerel harita ve CNN demosu."""
-import json
 import argparse
 from pathlib import Path
 import queue
 import random
 import threading
 import tkinter as tk
-from tkinter import filedialog
 
 import customtkinter as ctk
 import numpy as np
@@ -14,8 +12,8 @@ from PIL import Image, ImageDraw, ImageTk
 
 from arayuz_tema import TEMA, goruntu_alani, piksel_noktasi
 from cikarim import modeli_yukle, tahmin_et
-from rota import maske_yukle, elle_rota_hesapla, engel_boya
-from arazi_analizi import analiz_et, gecis_haritasi, nokta_bilgisi, analiz_kaydet, rota_hesapla, RENKLER
+from rota import elle_rota_hesapla, engel_boya
+from arazi_analizi import analiz_et, gecis_haritasi, nokta_bilgisi, rota_hesapla, RENKLER
 from veri import KOK
 import eurosat_analizi as eurosat
 
@@ -180,11 +178,10 @@ class Uygulama:
         self._adim(ic, 1, "Araziyi keşfet")
         satir = ctk.CTkFrame(ic, fg_color="transparent")
         satir.pack(fill="x")
-        satir.grid_columnconfigure((0, 1, 2), weight=1)
-        for col, text, komut, genislik in [(0, "Rastgele EuroSAT", self._rastgele_eurosat,128), (1, "Ek kısıt", self._maske_ac,70), (2,"Analiz et",self._otomatik_analiz,78)]:
-            b = self._dugme(satir, text, komut, width=genislik)
-            b.grid(row=0, column=col, sticky="ew", padx=(0, 5) if col < 2 else (0, 0))
-            self.dugmeler.append(b)
+        satir.grid_columnconfigure(0, weight=1)
+        b = self._dugme(satir, "Rastgele EuroSAT", self._rastgele_eurosat)
+        b.grid(row=0, column=0, sticky="ew")
+        self.dugmeler.append(b)
         secenekler = ctk.CTkOptionMenu(ic, values=["Rota için arazi örneği...", "Şehir haritası", "Park alanı", "Su kıyısı"],
                                       command=self._ornek_sec, height=37, corner_radius=11,
                                       fg_color=TEMA["soluk"], button_color=TEMA["hero"], button_hover_color=TEMA["kenar"],
@@ -196,8 +193,8 @@ class Uygulama:
         modlar = ctk.CTkFrame(ic, fg_color="transparent")
         modlar.pack(fill="x")
         modlar.grid_columnconfigure((0, 1), weight=1)
-        for i, (deger, text) in enumerate([("A", "A noktası"), ("B", "B noktası"), ("engel", "Engel çiz"), ("sil", "Engeli sil / aç")]):
-            rb = ctk.CTkRadioButton(modlar, text=text, variable=self.mod, value=deger,
+        for i, (deger, text) in enumerate([("A", "A noktası"), ("B", "B noktası"), ("engel", "Engel çiz"), ("sil", "Engeli sil")]):
+            rb = ctk.CTkRadioButton(modlar, text=text, variable=self.mod, value=deger, command=self._mod_secildi,
                                     fg_color=TEMA["vurgu"], hover_color=TEMA["hero"], border_color="#B47A95",
                                     text_color=TEMA["metin"], font=("Segoe UI", 12), height=30, width=128)
             rb.grid(row=i//2, column=i%2, sticky="w", pady=2)
@@ -222,8 +219,6 @@ class Uygulama:
         sonuc_karti.pack(fill="x")
         self._yazi(sonuc_karti, variable=self.tahmin, size=14, bold=True, wraplength=286, justify="left").pack(anchor="w", padx=13, pady=(10, 2))
         self._yazi(sonuc_karti, variable=self.durum, size=12, wraplength=286, justify="left").pack(anchor="w", padx=13, pady=(0, 11))
-        self.kaydet = self._dugme(ic, "Sonucu kaydet", self._kaydet, state="disabled")
-        self.kaydet.pack(fill="x", pady=(10, 0))
         altlik = ctk.CTkFrame(self.root, fg_color="transparent")
         altlik.grid(row=2, column=0, sticky="ew", padx=29, pady=(5, 8))
         self._yazi(altlik, "Dino Atlas  ·  Geçiş uygunluğu görüntüden tahmin edilir. Mesafe pikseldir; gerçek geçiş garantisi değildir.",
@@ -260,7 +255,6 @@ class Uygulama:
     def _gecersiz_kil(self):
         self.yol = None
         self.sonuc = None
-        self.kaydet.configure(state="disabled")
         self.durum.set("Noktalar güncellendi. Yeni rotanı keşfet!")
 
     def _girdi_degisti(self, event):
@@ -278,21 +272,23 @@ class Uygulama:
         filtre = Image.Resampling.NEAREST if self.resim.size == (64, 64) else Image.Resampling.LANCZOS
         baz = self.resim.resize((vw, vh), filtre).convert("RGBA")
         rgba = np.zeros((*self.maske.shape,4),dtype=np.uint8)
-        if self.eurosat_analiz is not None:
-            if self.gorunum.get()=="Arazi":
-                rgba[:,:,:3] = eurosat.RENKLER[self.eurosat_analiz.neden]
-                rgba[:,:,3] = 115
-            else:
-                rgba[~self.maske] = (225,35,55,145)
-                if self.gorunum.get()=="Geçiş":rgba[self.maske] = (40,190,130,45)
-            rgba[self.ek_gecit & self.maske] = (35,155,225,100)
-        elif self.analiz is not None and self.gorunum.get()=="Arazi":
-            rgba[:,:,:3] = RENKLER[self.analiz.etiketler]
-            rgba[:,:,3] = 145
-        elif self.analiz is not None and self.gorunum.get()=="Geçiş":
-            rgba[~self.maske] = (225,60,90,145)
-            rgba[self.maske] = (40,190,130,60)
-        rgba[self.ek_engel] = (150,20,45,190)
+        gorunum = self.gorunum.get()
+        # "Görüntü" sekmesi yalnızca özgün fotoğrafı gösterir; engel katmanı çizilmez.
+        if gorunum != "Görüntü":
+            if self.eurosat_analiz is not None:
+                if gorunum=="Arazi":
+                    rgba[:,:,:3] = eurosat.RENKLER[self.eurosat_analiz.neden]
+                    rgba[:,:,3] = 115
+                else:
+                    rgba[~self.maske] = (225,35,55,145)
+                    rgba[self.maske] = (40,190,130,45)
+            elif self.analiz is not None and gorunum=="Arazi":
+                rgba[:,:,:3] = RENKLER[self.analiz.etiketler]
+                rgba[:,:,3] = 145
+            elif self.analiz is not None and gorunum=="Geçiş":
+                rgba[~self.maske] = (225,60,90,145)
+                rgba[self.maske] = (40,190,130,60)
+            rgba[self.ek_engel] = (150,20,45,190)
         katman = Image.fromarray(rgba).resize((vw,vh),Image.Resampling.NEAREST)
         baz = Image.alpha_composite(baz,katman)
         c = ImageDraw.Draw(baz)
@@ -330,10 +326,8 @@ class Uygulama:
             i = 0 if mod=="A" else 2
             self.noktalar[i].set(str(x));self.noktalar[i+1].set(str(y))
         elif self.analiz is not None or self.resim.size==(64,64):
-            r = max(1,round(self.resim.width/200))
+            r = round(self.resim.width/400)
             engel_boya(self.ek_engel,nokta,self._son_firca,yaricap=r,sil=mod=="sil")
-            if self.resim.size==(64,64):
-                engel_boya(self.ek_gecit,nokta,self._son_firca,yaricap=r,sil=mod!="sil")
             self._son_firca = nokta
             self._gecisi_guncelle()
         self._gecersiz_kil()
@@ -349,6 +343,13 @@ class Uygulama:
             self.nokta_metni.set(f"({x}, {y}) · {aciklama}")
         self._ciz()
 
+
+    def _mod_secildi(self):
+        # Engel araçları seçilince kapalı alanlar görünsün diye Geçiş'e geçilir;
+        # haritaya tıklama anında görünüm değişmez. Kullanıcı sonra geri dönebilir.
+        if self.mod.get() in ("engel","sil") and self.gorunum.get()=="Görüntü":
+            self.gorunum.set("Geçiş")
+            self._ciz()
 
     def _surukle(self, event):
         if self.mod.get() in ("engel", "sil"):
@@ -374,21 +375,6 @@ class Uygulama:
             self._otomatik_analiz()
         except (OSError,ValueError) as exc:
             self.durum.set(f"EuroSAT örneği açılamadı: {exc}")
-
-
-    def _maske_ac(self):
-        if self.analiz is None and self.eurosat_analiz is None:
-            self.durum.set("Önce görüntünün analizini tamamla.")
-            return
-        yol = filedialog.askopenfilename(title="Ek kısıt: siyah kapalı, beyaz otomatik kararı korur",filetypes=[("PNG maske","*.png")])
-        if not yol:
-            return
-        try:
-            self.dis_maske = maske_yukle(yol,self.resim.size)
-            self._gecisi_guncelle();self._gecersiz_kil();self._ciz()
-            self.durum.set("Dış kısıt yüklendi. Otomatik kapalı alanlar açılamaz; sadece ek alanlar kapatılır.")
-        except (OSError,ValueError) as exc:
-            self.durum.set(f"Kısıt açılamadı: {exc}")
 
 
     def _hesapla(self):
@@ -451,16 +437,15 @@ class Uygulama:
                     if onerilen:
                         for v,n in zip(self.noktalar,(*onerilen[0],*onerilen[1])):v.set(str(n))
                     self._nokta_oner = False
-                    self.durum.set("Otomatik EuroSAT engel tahmini hazır. Kırmızı bölgeler kapalı. Rotayı keşfet'e bas; hatalı tahminleri Engeli sil / aç ile düzeltebilirsin.")
+                    self.durum.set("Otomatik EuroSAT engel tahmini hazır. Kapalı bölgeleri görmek için Geçiş sekmesini seç. Rotayı keşfet'e bas; eksik engelleri Engel çiz ile ekleyebilir, çizdiklerini Engeli sil ile kaldırabilirsin.")
                     if not self.maske.any():self.durum.set("Bu görüntüde açık bölge bulunamadı. Rota çizilmez; başka örnek seç veya tahmini elle düzelt.")
-                    self.nokta_metni.set(f"{self.goruntu_yolu.name} · Kırmızı: tahmini engel · Mavi: elle açılan geçit. Yapı/açık zemin tahmini hatalı olabilir; bir noktaya tıklayarak gerekçeyi incele.")
+                    self.nokta_metni.set(f"{self.goruntu_yolu.name} · Kırmızı: tahmini engel · Koyu kırmızı: elle çizilen engel. Yapı/açık zemin tahmini hatalı olabilir; bir noktaya tıklayarak gerekçeyi incele.")
                     self._ciz()
                 elif tur=="rota":
                     self.sonuc = {**veri,"goruntu":self.goruntu_yolu.name}
                     if self.cnn_tahminleri is not None:
                         self.sonuc['cnn_tahminleri'] = self.cnn_tahminleri
                     self.yol = veri['rota']
-                    self.kaydet.configure(state="normal")
                     if veri['durum']=="rota_hazir":
                         self.durum.set(f"Rota hazır: {veri['uzunluk_piksel']:.1f} piksel\nArazi maliyeti: {veri['arazi_maliyeti']:.1f}\nElle eklenen engel: {veri['elle_engel_pikseli']} piksel"+(f"\nOtomatik engel: {veri['otomatik_engel_pikseli']} piksel" if 'otomatik_engel_pikseli' in veri else ''))
                     else:
@@ -474,46 +459,6 @@ class Uygulama:
             pass
         self.root.after(100,self._kuyruk)
 
-
-    def _kaydet(self):
-        if self.sonuc is None or self.busy:
-            return
-        try:
-            if tuple(map(tuple, self._noktalari_al())) != (tuple(self.sonuc['baslangic']), tuple(self.sonuc['bitis'])):
-                self._gecersiz_kil()
-                self.durum.set("Koordinatlar değişti. Kaydetmeden önce yeniden hesaplayın.")
-                return
-            hedef = KOK / "sonuclar/arayuz" / ("eurosat" if self.resim.size==(64,64) else "arazi")
-            hedef.mkdir(parents=True, exist_ok=True)
-            buyuk = self.resim.copy()
-            if self.eurosat_analiz is not None:
-                rgba=np.zeros((64,64,4),dtype=np.uint8);rgba[~self.maske]=(225,35,55,145)
-                buyuk=Image.alpha_composite(buyuk.convert('RGBA'),Image.fromarray(rgba)).convert('RGB')
-            cizim = ImageDraw.Draw(buyuk)
-            kalinlik = max(2, round(self.resim.width / 160))
-            if len(self.yol) > 1:
-                cizim.line(self.yol, fill="#FFEB00", width=kalinlik)
-            for ad, nokta, renk in [("A", self.sonuc['baslangic'], '#00FF99'),
-                                    ("B", self.sonuc['bitis'], '#00CCFF')]:
-                x, y = nokta
-                r = max(3, kalinlik)
-                cizim.ellipse((x-r, y-r, x+r, y+r), fill=renk, outline='black')
-                cizim.text((x+r+2, y), ad, fill='white', stroke_width=1, stroke_fill='black')
-            buyuk.save(hedef / "rota.png")
-            Image.fromarray(self.maske.astype(np.uint8) * 255).save(hedef / "maske.png")
-            if self.eurosat_analiz is not None:
-                eurosat.analiz_kaydet(self.eurosat_analiz,hedef)
-            elif self.analiz is not None:
-                analiz_kaydet(self.analiz,hedef)
-            else:
-                (hedef / "arazi_analizi.json").write_text(json.dumps({"analiz_turu":"elle_maske","otomatik_engel_tespiti":False,"not":"EuroSAT CNN bu geçiş maskesini üretmez. Çizilmeyen alanlar açık kabul edilir."},ensure_ascii=False,indent=2),encoding="utf-8")
-            Image.fromarray(self.ek_engel.astype(np.uint8)*255).save(hedef / "elle_eklenen_engeller.png")
-            Image.fromarray(self.ek_gecit.astype(np.uint8)*255).save(hedef / "elle_acilan_gecitler.png")
-            self.resim.save(hedef / "goruntu.png")
-            (hedef / "sonuc.json").write_text(json.dumps(self.sonuc, ensure_ascii=False, indent=2), encoding="utf-8")
-            self.durum.set(f"Kaydedildi: {hedef.relative_to(KOK)}\nrota.png, maske.png, goruntu.png, sonuc.json")
-        except (OSError, ValueError) as exc:
-            self.durum.set(f"Kaydetme başarısız: {exc}")
 
     def _gorseli_sifirla(self, noktalar):
         self.analiz = None
@@ -541,7 +486,6 @@ class Uygulama:
         self.busy = deger
         for dugme in self.dugmeler:
             dugme.configure(state="disabled" if deger else "normal")
-        self.kaydet.configure(state="disabled" if deger or self.sonuc is None else "normal")
 
     def _otomatik_analiz(self):
         if self.busy:

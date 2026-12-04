@@ -1,0 +1,41 @@
+{
+  "yontem": "ExtraTrees yapı/açık zemin ayırıcı",
+  "sha256": "1ca37364d08d9e273cbc0fdcef3da644f15ef94365009220eb968a858100f5f0",
+  "oznitelik_sayisi": 38,
+  "agac_sayisi": 160,
+  "egitim_goruntu_sayisi": 4,
+  "egitim_piksel_sayisi": 1017,
+  "egitim_sinif_sayilari": [
+    567,
+    450
+  ],
+  "referans_niteligi": "Codex görsel incelemesiyle kısmi iç bölge işaretlemesi. Kullanıcı/uzman onayı yok; gerçek erişim etiketi değildir.",
+  "egitim_kaynaklari": [
+    {
+      "goruntu": "Industrial_173.jpg",
+      "goruntu_sha256": "6e606af57acaa5bc9f5b15b6212097df5b7cc249838cbcb431034c2556c5c3a5",
+      "referans_sha256": "4a7114eee29f11b8efc8c9261c47c37049717d982bbc3f41393ba249f260835d"
+    },
+    {
+      "goruntu": "Industrial_1003.jpg",
+      "goruntu_sha256": "8e7aefab0910d00bd9ea7b4b14caf0df64953009a2044134d59676885fcb0242",
+      "referans_sha256": "96016f19e5093135e35279884924da2303534ca4e759669baad8356a1a7ae6a7"
+    },
+    {
+      "goruntu": "Industrial_1086.jpg",
+      "goruntu_sha256": "289f337472f2c62a1b03e07eade493cddb07e34c723a9f3c593a066862701379",
+      "referans_sha256": "984b7194fceabf276ad024efc122acdf80d4efcde3d3eb71c5ff86ab13a7fe32"
+    },
+    {
+      "goruntu": "Residential_114.jpg",
+      "goruntu_sha256": "fcbf44700e466818fa789c1fec26bb6fc74a4d77f6f59856221cd47c801564ee",
+      "referans_sha256": "477530ddec56e4b54b4d0fae176b39d1d6368d2b69e78b407ae33ac2a857acb3"
+    }
+  ],
+  "ayri_dogrulama_goruntu_sayisi": 5,
+  "agirliklar_pickle_icermez": true,
+  "tohum": 20261204,
+  "surum": "genis-rgb-yapi-v3",
+  "oznitelik_surumu": "v3",
+  "kaynak": "Bu projenin kısmi görsel referansları; yeni bir CNN değildir."
+}

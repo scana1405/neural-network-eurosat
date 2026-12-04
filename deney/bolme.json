@@ -1,0 +1,33 @@
+{
+  "egitim_ek": [
+    "Industrial_1500",
+    "Industrial_1511",
+    "Industrial_1504",
+    "Industrial_429",
+    "Industrial_570",
+    "Residential_365",
+    "Residential_451",
+    "Highway_172",
+    "Highway_1468"
+  ],
+  "nihai_test": [
+    "Industrial_2408",
+    "Industrial_72",
+    "Industrial_1476",
+    "Industrial_1889",
+    "Industrial_1286",
+    "Industrial_2423",
+    "Residential_2375",
+    "Residential_285",
+    "Residential_22",
+    "Highway_2159",
+    "Highway_422",
+    "Highway_2279",
+    "River_1949",
+    "River_2007",
+    "SeaLake_1891",
+    "Forest_799",
+    "Forest_2842"
+  ],
+  "not": "Seçim sınıf başına sabit tohumla (20261204) rastgele; başarıya göre seçilmedi. Etiketler model çıktısı görülmeden çizildi."
+}

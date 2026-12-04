@@ -1,0 +1,34 @@
+{
+  "referans_niteligi": "GEÇİCİ GÖRSEL ETİKET. Claude (Opus 5.5) tarafından 4 Aralık 2026'da, yalnızca 10× büyütülmüş kaynak RGB görüntüye bakılarak; hiçbir model çıktısı görülmeden çizildi. Kullanıcı/uzman onayı yok; gerçek erişim etiketi değildir.",
+  "kodlar": {"0": "açık zemin (yol, avlu, tarla, çıplak toprak, çimen)", "255": "engel (yapı/çatı; su ve yoğun orman yalnızca su_bitki görüntülerinde)", "128": "etiketsiz"},
+  "bicim": "dikdortgen [x0,y0,x1,y1] uçlar dahil; cizgi [x0,y0,x1,y1,yaricap] piksel merkezinin doğruya uzaklığı <= yarıçap.",
+  "secim": "deney/bolme.json — sınıf başına sabit tohumlu rastgele seçim; başarıya göre seçilmedi.",
+  "goruntuler": [
+    {"ad":"Industrial_1500","bolme":"egitim_ek","engel":[[28,0,35,4],[11,6,18,10],[31,14,34,17],[57,15,60,18],[47,26,50,29],[0,29,3,32],[10,31,14,33],[14,36,17,38],[14,48,16,51],[24,17,26,20],[0,52,2,56]],"acik":[]},
+    {"ad":"Industrial_1511","bolme":"egitim_ek","engel":[[30,10,34,11],[40,17,43,18],[55,16,59,17],[14,13,18,17],[15,32,16,34],[24,34,27,38],[6,40,13,41],[33,32,37,35],[47,33,51,36],[8,51,10,53],[42,5,46,8]],"acik":[]},
+    {"ad":"Industrial_1504","bolme":"egitim_ek","engel":[[13,26,25,38],[30,27,45,37],[16,0,20,7],[32,10,36,11],[30,41,32,46],[21,54,24,59],[29,57,30,61]],"acik":[]},
+    {"ad":"Industrial_429","bolme":"egitim_ek","engel":[[16,16,17,23],[38,5,41,7],[13,5,16,7],[57,33,62,37]],"acik":[]},
+    {"ad":"Industrial_570","bolme":"egitim_ek","engel":[[36,27,47,36],[52,28,60,33],[11,51,20,61],[33,49,38,55],[26,37,30,41]],"acik":[]},
+    {"ad":"Residential_451","bolme":"egitim_ek","engel":[[11,1,15,5],[33,20,37,21]],"acik":[]},
+    {"ad":"Highway_172","bolme":"egitim_ek","engel":[],"acik":[[32,0,38,22],[32,40,38,52]]},
+    {"ad":"Highway_1468","bolme":"egitim_ek","engel":[[50,53,52,60],[45,48,47,51]],"acik":[[4,11,16,12],[24,14,33,14]]},
+
+    {"ad":"Industrial_2408","bolme":"nihai_test","grup":"yapi","engel":[[29,11,30,12],[51,10,52,11],[16,38,22,39],[39,26,41,28],[59,23,62,26],[0,30,2,30],[24,53,26,57],[43,32,45,34],[43,26,45,27]],"acik":[]},
+    {"ad":"Industrial_72","bolme":"nihai_test","grup":"yapi","engel":[[44,12,50,18],[50,23,58,30],[24,42,29,47],[32,39,36,41],[49,43,50,44],[57,58,60,62]],"acik":[[32,28,40,34]]},
+    {"ad":"Industrial_1476","bolme":"nihai_test","grup":"yapi","engel":[[11,23,17,27],[9,33,16,39],[59,4,61,8],[38,13,40,17],[47,13,48,15],[2,49,4,51],[43,42,47,50],[58,44,62,50],[42,61,45,63]],"acik":[]},
+    {"ad":"Industrial_1889","bolme":"nihai_test","grup":"yapi","engel":[[31,6,32,8],[17,21,17,23],[27,32,28,37],[42,34,43,37],[34,22,39,23],[50,23,56,24],[18,45,22,45],[8,5,12,8],[47,49,48,51],[53,54,55,57]],"acik":[]},
+    {"ad":"Industrial_1286","bolme":"nihai_test","grup":"yapi","engel":[[7,26,16,31],[21,34,25,36],[23,42,28,44],[17,45,19,47],[28,15,29,15],[34,17,36,19]],"acik":[]},
+    {"ad":"Industrial_2423","bolme":"nihai_test","grup":"yapi","engel":[[30,6,36,11],[39,48,43,51]],"acik":[[12,15,18,19]]},
+    {"ad":"Residential_2375","bolme":"nihai_test","grup":"yapi","engel":[[10,0,12,2],[33,23,34,24],[49,54,51,56]],"acik":[]},
+    {"ad":"Residential_285","bolme":"nihai_test","grup":"yapi","engel":[[34,25,36,27],[56,22,57,23],[57,31,58,32]],"acik":[]},
+    {"ad":"Residential_22","bolme":"nihai_test","grup":"yapi","engel":[[5,10,6,16],[10,23,11,30],[12,10,12,16],[33,26,37,28],[45,50,48,53]],"acik":[[3,51,25,58]]},
+    {"ad":"Highway_2159","bolme":"nihai_test","grup":"yapi","engel":[],"acik":[[4,40,20,52],[28,20,40,26]],"acik_cizgi":[[51,24,24,56,1.0]]},
+    {"ad":"Highway_422","bolme":"nihai_test","grup":"yapi","engel":[[32,39,37,42],[29,12,33,14],[56,44,60,46],[43,52,46,53],[21,19,22,21]],"acik":[[46,1,62,6]]},
+    {"ad":"Highway_2279","bolme":"nihai_test","grup":"yapi","engel":[[2,21,5,23],[30,37,32,38],[47,38,51,38],[28,46,35,48],[57,57,58,62]],"acik":[[27,27,38,33]],"acik_cizgi":[[2,15,50,20,1.0]]},
+    {"ad":"River_1949","bolme":"nihai_test","grup":"su_bitki","engel":[[12,20,26,60],[24,2,44,14]],"acik":[[42,30,60,55]]},
+    {"ad":"River_2007","bolme":"nihai_test","grup":"su_bitki","engel":[],"acik":[],"engel_cizgi":[[36,32,24,52,1.0]]},
+    {"ad":"SeaLake_1891","bolme":"nihai_test","grup":"su_bitki","engel":[[4,4,60,40]],"acik":[]},
+    {"ad":"Forest_799","bolme":"nihai_test","grup":"su_bitki","engel":[[2,2,61,61]],"acik":[]},
+    {"ad":"Forest_2842","bolme":"nihai_test","grup":"su_bitki","engel":[[2,2,61,61]],"acik":[]}
+  ]
+}

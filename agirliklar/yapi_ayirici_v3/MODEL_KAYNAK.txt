@@ -1,0 +1,16 @@
+Yapı / açık zemin ayırıcı v3 - DENEYSEL, varsayılan değil
+
+Yeniden eğitim: python egit_yapi.py --surum v3
+Karşılaştırma:  python karsilastir_v3.py
+Kullanım:       eurosat_analizi.analiz_et(..., yapi_surumu='v3')
+
+v2 ile aynı 4 eğitim görüntüsü, aynı 1017 piksel, aynı hiperparametreler (160 ağaç,
+tohum 20261204). Fark: 31 v2 özniteliğine 7 geniş ölçek/şekil özniteliği eklendi
+(yapi_ayirici.oznitelikler_v3), toplam 38.
+
+Teşhis setinde (seçimde kullanıldı) FP 95→67, FN 51→47. Daha önce görülmemiş
+17 görüntülük nihai testte tutarlı iyileşme yok: 12 yapı görüntüsünün 3'ünde daha
+iyi, 7'sinde daha kötü. Bu yüzden uygulama v2 ile çalışır. Ayrıntılar:
+sonuclar/yapi_v3/RAPOR.md
+
+agaclar.npz yalnızca sayısal dizilerdir; pickle/joblib içermez; SHA256 agaclar.json içindedir.
