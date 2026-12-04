@@ -1,0 +1,656 @@
+{
+  "referans_niteligi": "Codex görsel incelemesiyle kısmi iç bölge işaretlemesi. Kullanıcı/uzman onayı yok; gerçek erişim etiketi değildir.",
+  "kapsam": "Yapı/çatı ile açık yol/zemin iç bölgeleri. Belirsiz kenarlar ve bitki/su ayrımı ölçüm dışıdır.",
+  "kodlar": {
+    "0": "açık zemin",
+    "255": "yapı/çatı",
+    "128": "etiketsiz"
+  },
+  "goruntuler": [
+    {
+      "goruntu": "../eurosat_rastgele/Industrial_173.jpg",
+      "maske": "Industrial_173_referans.png",
+      "bolme": "egitim",
+      "yapi_dikdortgenleri": [
+        [
+          25,
+          34,
+          29,
+          40
+        ],
+        [
+          19,
+          45,
+          21,
+          57
+        ],
+        [
+          4,
+          40,
+          5,
+          45
+        ],
+        [
+          23,
+          22,
+          26,
+          24
+        ],
+        [
+          45,
+          17,
+          47,
+          18
+        ],
+        [
+          42,
+          46,
+          48,
+          53
+        ]
+      ],
+      "acik_dikdortgenleri": [
+        [
+          26,
+          12,
+          41,
+          14
+        ],
+        [
+          12,
+          29,
+          16,
+          34
+        ],
+        [
+          29,
+          46,
+          34,
+          48
+        ],
+        [
+          9,
+          50,
+          12,
+          58
+        ],
+        [
+          38,
+          18,
+          40,
+          25
+        ]
+      ],
+      "goruntu_sha256": "6e606af57acaa5bc9f5b15b6212097df5b7cc249838cbcb431034c2556c5c3a5",
+      "maske_sha256": "4a7114eee29f11b8efc8c9261c47c37049717d982bbc3f41393ba249f260835d"
+    },
+    {
+      "goruntu": "../eurosat_rastgele/Industrial_1003.jpg",
+      "maske": "Industrial_1003_referans.png",
+      "bolme": "egitim",
+      "yapi_dikdortgenleri": [
+        [
+          8,
+          7,
+          9,
+          8
+        ],
+        [
+          8,
+          16,
+          10,
+          17
+        ],
+        [
+          23,
+          8,
+          24,
+          10
+        ],
+        [
+          52,
+          33,
+          53,
+          35
+        ],
+        [
+          47,
+          43,
+          49,
+          47
+        ],
+        [
+          29,
+          10,
+          32,
+          16
+        ],
+        [
+          29,
+          20,
+          31,
+          24
+        ],
+        [
+          31,
+          54,
+          34,
+          57
+        ]
+      ],
+      "acik_dikdortgenleri": [
+        [
+          45,
+          5,
+          47,
+          28
+        ],
+        [
+          27,
+          31,
+          42,
+          33
+        ],
+        [
+          10,
+          28,
+          12,
+          37
+        ],
+        [
+          15,
+          46,
+          36,
+          47
+        ],
+        [
+          25,
+          38,
+          28,
+          42
+        ]
+      ],
+      "goruntu_sha256": "8e7aefab0910d00bd9ea7b4b14caf0df64953009a2044134d59676885fcb0242",
+      "maske_sha256": "96016f19e5093135e35279884924da2303534ca4e759669baad8356a1a7ae6a7"
+    },
+    {
+      "goruntu": "../eurosat_rastgele/Industrial_1086.jpg",
+      "maske": "Industrial_1086_referans.png",
+      "bolme": "egitim",
+      "yapi_dikdortgenleri": [
+        [
+          31,
+          10,
+          33,
+          14
+        ],
+        [
+          30,
+          20,
+          34,
+          21
+        ],
+        [
+          25,
+          32,
+          27,
+          38
+        ],
+        [
+          36,
+          32,
+          38,
+          38
+        ],
+        [
+          27,
+          48,
+          30,
+          52
+        ],
+        [
+          43,
+          50,
+          45,
+          53
+        ],
+        [
+          22,
+          23,
+          25,
+          28
+        ],
+        [
+          50,
+          31,
+          52,
+          36
+        ]
+      ],
+      "acik_dikdortgenleri": [
+        [
+          14,
+          9,
+          16,
+          20
+        ],
+        [
+          17,
+          36,
+          19,
+          45
+        ],
+        [
+          18,
+          50,
+          20,
+          55
+        ],
+        [
+          41,
+          22,
+          43,
+          27
+        ],
+        [
+          56,
+          44,
+          58,
+          49
+        ]
+      ],
+      "goruntu_sha256": "289f337472f2c62a1b03e07eade493cddb07e34c723a9f3c593a066862701379",
+      "maske_sha256": "984b7194fceabf276ad024efc122acdf80d4efcde3d3eb71c5ff86ab13a7fe32"
+    },
+    {
+      "goruntu": "../eurosat_rastgele/Residential_114.jpg",
+      "maske": "Residential_114_referans.png",
+      "bolme": "egitim",
+      "yapi_dikdortgenleri": [
+        [
+          34,
+          20,
+          36,
+          24
+        ],
+        [
+          39,
+          25,
+          42,
+          28
+        ],
+        [
+          55,
+          31,
+          57,
+          34
+        ],
+        [
+          21,
+          31,
+          23,
+          33
+        ],
+        [
+          29,
+          13,
+          29,
+          13
+        ]
+      ],
+      "acik_dikdortgenleri": [
+        [
+          26,
+          17,
+          28,
+          28
+        ],
+        [
+          30,
+          41,
+          37,
+          42
+        ],
+        [
+          45,
+          38,
+          49,
+          40
+        ],
+        [
+          12,
+          43,
+          16,
+          44
+        ]
+      ],
+      "goruntu_sha256": "fcbf44700e466818fa789c1fec26bb6fc74a4d77f6f59856221cd47c801564ee",
+      "maske_sha256": "477530ddec56e4b54b4d0fae176b39d1d6368d2b69e78b407ae33ac2a857acb3"
+    },
+    {
+      "goruntu": "../eurosat_rastgele/Industrial_2111.jpg",
+      "maske": "Industrial_2111_referans.png",
+      "bolme": "dogrulama",
+      "yapi_dikdortgenleri": [
+        [
+          36,
+          25,
+          38,
+          27
+        ],
+        [
+          46,
+          25,
+          48,
+          26
+        ],
+        [
+          58,
+          25,
+          60,
+          27
+        ],
+        [
+          36,
+          37,
+          38,
+          38
+        ],
+        [
+          47,
+          38,
+          49,
+          39
+        ],
+        [
+          37,
+          49,
+          39,
+          50
+        ],
+        [
+          5,
+          2,
+          7,
+          3
+        ]
+      ],
+      "acik_dikdortgenleri": [
+        [
+          34,
+          31,
+          59,
+          32
+        ],
+        [
+          34,
+          43,
+          53,
+          44
+        ],
+        [
+          30,
+          22,
+          31,
+          47
+        ],
+        [
+          52,
+          33,
+          54,
+          42
+        ]
+      ],
+      "goruntu_sha256": "a9446f075906a5c66d50c5267b166488c704c8c4fcf66008ff573e24f48c4f1e",
+      "maske_sha256": "aaed8a7c5d73fa1a612c049abc3da6b98722ad802b0fa2db17aed6704c9a1982"
+    },
+    {
+      "goruntu": "../eurosat_rastgele/Industrial_2395.jpg",
+      "maske": "Industrial_2395_referans.png",
+      "bolme": "dogrulama",
+      "yapi_dikdortgenleri": [
+        [
+          20,
+          14,
+          25,
+          17
+        ],
+        [
+          22,
+          10,
+          24,
+          19
+        ],
+        [
+          27,
+          23,
+          29,
+          24
+        ],
+        [
+          30,
+          33,
+          31,
+          35
+        ],
+        [
+          50,
+          41,
+          53,
+          42
+        ],
+        [
+          15,
+          27,
+          17,
+          30
+        ]
+      ],
+      "acik_dikdortgenleri": [
+        [
+          20,
+          25,
+          24,
+          27
+        ],
+        [
+          36,
+          20,
+          44,
+          22
+        ],
+        [
+          39,
+          45,
+          44,
+          47
+        ],
+        [
+          24,
+          39,
+          26,
+          47
+        ]
+      ],
+      "goruntu_sha256": "4b52bfaa728844c985e9b0d9fde0b64922ce3c92940d69285548c1363f16162f",
+      "maske_sha256": "fd6d9b6af434927055052f2c4b8a26fbc3d8ab921a84eb4ed70f23778dd21f91"
+    },
+    {
+      "goruntu": "../eurosat_rastgele/Industrial_625.jpg",
+      "maske": "Industrial_625_referans.png",
+      "bolme": "dogrulama",
+      "yapi_dikdortgenleri": [
+        [
+          35,
+          16,
+          36,
+          33
+        ],
+        [
+          22,
+          17,
+          24,
+          20
+        ],
+        [
+          45,
+          20,
+          49,
+          24
+        ],
+        [
+          59,
+          14,
+          60,
+          28
+        ],
+        [
+          43,
+          58,
+          47,
+          60
+        ]
+      ],
+      "acik_dikdortgenleri": [
+        [
+          30,
+          8,
+          32,
+          38
+        ],
+        [
+          40,
+          14,
+          41,
+          34
+        ],
+        [
+          10,
+          40,
+          50,
+          41
+        ],
+        [
+          52,
+          31,
+          54,
+          38
+        ]
+      ],
+      "goruntu_sha256": "3fc18e06f01990a7c2efd806c8abef474cde564df1e21f8411fc49574393af90",
+      "maske_sha256": "0ea0160ac5e277d9f6af5112fdad3f7d87a9842cbb625b6390c76d0728ee59ff"
+    },
+    {
+      "goruntu": "../eurosat_rastgele/Industrial_2440.jpg",
+      "maske": "Industrial_2440_referans.png",
+      "bolme": "dogrulama",
+      "yapi_dikdortgenleri": [
+        [
+          18,
+          15,
+          22,
+          21
+        ],
+        [
+          37,
+          23,
+          45,
+          33
+        ],
+        [
+          54,
+          56,
+          56,
+          59
+        ],
+        [
+          12,
+          38,
+          14,
+          40
+        ]
+      ],
+      "acik_dikdortgenleri": [
+        [
+          10,
+          23,
+          11,
+          28
+        ],
+        [
+          59,
+          34,
+          60,
+          45
+        ],
+        [
+          16,
+          49,
+          30,
+          51
+        ],
+        [
+          46,
+          5,
+          48,
+          7
+        ]
+      ],
+      "goruntu_sha256": "c9faaa5d5d71b05acfd0ecd671d4fb450b722affc4ee7030aa726c580f2c2f3a",
+      "maske_sha256": "5cabcab31d194ae569ab4f6a6acb015e57d9c1609964c47a441a35dba7157c5d"
+    },
+    {
+      "goruntu": "../eurosat_rastgele/Industrial_1430.jpg",
+      "maske": "Industrial_1430_referans.png",
+      "bolme": "dogrulama",
+      "yapi_dikdortgenleri": [
+        [
+          39,
+          36,
+          42,
+          42
+        ],
+        [
+          25,
+          50,
+          29,
+          55
+        ],
+        [
+          38,
+          17,
+          40,
+          19
+        ]
+      ],
+      "acik_dikdortgenleri": [
+        [
+          27,
+          32,
+          30,
+          34
+        ],
+        [
+          38,
+          49,
+          42,
+          52
+        ],
+        [
+          29,
+          59,
+          33,
+          60
+        ],
+        [
+          18,
+          19,
+          21,
+          21
+        ]
+      ],
+      "goruntu_sha256": "4af2334f8125ce9da9d9cee729d0b76fd6bc29c3fef70c8ca589e1e606a21e6f",
+      "maske_sha256": "45593fb1f479cd1b67e8f777804bac5080d1b59dea0c99c54ad77a85c6ed5798"
+    }
+  ]
+}

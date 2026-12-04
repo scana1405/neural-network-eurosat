@@ -36,30 +36,37 @@ Yaklaşık 106,6 piksel; bu örnekte rotanın tüm pikselleri çimen tahmini.
 A=(1000,1000) yol; B=(700,100) su tahmini. Hedef reddedilir.
 Elle engel eklemeden suyun da kapandığını göster.
 
-6) DERSİN CNN KISMI
-Rastgele EuroSAT düğmesine bas. CNN tahmini kendiliğinden gelir.
-Her basışta 200 örneklik havuzdan farklı bir fotoğraf seçilir.
-Bu örnekler 64x64 EuroSAT görüntüleridir; görüntüye tek sınıf atanır.
-Söyle: "Dersin CNN'i on arazi sınıfını ayırıyor. 2700 test görüntüsünde
-2623 doğru tahmin, %97,15 doğruluk elde edilmiş ve yeniden doğrulanmış."
-Bu küçük görüntülerde piksel düzeyinde rota çıkarılmadığını belirt.
+6) EUROSAT'TA CNN VE OTOMATİK ENGEL ANALİZİ
+Rastgele EuroSAT seç. CNN sınıfı ve ayrı CAM + yerel yapı ayırıcı ve RGB engel analizi gelir.
+Tahmini engeller kırmızı; kullanıcı tarafından açılan geçitler mavidir.
+Uygun açık alan varsa A/B önerilir. Rotayı keşfet seç; rota engellerin
+dışında kalır. Kapalı hedef veya tamamen kapalı fotoğrafta rota çizilmez.
+Engel çiz ile ek alan kapat; Engeli sil / aç ile hatalı kırmızıyı düzelt.
+Otomatik tahmin ve elle düzeltmeler ayrı kaydedilir.
+%97,15 sadece CNN'in 2700 görüntülük sınıflandırma doğruluğudur.
+Engel modülünde yalnızca 5 sanayi görüntüsünün kısmi, uzman onaysız işaretli
+bölgelerinde ön karşılaştırma var; tüm EuroSAT veya gerçek geçiş doğruluğu değildir.
+Yeni ayırıcı, yanlış kapatmayı azaltırken bazı koyu çatıları kaçırabiliyor.
 
 7) KAYIT
 Yüksek çözünürlüklü örneğe dön, hesapla, Sonucu kaydet.
-sonuclar/arayuz içinde rota.png, maske.png, goruntu.png, sonuc.json,
+sonuclar/arayuz/eurosat veya sonuclar/arayuz/arazi içinde rota.png, maske.png, goruntu.png, sonuc.json,
 arazi_siniflari.png, otomatik_gecis_maskesi.png ve arazi_analizi.json
 üretilir; ek engel katmanı da ayrı saklanır. Sonraki kayıt aynı dosyaları yeniler.
 
 HOCA SORARSA
-- İki model: EuroSAT CNN görüntü sınıflandırır; hazır OpenEarthMap
-  U-Net EfficientNet-B4 piksel sınıflandırır. Hazır modeli biz eğitmedik.
+- Sınıflandırmada üç MLP deneyi ve CNN karşılaştırılır. Hazır OpenEarthMap
+  yüksek çözünürlüklü fotoğrafları işler. EuroSAT engel modülünde ayrıca
+  küçük ExtraTrees yapı/açık zemin ayırıcı vardır; toplam 6 yaklaşım.
+  Hazır OpenEarthMap'i biz eğitmedik. Yeni ayırıcı 4 kısmi görsel referansta eğitildi.
 - %97,15 sadece EuroSAT testidir; segmentasyon/rota doğruluğu değildir.
 - Geçiş maliyeti: yol 1, sert zemin 1,15, çimen 1,4, toprak 1,7, tarım 2.
   Bina, su, ağaç ve belirsiz alanlar kapalı; 0,50 altı sınıf skoru kapalı.
 - Maliyetli A* en düşük arazi maliyetini bulur. Mesafe piksel; metre değil.
 - Piksel tahmini hata yapabilir. Çit, eğim, özel mülk/yasal erişim ve
   güncel koşullar bilinmiyor; gerçek navigasyon uygulaması değil.
-- Ek engel çizme isteğe bağlıdır. Silmek otomatik bina/suyu açamaz.
+- EuroSAT’ta silgi tahmini otomatik engeli açabilir; kullanıcı düzeltmesi diye kaydedilir.
+  Yüksek çözünürlüklü OpenEarthMap modunda silgi sadece ek engelleri siler.
 - Bağlı geçiş yoksa rota bulunamadı der; engelden geçen düz çizgi üretmez.
 - Örnekler aynı ağırlıkla tekrarlanabilir gösterimlerdir; yeni rastgele
   fotoğraflarda aynı kalite garanti edilmez.

@@ -1,0 +1,16 @@
+Yapı / açık zemin ayırıcı - bu projede eğitilmiş ExtraTrees modeli
+
+Yeniden eğitim: python egit_yapi.py
+Karşılaştırma: python karsilastir_yapi.py
+31 yerel RGB/doku özniteliği, 160 ağaç, tohum 20261204.
+4 eğitim görüntüsünde 1017 etiketli iç piksel; 5 ayrı ön doğrulama görüntüsü.
+Referanslar: ornekler/yapi_referanslari/referanslar.json ve PNG maskeleri.
+
+Referanslar Codex görsel incelemesiyle oluşturulmuştur; kullanıcı/uzman onayı
+yoktur. Tam görüntü veya gerçek erişim doğruluğu değildir. Gri/koyu çatılarda
+eksik tespitler devam eder. Doğrulama seti bağımsız nihai test değildir.
+
+agaclar.npz yalnızca sayısal dizilerdir; pickle/joblib içermez. SHA256 ve eğitim
+kaynaklarının özetleri agaclar.json içindedir. CNN/MLP ağırlıkları değiştirilmez.
+
+Yöntem belgesi: https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html

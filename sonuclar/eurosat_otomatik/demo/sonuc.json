@@ -1,0 +1,380 @@
+{
+  "analiz_turu": "eurosat_otomatik",
+  "yontem": "EuroSAT CNN CAM + yerel RGB yapı ayırıcı + su/bitki kuralları",
+  "surum": "eurosat-cam-yapi-v2",
+  "goruntu_sha256": "7d5ecd4363e02906e74a66f8d8f064e9332b8958817a076449d12f546f2a49e0",
+  "cnn_durum_sha256": "04cb4762c6a1f2e51ad78955d97622b644474b67266156cf3e15f6b4afee6fb1",
+  "boyut": [
+    64,
+    64
+  ],
+  "otomatik_engel_tespiti": true,
+  "engel_esigi": 0.57,
+  "sinir_payi_piksel": {
+    "su_bitki_belirsiz": 1,
+    "yapi": 0
+  },
+  "cam_harita_boyutu": [
+    8,
+    8
+  ],
+  "yonelim_sayisi": 4,
+  "cam_sicakligi": 1.5,
+  "sinif_kaniti_genel": {
+    "AnnualCrop": 0.002499667461961508,
+    "Forest": 1.5053954484756105e-05,
+    "HerbaceousVegetation": 3.7533470731432317e-06,
+    "Highway": 0.00033494955278001726,
+    "Industrial": 6.476640464825323e-06,
+    "Pasture": 1.8994303900399245e-05,
+    "PermanentCrop": 3.513934643706307e-06,
+    "Residential": 6.26184526453244e-09,
+    "River": 0.9971060752868652,
+    "SeaLake": 1.1493462807266042e-05
+  },
+  "nedenler": [
+    "Tahmini açık alan",
+    "Su / su benzeri bölge",
+    "Yoğun bitki örtüsü",
+    "Yapı / çatı tahmini",
+    "Çok karanlık / belirsiz",
+    "Engel sınır payı"
+  ],
+  "bagimsiz_tam_maske_dogrulugu_olculdu": false,
+  "kismi_gorsel_dogrulama_var": true,
+  "kaynak": "https://openaccess.thecvf.com/content_cvpr_2016/html/Zhou_Learning_Deep_Features_CVPR_2016_paper.html",
+  "not": "CNN CAM kanıtı + kısmi görsel yapı/açık zemin referanslarıyla eğitilen ExtraTrees ayırıcı. Tam segmentasyon veya gerçek erişim etiketi değildir. Engel puanı kalibre edilmiş güven değildir. EuroSAT sınıflandırma doğruluğu bu maskenin doğruluğu değildir.",
+  "yapi_modeli": "ExtraTrees yapı/açık zemin ayırıcı",
+  "yapi_modeli_sha256": "371533d6fe62a1baaf6a606ab2eb589821c78f72eebdb5b4b39e5812dd209478",
+  "egitim_goruntu_sayisi": 4,
+  "referans_niteligi": "Codex görsel incelemesiyle kısmi iç bölge işaretlemesi. Kullanıcı/uzman onayı yok; gerçek erişim etiketi değildir.",
+  "baslangic": [
+    63,
+    63
+  ],
+  "bitis": [
+    0,
+    63
+  ],
+  "rota": [
+    [
+      63,
+      63
+    ],
+    [
+      62,
+      63
+    ],
+    [
+      61,
+      63
+    ],
+    [
+      60,
+      63
+    ],
+    [
+      59,
+      63
+    ],
+    [
+      58,
+      63
+    ],
+    [
+      57,
+      63
+    ],
+    [
+      56,
+      63
+    ],
+    [
+      55,
+      63
+    ],
+    [
+      54,
+      63
+    ],
+    [
+      53,
+      63
+    ],
+    [
+      52,
+      63
+    ],
+    [
+      51,
+      63
+    ],
+    [
+      50,
+      63
+    ],
+    [
+      49,
+      63
+    ],
+    [
+      48,
+      63
+    ],
+    [
+      47,
+      63
+    ],
+    [
+      46,
+      63
+    ],
+    [
+      45,
+      63
+    ],
+    [
+      44,
+      63
+    ],
+    [
+      43,
+      63
+    ],
+    [
+      42,
+      63
+    ],
+    [
+      41,
+      63
+    ],
+    [
+      40,
+      63
+    ],
+    [
+      39,
+      63
+    ],
+    [
+      38,
+      63
+    ],
+    [
+      37,
+      63
+    ],
+    [
+      36,
+      62
+    ],
+    [
+      35,
+      62
+    ],
+    [
+      34,
+      62
+    ],
+    [
+      33,
+      62
+    ],
+    [
+      32,
+      62
+    ],
+    [
+      31,
+      62
+    ],
+    [
+      30,
+      62
+    ],
+    [
+      29,
+      61
+    ],
+    [
+      28,
+      60
+    ],
+    [
+      27,
+      60
+    ],
+    [
+      26,
+      60
+    ],
+    [
+      25,
+      59
+    ],
+    [
+      24,
+      58
+    ],
+    [
+      23,
+      57
+    ],
+    [
+      22,
+      56
+    ],
+    [
+      21,
+      56
+    ],
+    [
+      20,
+      56
+    ],
+    [
+      19,
+      56
+    ],
+    [
+      18,
+      56
+    ],
+    [
+      17,
+      56
+    ],
+    [
+      16,
+      56
+    ],
+    [
+      15,
+      56
+    ],
+    [
+      14,
+      56
+    ],
+    [
+      13,
+      56
+    ],
+    [
+      12,
+      56
+    ],
+    [
+      11,
+      56
+    ],
+    [
+      10,
+      56
+    ],
+    [
+      9,
+      56
+    ],
+    [
+      8,
+      56
+    ],
+    [
+      7,
+      56
+    ],
+    [
+      6,
+      57
+    ],
+    [
+      5,
+      58
+    ],
+    [
+      4,
+      59
+    ],
+    [
+      3,
+      60
+    ],
+    [
+      2,
+      61
+    ],
+    [
+      1,
+      62
+    ],
+    [
+      0,
+      63
+    ]
+  ],
+  "otomatik_engel_pikseli": 2800,
+  "elle_engel_pikseli": 0,
+  "elle_acilan_piksel": 0,
+  "dis_kisit_kullanildi": false,
+  "gecilebilir_yuzde": 31.640625,
+  "maske_kaynagi": "EuroSAT CNN CAM + yerel RGB yapı ayırıcı + su/bitki kuralları; kullanıcı düzeltmeleri ayrı kaydedilir",
+  "durum": "rota_hazir",
+  "uzunluk_piksel": 68.79898987322333,
+  "arazi_maliyeti": 133.78922822305657,
+  "aciklama": "Tahmini engellerin dışında rota bulundu. Gerçek geçiş uygunluğu garanti edilmez.",
+  "cnn_tahminleri": [
+    {
+      "sinif": "River",
+      "turkce": "Nehir",
+      "softmax_skoru": 0.9959469437599182
+    },
+    {
+      "sinif": "AnnualCrop",
+      "turkce": "Yıllık tarım",
+      "softmax_skoru": 0.0036009608302265406
+    },
+    {
+      "sinif": "Highway",
+      "turkce": "Karayolu",
+      "softmax_skoru": 0.0003948407247662544
+    },
+    {
+      "sinif": "Pasture",
+      "turkce": "Mera",
+      "softmax_skoru": 2.4408169338130392e-05
+    },
+    {
+      "sinif": "SeaLake",
+      "turkce": "Deniz ve göl",
+      "softmax_skoru": 1.2722661267616786e-05
+    },
+    {
+      "sinif": "Industrial",
+      "turkce": "Sanayi",
+      "softmax_skoru": 7.892879693827126e-06
+    },
+    {
+      "sinif": "Forest",
+      "turkce": "Orman",
+      "softmax_skoru": 7.005232873780187e-06
+    },
+    {
+      "sinif": "HerbaceousVegetation",
+      "turkce": "Otsu bitki örtüsü",
+      "softmax_skoru": 3.0661644814244937e-06
+    },
+    {
+      "sinif": "PermanentCrop",
+      "turkce": "Kalıcı tarım",
+      "softmax_skoru": 2.1736555027018767e-06
+    },
+    {
+      "sinif": "Residential",
+      "turkce": "Yerleşim",
+      "softmax_skoru": 6.109422301392442e-09
+    }
+  ],
+  "nokta_secimi": "En büyük açık bileşende iki uzak nokta"
+}

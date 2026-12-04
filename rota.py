@@ -81,3 +81,52 @@ def en_kisa_rota(gecilebilir, baslangic, bitis, komsuluk=8, maliyet=None):
 
 def rota_uzunlugu(yol):
     return sum(math.dist(a,b) for a,b in zip(yol,yol[1:]))
+
+
+def engel_boya(engeller, nokta, onceki=None, yaricap=1, sil=False):
+    """Fare örnekleri arasını doldurarak kesintisiz bir engel fırçası uygular."""
+    if engeller.ndim != 2 or engeller.dtype != np.bool_ or yaricap < 0:
+        raise ValueError("Engel haritası iki boyutlu bool dizisi, yarıçap sıfır veya pozitif olmalıdır.")
+    x,y = nokta
+    px,py = onceki if onceki is not None else nokta
+    adim = max(abs(x-px),abs(y-py))+1
+    h,w = engeller.shape
+    for cx,cy in zip(np.rint(np.linspace(px,x,adim)).astype(int),np.rint(np.linspace(py,y,adim)).astype(int)):
+        if 0 <= cx < w and 0 <= cy < h:
+            engeller[max(0,cy-yaricap):min(h,cy+yaricap+1),max(0,cx-yaricap):min(w,cx+yaricap+1)] = not sil
+
+
+def elle_rota_hesapla(engeller, baslangic, bitis, dis_maske=None):
+    """Elle tanımlı maskede rota; görüntüden otomatik engel tahmini yapmaz."""
+    engeller = np.asarray(engeller,dtype=bool)
+    if engeller.ndim != 2 or not engeller.size:
+        raise ValueError("Engel haritası boş olmayan iki boyutlu bir dizi olmalıdır.")
+    maske = ~engeller
+    if dis_maske is not None:
+        dis = np.asarray(dis_maske,dtype=bool)
+        if dis.shape != maske.shape:
+            raise ValueError("Dış kısıt maskesinin boyutu uyuşmuyor.")
+        maske &= dis
+    sonuc = {"baslangic":list(baslangic),"bitis":list(bitis),"rota":[],
+             "analiz_turu":"elle_maske","otomatik_engel_tespiti":False,
+             "maske_kaynagi":"Kullanıcının çizdiği engeller ve varsa dış kısıt",
+             "elle_engel_pikseli":int(engeller.sum()),"dis_kisit_kullanildi":dis_maske is not None,
+             "gecilebilir_yuzde":float(100*maske.mean()),
+             "not":"Çizilmeyen alanlar açık kabul edilir. CNN görüntüyü sınıflandırır, bu geçiş maskesini üretmez. Mesafe pikseldir."}
+    for ad,nokta in [("A",baslangic),("B",bitis)]:
+        if len(nokta)!=2 or any(not isinstance(v,(int,np.integer)) for v in nokta):
+            raise ValueError("Koordinatlar iki tamsayı olmalıdır.")
+        x,y=nokta
+        if not (0<=x<maske.shape[1] and 0<=y<maske.shape[0]):
+            sonuc.update(durum="nokta_kapali",aciklama=f"{ad} noktası görüntü dışında.")
+            return sonuc,maske
+        if not maske[y,x]:
+            sonuc.update(durum="nokta_kapali",aciklama=f"{ad} noktası çizilen engel veya ek kısıt üzerinde. Noktayı taşı ya da engeli sil.")
+            return sonuc,maske
+    try:
+        yol,uzunluk=en_kisa_rota(maske,baslangic,bitis)
+        sonuc.update(durum="rota_hazir",rota=yol,uzunluk_piksel=uzunluk,arazi_maliyeti=uzunluk,
+                     aciklama="Elle belirlenen geçiş maskesinde en kısa rota bulundu. Görüntüdeki gerçek engeller otomatik tanınmadı.")
+    except ValueError as exc:
+        sonuc.update(durum="rota_yok",aciklama=str(exc))
+    return sonuc,maske

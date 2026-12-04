@@ -1,0 +1,1010 @@
+{
+  "surum": "eurosat-cam-yapi-v2",
+  "ornek_sayisi": 200,
+  "rota_maskeden_cikmiyor": true,
+  "kapali_hedefler_reddedildi": true,
+  "piksel_dogrulugu_olculdu": false,
+  "not": "200 örnekte yazılım/rota tutarlılığı kontrolü. Gerçek engel tespiti doğruluk testi değildir. Eşikler ilk iki örnek/sınıf üzerindeki 20 geliştirme görüntüsünün görsel incelemesiyle ayarlandı.",
+  "ornekler": [
+    {
+      "goruntu": "AnnualCrop_1017.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_1091.jpg",
+      "engel_yuzde": 0.8056640625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_1105.jpg",
+      "engel_yuzde": 0.6103515625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_1234.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_1262.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_1361.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_1411.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_1654.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_1716.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_1732.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_1881.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_2091.jpg",
+      "engel_yuzde": 10.3515625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_2367.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_2392.jpg",
+      "engel_yuzde": 3.0517578125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_2771.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_2866.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_300.jpg",
+      "engel_yuzde": 2.34375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_567.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_661.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "AnnualCrop_755.jpg",
+      "engel_yuzde": 3.955078125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Forest_1.jpg",
+      "engel_yuzde": 76.025390625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Forest_102.jpg",
+      "engel_yuzde": 100.0,
+      "onerilen_rota_var": false
+    },
+    {
+      "goruntu": "Forest_1059.jpg",
+      "engel_yuzde": 100.0,
+      "onerilen_rota_var": false
+    },
+    {
+      "goruntu": "Forest_11.jpg",
+      "engel_yuzde": 96.923828125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Forest_1239.jpg",
+      "engel_yuzde": 99.7802734375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Forest_1247.jpg",
+      "engel_yuzde": 88.037109375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Forest_2102.jpg",
+      "engel_yuzde": 89.0380859375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Forest_2239.jpg",
+      "engel_yuzde": 96.3623046875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Forest_2246.jpg",
+      "engel_yuzde": 88.76953125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Forest_2463.jpg",
+      "engel_yuzde": 76.953125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Forest_2842.jpg",
+      "engel_yuzde": 89.55078125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Forest_379.jpg",
+      "engel_yuzde": 98.73046875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Forest_387.jpg",
+      "engel_yuzde": 89.7705078125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Forest_573.jpg",
+      "engel_yuzde": 92.6513671875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Forest_600.jpg",
+      "engel_yuzde": 91.6748046875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Forest_799.jpg",
+      "engel_yuzde": 99.169921875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Forest_844.jpg",
+      "engel_yuzde": 93.6767578125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Forest_853.jpg",
+      "engel_yuzde": 52.0751953125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Forest_884.jpg",
+      "engel_yuzde": 97.705078125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Forest_97.jpg",
+      "engel_yuzde": 99.853515625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_1052.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_1101.jpg",
+      "engel_yuzde": 4.833984375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_1152.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_117.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_1214.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_1455.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_1820.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_2018.jpg",
+      "engel_yuzde": 4.2724609375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_2244.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_2250.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_2281.jpg",
+      "engel_yuzde": 2.8076171875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_2289.jpg",
+      "engel_yuzde": 5.0048828125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_2582.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_2626.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_2885.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_353.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_363.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_51.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_677.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "HerbaceousVegetation_919.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_1027.jpg",
+      "engel_yuzde": 2.9052734375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_1340.jpg",
+      "engel_yuzde": 3.955078125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_1468.jpg",
+      "engel_yuzde": 3.173828125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_150.jpg",
+      "engel_yuzde": 1.2451171875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_1523.jpg",
+      "engel_yuzde": 21.6796875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_1553.jpg",
+      "engel_yuzde": 4.1259765625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_156.jpg",
+      "engel_yuzde": 0.09765625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_172.jpg",
+      "engel_yuzde": 2.490234375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_1751.jpg",
+      "engel_yuzde": 34.4970703125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_1777.jpg",
+      "engel_yuzde": 2.099609375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_20.jpg",
+      "engel_yuzde": 7.1044921875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_2041.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_2058.jpg",
+      "engel_yuzde": 0.3662109375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_2159.jpg",
+      "engel_yuzde": 1.171875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_2279.jpg",
+      "engel_yuzde": 5.4931640625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_2338.jpg",
+      "engel_yuzde": 10.4736328125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_300.jpg",
+      "engel_yuzde": 4.0771484375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_32.jpg",
+      "engel_yuzde": 4.7607421875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_422.jpg",
+      "engel_yuzde": 4.296875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Highway_844.jpg",
+      "engel_yuzde": 4.296875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_1003.jpg",
+      "engel_yuzde": 19.482421875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_1086.jpg",
+      "engel_yuzde": 60.107421875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_1286.jpg",
+      "engel_yuzde": 12.0361328125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_1430.jpg",
+      "engel_yuzde": 12.1826171875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_1476.jpg",
+      "engel_yuzde": 24.0478515625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_1500.jpg",
+      "engel_yuzde": 46.5576171875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_1504.jpg",
+      "engel_yuzde": 24.169921875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_1511.jpg",
+      "engel_yuzde": 21.5576171875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_173.jpg",
+      "engel_yuzde": 25.68359375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_1889.jpg",
+      "engel_yuzde": 14.2333984375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_2111.jpg",
+      "engel_yuzde": 17.96875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_2395.jpg",
+      "engel_yuzde": 32.03125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_2408.jpg",
+      "engel_yuzde": 30.419921875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_2423.jpg",
+      "engel_yuzde": 20.6298828125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_2440.jpg",
+      "engel_yuzde": 59.5458984375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_429.jpg",
+      "engel_yuzde": 9.86328125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_570.jpg",
+      "engel_yuzde": 43.06640625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_625.jpg",
+      "engel_yuzde": 28.515625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_72.jpg",
+      "engel_yuzde": 23.9501953125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Industrial_778.jpg",
+      "engel_yuzde": 17.333984375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_1059.jpg",
+      "engel_yuzde": 4.4189453125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_1476.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_1481.jpg",
+      "engel_yuzde": 70.7763671875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_1710.jpg",
+      "engel_yuzde": 1.123046875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_1747.jpg",
+      "engel_yuzde": 2.197265625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_1759.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_1782.jpg",
+      "engel_yuzde": 4.4189453125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_1831.jpg",
+      "engel_yuzde": 3.2958984375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_1903.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_222.jpg",
+      "engel_yuzde": 0.5615234375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_258.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_311.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_359.jpg",
+      "engel_yuzde": 0.4638671875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_442.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_48.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_534.jpg",
+      "engel_yuzde": 0.1220703125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_559.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_67.jpg",
+      "engel_yuzde": 0.48828125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_792.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Pasture_971.jpg",
+      "engel_yuzde": 0.1220703125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_1226.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_1235.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_124.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_1337.jpg",
+      "engel_yuzde": 1.708984375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_1355.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_1562.jpg",
+      "engel_yuzde": 2.9296875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_1677.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_1823.jpg",
+      "engel_yuzde": 0.48828125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_1855.jpg",
+      "engel_yuzde": 0.8056640625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_1893.jpg",
+      "engel_yuzde": 0.9765625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_1895.jpg",
+      "engel_yuzde": 10.302734375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_1966.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_280.jpg",
+      "engel_yuzde": 0.5859375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_292.jpg",
+      "engel_yuzde": 1.5869140625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_293.jpg",
+      "engel_yuzde": 1.26953125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_489.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_53.jpg",
+      "engel_yuzde": 1.0498046875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_551.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_632.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "PermanentCrop_679.jpg",
+      "engel_yuzde": 0.0,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_114.jpg",
+      "engel_yuzde": 11.23046875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_1210.jpg",
+      "engel_yuzde": 19.4091796875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_1256.jpg",
+      "engel_yuzde": 5.078125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_1658.jpg",
+      "engel_yuzde": 4.5654296875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_22.jpg",
+      "engel_yuzde": 5.419921875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_222.jpg",
+      "engel_yuzde": 6.73828125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_2236.jpg",
+      "engel_yuzde": 16.6015625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_230.jpg",
+      "engel_yuzde": 1.9287109375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_2336.jpg",
+      "engel_yuzde": 5.2490234375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_2375.jpg",
+      "engel_yuzde": 0.48828125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_2378.jpg",
+      "engel_yuzde": 7.91015625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_2382.jpg",
+      "engel_yuzde": 20.2880859375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_2463.jpg",
+      "engel_yuzde": 2.978515625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_2523.jpg",
+      "engel_yuzde": 4.296875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_285.jpg",
+      "engel_yuzde": 4.9560546875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_365.jpg",
+      "engel_yuzde": 17.724609375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_451.jpg",
+      "engel_yuzde": 2.8564453125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_525.jpg",
+      "engel_yuzde": 1.220703125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_875.jpg",
+      "engel_yuzde": 4.0283203125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "Residential_900.jpg",
+      "engel_yuzde": 1.123046875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_1340.jpg",
+      "engel_yuzde": 61.0595703125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_1345.jpg",
+      "engel_yuzde": 52.8076171875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_1354.jpg",
+      "engel_yuzde": 34.8388671875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_1487.jpg",
+      "engel_yuzde": 89.9169921875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_163.jpg",
+      "engel_yuzde": 32.6171875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_1657.jpg",
+      "engel_yuzde": 74.2919921875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_1795.jpg",
+      "engel_yuzde": 40.9423828125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_1800.jpg",
+      "engel_yuzde": 93.1640625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_1949.jpg",
+      "engel_yuzde": 43.06640625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_1969.jpg",
+      "engel_yuzde": 45.60546875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_1995.jpg",
+      "engel_yuzde": 93.4326171875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_2007.jpg",
+      "engel_yuzde": 82.2265625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_2035.jpg",
+      "engel_yuzde": 85.546875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_2057.jpg",
+      "engel_yuzde": 89.111328125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_2088.jpg",
+      "engel_yuzde": 57.0068359375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_2413.jpg",
+      "engel_yuzde": 65.9423828125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_250.jpg",
+      "engel_yuzde": 86.03515625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_485.jpg",
+      "engel_yuzde": 64.990234375,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_792.jpg",
+      "engel_yuzde": 55.126953125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "River_867.jpg",
+      "engel_yuzde": 14.9169921875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "SeaLake_1007.jpg",
+      "engel_yuzde": 99.169921875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "SeaLake_1018.jpg",
+      "engel_yuzde": 100.0,
+      "onerilen_rota_var": false
+    },
+    {
+      "goruntu": "SeaLake_1113.jpg",
+      "engel_yuzde": 86.0595703125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "SeaLake_1230.jpg",
+      "engel_yuzde": 99.9267578125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "SeaLake_1711.jpg",
+      "engel_yuzde": 100.0,
+      "onerilen_rota_var": false
+    },
+    {
+      "goruntu": "SeaLake_1832.jpg",
+      "engel_yuzde": 100.0,
+      "onerilen_rota_var": false
+    },
+    {
+      "goruntu": "SeaLake_1891.jpg",
+      "engel_yuzde": 100.0,
+      "onerilen_rota_var": false
+    },
+    {
+      "goruntu": "SeaLake_2058.jpg",
+      "engel_yuzde": 94.2138671875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "SeaLake_2143.jpg",
+      "engel_yuzde": 99.31640625,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "SeaLake_229.jpg",
+      "engel_yuzde": 89.5263671875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "SeaLake_2779.jpg",
+      "engel_yuzde": 100.0,
+      "onerilen_rota_var": false
+    },
+    {
+      "goruntu": "SeaLake_2861.jpg",
+      "engel_yuzde": 100.0,
+      "onerilen_rota_var": false
+    },
+    {
+      "goruntu": "SeaLake_2976.jpg",
+      "engel_yuzde": 100.0,
+      "onerilen_rota_var": false
+    },
+    {
+      "goruntu": "SeaLake_3.jpg",
+      "engel_yuzde": 100.0,
+      "onerilen_rota_var": false
+    },
+    {
+      "goruntu": "SeaLake_301.jpg",
+      "engel_yuzde": 100.0,
+      "onerilen_rota_var": false
+    },
+    {
+      "goruntu": "SeaLake_506.jpg",
+      "engel_yuzde": 92.5048828125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "SeaLake_562.jpg",
+      "engel_yuzde": 96.6064453125,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "SeaLake_888.jpg",
+      "engel_yuzde": 100.0,
+      "onerilen_rota_var": false
+    },
+    {
+      "goruntu": "SeaLake_93.jpg",
+      "engel_yuzde": 99.21875,
+      "onerilen_rota_var": true
+    },
+    {
+      "goruntu": "SeaLake_942.jpg",
+      "engel_yuzde": 100.0,
+      "onerilen_rota_var": false
+    }
+  ]
+}

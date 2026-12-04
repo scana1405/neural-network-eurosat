@@ -1,31 +1,20 @@
-# Proje devir notu
+# Proje devir notu - 4 Aralık 2026
 
-1 Aralık 2026 tarihinde gönderilen mevcut sürüm.
+## Güncel durum
 
-## Hazır olanlar
+- Üç MLP deneyi ve CNN’in 2700 örneklik EuroSAT test sonuçları korunur; ana CNN %97,15 doğruluk verir.
+- Yüksek çözünürlüklü fotoğraflarda hazır OpenEarthMap modeliyle arazi analizi vardır.
+- Rastgele EuroSAT artık `eurosat_analizi.py` üzerinden mevcut CNN’in CAM kanıtı, küçük ExtraTrees yapı ayırıcı ve RGB kurallarıyla **otomatik engel tahmini** yapar; alanlar kırmızı gösterilir.
+- A* aktif geçiş maskesinde rota arar. Engel çiz ve Engeli sil / aç ile EuroSAT tahmini düzeltilebilir. Açılan geçitler, ek engeller ve otomatik maske ayrı saklanır.
+- Analiz başarısızsa bütün alan açık kabul edilmez. Kapalı hedef ve bağlantısız maske reddedilir. Piksel boyutu değiştirilmez.
+- 57 yazılım testi geçti; ayrıca 200 demo görüntüsünde maske/rota tutarlılığı denetlendi. Bunlar gerçek engel tespiti doğruluğu değildir.
 
-- Dino Atlas masaüstü arayüzü; pembe tema ve beş ayrı dinozor stickerı.
-- Rastgele EuroSAT düğmesi: on sınıftan toplam 200 özgün test görüntüsü; her seçimde CNN tahmini.
-- Kayıtlı CNN/MLP modellerinin yeniden test sonuçları. CNN: 2623/2700 doğru, %97,15.
-- Yüksek çözünürlüklü şehir, park ve su fotoğraflarında hazır OpenEarthMap modeliyle otomatik geçiş tahmini.
-- Tek geçiş kuralı, arazi maliyetli A*, ek engel çizme/silme ve PNG/JSON kaydı.
-- Kurulum adımları README.md içinde; BASLAT.cmd proje içindeki .venv ortamını kullanır.
-- Proje raporu ve gösterim kılavuzu PDF olarak bu depoda bulunur.
+## Son sanayi iyileştirmesi ve kalan değerlendirme
 
-## Grubun devam edeceği iş
+v2, geniş sanayi sınıf kanıtını doğrudan engel saymak yerine 31 yerel öznitelikli ExtraTrees yapı/açık zemin ayırıcı kullanır. 4 görüntüde 1.017 kısmi piksel referansıyla eğitildi; referanslar Codex görsel incelemesiyle üretildi, kullanıcı/uzman onayı yok. Ayrı 5 sanayi fotoğrafında 1.108 işaretli piksel üzerinde yanlış kapatma 481’den 95’e, kaçırılan yapı 0’dan 51’e değişti. Bu, kısıtlı ön doğrulamadır; bağımsız nihai test veya tüm EuroSAT doğruluğu değildir. Koyu çatılardaki hata sürer.
 
-64×64 EuroSAT fotoğraflarında **ayrı ve yaklaşık bir geçiş/engel analizi henüz eklenmedi**. Rastgele EuroSAT şu anda yalnızca CNN görüntü sınıflandırmasını çalıştırır. Bu özellik grubun sonraki geliştirmesi olarak bırakılmıştır.
+`egit_yapi.py` eğitimi, `karsilastir_yapi.py` v1/v2 karşılaştırmasını tekrarlar. Model salt sayısal NPZ ve doğrulama SHA256 ile saklanır. Referanslar `ornekler/yapi_referanslari/`, bütün görüntü bazındaki sonuçlar `sonuclar/sanayi_iyilestirme/` içindedir. Yeni tam ve uzman/kullanıcı onaylı referans seti gerekir. `engel_degerlendir.py` 0=açık, 255=engel, 128=etiketsiz maskelerle ölçüm yapar. Geliştirme/doğrulamada görülen görüntüleri nihai testten ayırın.
 
-İlgili noktalar:
+4 mevcut EuroSAT sınıflandırma deneyi + hazır OpenEarthMap + yeni küçük ExtraTrees yapı ayırıcı toplam 6 yaklaşım eder. Sınıflandırma doğruluklarını engel başarısı olarak sunmayın. Yeni ağaç topluluğu CNN değildir; özgün dört EuroSAT ağırlığı korunur.
 
-- arayuz.py: `_otomatik_analiz`, `_hesapla` ve kuyruktaki `sinif` sonucu.
-- arazi_analizi.py: `analiz_et` şu anda her kenarı 256–2048 piksel olan fotoğrafları kabul eder. OpenEarthMap hava fotoğrafı modeli EuroSAT'a doğrulanmış bir yöntem olarak uygulanmış değildir.
-- rota.py: A* zaten bir geçiş maskesi ve isteğe bağlı arazi maliyeti matrisi alır. Yeni EuroSAT geçiş modülünün çıktısı bu yapıya bağlanabilir.
-
-EuroSAT CNN sınıflandırmasının %97,15 doğruluğu, yeni engel/geçiş analizinin doğruluğu olarak kullanılmamalıdır. Yeni analizin farklı arazi örneklerinde kontrol edilmesi, ardından rapor ve kılavuzun güncellenmesi gerekir.
-
-## Son kontrol
-
-`python -m unittest discover -s tests -v` komutuyla 29 test başarılıdır. Bu testler henüz yazılmamış EuroSAT geçiş analizini kapsamaz. İkili A* 150, maliyetli A* 40 haritada bağımsız Dijkstra ile karşılaştırılır.
-
-Tam EuroSAT veri seti ve çalışma önbellekleri Git'e dahil değildir. Veri seti yeniden değerlendirme/eğitim için `python hazirla_veri.py` ile indirilebilir. Arayüzün örnekleri ve gerekli kayıtlı model ağırlıkları depoda bulunur.
+Kurulum README.md içinde; BASLAT.cmd proje içindeki .venv ortamını kullanır. `python arayuz.py --eurosat` doğrudan EuroSAT açar. `python eurosat_demo.py` tekrarlanabilir CLI çıktısı verir. Özgün model ağırlıkları yeniden eğitilmemiştir.

@@ -1,0 +1,22 @@
+[
+  {
+    "goruntu": "../eurosat_rastgele/Industrial_2111.jpg",
+    "maske": "Industrial_2111_referans.png"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Industrial_2395.jpg",
+    "maske": "Industrial_2395_referans.png"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Industrial_625.jpg",
+    "maske": "Industrial_625_referans.png"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Industrial_2440.jpg",
+    "maske": "Industrial_2440_referans.png"
+  },
+  {
+    "goruntu": "../eurosat_rastgele/Industrial_1430.jpg",
+    "maske": "Industrial_1430_referans.png"
+  }
+]

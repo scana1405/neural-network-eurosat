@@ -2,16 +2,17 @@
 
 Şeker pembe masaüstü arayüzünde beş ayrı dinozor karakteri, görüntüden arazi tahmini ve A* yaya rotası bulunur. Program yol, sert zemin, çimen, açık toprak ve tarım alanlarını kullanabilir. Bina, su, ağaç ve belirsiz bölgeler otomatik kapatılır; engel çizmek zorunlu değildir.
 
-İki farklı model vardır:
+Ana bileşenler:
 
 - **EuroSAT CNN:** Projedeki üç bloklu, 10 sınıflı ağ; 64×64 görüntünün tamamına tek sınıf verir. Sabit EuroSAT testinde %97,15 doğruluk yeniden doğrulanmıştır.
 - **Arazi segmentasyonu:** OpenEarthMap projesinin hazır U-Net EfficientNet-B4 scSE modeli; yüksek çözünürlüklü görüntüde her pikselin sınıfını tahmin eder. Bu modeli biz eğitmedik. EuroSAT doğruluğu bu modele veya rota doğruluğuna ait değildir.
+- **Yapı/açık zemin ayırıcı (v2):** 31 yerel renk/doku özniteliği kullanan 160 ağaçlı ExtraTrees modeli. Dört görüntüde görsel incelemeyle işaretlenen 1.017 pikselde eğitildi. Yapı tahmini, sanayi görüntüsünün tamamını kapatan eski kuralın yerine kullanılır. Referanslar kullanıcı/uzman tarafından doğrulanmış değildir.
 
 Başlangıçta 1280×1280 Phoenix hava fotoğrafı otomatik analiz edilir. Tam veri seti ve internet bağlantısı gösterim için gerekmez; model ağırlıkları pakette bulunur. İlk kurulum internet gerektirir. Ayrı dinozor stickerları `assets/dinolar/` içindedir; kaynak ve üretim kaydı korunmuştur.
 
 ## Doğrulanan sonuç
 
-29 Kasım 2026 tarihinde resmî EuroSAT RGB arşivi indirilerek mevcut model ağırlıkları sabit 2.700 görüntülük test bölmesinde yeniden değerlendirildi. Dört sonuç da başlangıç deposundaki raporlarla iki ondalık basamakta eşleşti. Modeller yeniden eğitilmedi; ağırlıklar korundu.
+29 Kasım 2026 tarihinde resmî EuroSAT RGB arşivi indirilerek mevcut model ağırlıkları sabit 2.700 görüntülük test bölmesinde yeniden değerlendirildi. Dört sonuç da başlangıç deposundaki raporlarla iki ondalık basamakta eşleşti. Özgün dört EuroSAT sınıflandırıcısı yeniden eğitilmedi; ağırlıkları korundu. Sonradan eklenen küçük yapı/açık zemin ayırıcısının eğitimi aşağıda ayrı açıklanır.
 
 | Deney | Test doğruluğu | Doğru / 2700 | Makro F1 | Parametre | Kayıtlı eğitim süresi | Seçilen epoch |
 |---|---:|---:|---:|---:|---:|---:|
@@ -44,10 +45,10 @@ Kurulumdan sonra `BASLAT.cmd` dosyasına çift tıklayın veya `.\.venv\Scripts\
 2. **Bina hedefi:** Aynı görüntüde A'yı koruyun, B x=600 ve B y=400 yazıp **Rotayı keşfet** seçin. Program bina tahmininden dolayı hedefi reddeder; düz çizgiyle engelden geçmez.
 3. **Park alanı:** Örnek menüsünden seçin, analizi bekleyin ve **Rotayı keşfet** seçin. Hazır A=(900,600), B=(1000,600) çimendedir. Yaklaşık 106,6 piksel rotanın tüm pikselleri çimen tahminidir.
 4. **Su kıyısı:** Hazır A=(1000,1000) geçilebilir yol, B=(700,100) su tahminidir. Hesaplama hedefi otomatik reddeder. **Engel çiz** kullanmayın; amaç görüntüden kapanmayı göstermektir.
-5. **Rastgele EuroSAT:** Düğmeye her basışta paketteki 200 özgün 64×64 EuroSAT test örneğinden rastgele biri gelir ve CNN sınıfını/softmax skorunu gösterir. Arka arkaya aynı fotoğraf seçilmez. Bu küçük görüntülerde rota üretilmez. Dosyadan görüntü açma kaldırılmıştır; rota için menüdeki şehir, park ve su örnekleri kullanılır.
-6. **Sonucu kaydet:** Son hesaplamayı `sonuclar/arayuz/` içine PNG ve JSON olarak yazar. Reddedilen hedef de kaydedilebilir. Sonraki kaydetme aynı dosyaları günceller. `sonuc.json`, model/görüntü özetini, geçiş kuralını, durumu, elle engel sayısını ve rota varsa uzunluk/maliyeti saklar.
+5. **Rastgele EuroSAT:** 200 özgün 64×64 test örneğinden biri gelir. CNN sınıfının yanında, ayrı **CNN CAM + yerel yapı ayırıcı** modülü tahmini engelleri otomatik kırmızı boyar. Açık bileşende iki nokta önerilir; **Rotayı keşfet** aynı maskede rota arar. **Engel çiz** ek alan kapatır; **Engeli sil / aç** EuroSAT tahminindeki hatalı engeli açabilir. Açılan alanlar mavi, otomatik ve elle katmanlar ayrı kaydedilir. Yeni görüntü düzeltmeleri sıfırlar; yeniden Analiz et de eski düzeltmeleri sıfırlar. Başarısız analizde açık ızgaraya geri dönülmez. Tamamen kapalı görüntüde rota uydurulmaz.
+6. **Sonucu kaydet:** Son hesaplamayı EuroSAT için `sonuclar/arayuz/eurosat/`, yüksek çözünürlüklü arazi için `sonuclar/arayuz/arazi/` içine PNG ve JSON olarak yazar. Reddedilen hedef de kaydedilebilir. Sonraki kaydetme aynı dosyaları günceller. `sonuc.json`, model/görüntü özetini, geçiş kuralını, durumu, elle engel sayısını ve rota varsa uzunluk/maliyeti saklar.
 
-Haritaya tıklamak için **A noktası** veya **B noktası** seçin. Sol üst (0,0), x sağa, y aşağı artar; koordinatlar özgün görüntü pikselidir. Tıklanan noktanın tahmini ve geçiş kararı haritanın altında açıklanır. **Engel çiz**, **Ek engeli sil** ve **Ek kısıt** sadece otomatik sonuca ek kısıt koyar. Silme veya tamamen beyaz dış maske, otomatik kapalı bina/suyu açamaz. Örnek görüntüyü yeniden seçmek ek kısıtları sıfırlar.
+Haritaya tıklamak için **A noktası** veya **B noktası** seçin. Sol üst (0,0), x sağa, y aşağı artar; koordinatlar özgün görüntü pikselidir. Tıklanan noktanın tahmini ve geçiş kararı haritanın altında açıklanır. Yüksek çözünürlüklü OpenEarthMap modunda silgi yalnızca elle eklenen engeli siler; otomatik engeli açmaz. EuroSAT’ın yaklaşık tahmininde ise **Engeli sil / aç** otomatik engeli de düzeltebilir. Dış kısıt her iki modda da yalnızca alan kapatabilir. Örnek görüntüyü yeniden seçmek ek kısıtları sıfırlar.
 
 ## Otomatik analizin yöntemi ve sınırları
 
@@ -85,7 +86,7 @@ Eski `demo.py` ve `rota_goster.py`, verilen elle maskede en kısa yol karşıla�
 
 Test sonuçlarına göre model ayarı yapmayın; ayarları doğrulama bölmesinde seçin. Buradaki yeniden test mevcut raporların tekrarlanabilirlik kontrolüdür; yeni bir bağımsız test seti değildir.
 
-29 test başarılıdır. A* optimalitesi 150 ikili haritada, arazi maliyetli A* ise 40 haritada bağımsız NetworkX Dijkstra ile eşleşmiştir. Otomatik bina/su engeli, çimen geçişi, düşük skor, ek maskenin bina açamaması, köşe kesmeme ve kopuk haritada rota üretmeme sınanır. Gerçek görüntü kontrolleri, şehirde maskesiz rota ve bina reddi ile su fotoğrafındaki beş su noktasını içerir. Bunlar kapsamlı segmentasyon doğruluk testi değildir.
+57 test başarılıdır. EuroSAT’ta gerçek arayüz çizim/silme geri çağrıları, kesintisiz fırça, duvarda rota bulunamaması, silgiyle geçit açılması ve elle sonucun kaydı da sınanır. A* optimalitesi 150 ikili haritada, arazi maliyetli A* ise 40 haritada bağımsız NetworkX Dijkstra ile eşleşmiştir. Otomatik bina/su engeli, çimen geçişi, düşük skor, ek maskenin bina açamaması, köşe kesmeme ve kopuk haritada rota üretmeme sınanır. Gerçek görüntü kontrolleri, şehirde maskesiz rota ve bina reddi ile su fotoğrafındaki beş su noktasını içerir. Bunlar kapsamlı segmentasyon doğruluk testi değildir.
 
 ## Yeniden eğitim
 
@@ -126,3 +127,54 @@ Başlangıç kodu ve dört eğitilmiş model: [scana1405/neural-network-eurosat]
 Otomatik arazi modülü için [OpenEarthMap resmî kod/model sayfası](https://open-earth-map.org/code.html) ve WACV 2023 OpenEarthMap çalışması kullanılmıştır. Özgün ağırlık adı, indirme kimliği, SHA256 ve örnek defteri `agirliklar/openearthmap/` içindedir. Bu hazır model projeye entegre edilmiştir; bizim eğitimimiz olarak sunulmaz. Eksik ağırlık için `python hazirla_analiz_modeli.py` resmî indirmeyi ve özeti denetler.
 
 Rastgele örnek havuzunda on sınıftan 20’şer görüntü vardır. Görüntüler başarıya göre seçilmemiştir; yanlış tahmin de görülebilir. Kaynak/test bölmesi ve her dosyanın SHA256 özeti `ornekler/eurosat_rastgele/kaynak.json` içindedir. Tam veri seti ve internet gerekmez.
+
+
+
+## 64×64 EuroSAT engel analizi: v2
+
+`eurosat_analizi.py`, mevcut CNN’in 8×8 CAM sınıf kanıtını kullanır. Su ve yoğun bitki örtüsü kuralları korunur. Sanayi/yerleşim sınıfı, tek başına pikseli engel saydırmaz: `yapi_ayirici.py` içindeki 31 yerel RGB/doku özniteliği kullanan ExtraTrees modelinin yapı kanıtı da gerekir. Yapı maskesi ayrıca bir piksel şişirilmez; dar yol ve avluları yanlış kapatma azaltılır. Su/bitki/belirsiz bölgelerde 1 piksel sınır payı sürer. Puanlar kalibre edilmiş olasılık değildir.
+
+Yapı ayırıcı, dört görüntünün yapı/çatı ve açık yol/zemin **iç bölgelerindeki 1.017 etiketli piksel** üzerinde eğitildi. Referanslar Codex’in görsel incelemesiyle oluşturuldu; kullanıcı/uzman onayı yoktur. Belirsiz kenarlar 128 ile ölçüm dışıdır. Modelin 160 ağacı salt sayısal NPZ dizilerinde saklanır; pickle/joblib yüklenmez. SHA256 özeti yüklemede denetlenir.
+
+```powershell
+.\.venv\Scripts\python.exe egit_yapi.py
+.\.venv\Scripts\python.exe karsilastir_yapi.py
+.\.venv\Scripts\python.exe arayuz.py --eurosat-ornek Industrial_173.jpg
+.\.venv\Scripts\python.exe eurosat_demo.py
+```
+
+## Sınırlı yapı/açık zemin ön doğrulaması
+
+Eğitimde kullanılmayan **5 sanayi görüntüsündeki 1.108 işaretli iç piksel** üzerinde eski ve yeni tam engel maskeleri karşılaştırıldı. Bu görüntüler geliştirme/karşılaştırma sırasında kullanılan doğrulama setidir; bağımsız nihai test değildir. Komşu pikseller bağımsız örnek sayılmaz. Sonuçlar yalnızca bu kısmi, uzman onaysız referanslara aittir; tüm görüntü, tüm EuroSAT veya gerçek erişim doğruluğu olarak sunulamaz.
+
+| Ölçüm | v1 | v2 |
+|---|---:|---:|
+| Yanlış kapatılan açık piksel | 481 | 95 |
+| Kaçırılan yapı pikseli | 0 | 51 |
+| İşaretli piksellerde doğruluk | %56,59 | %86,82 |
+| Yapı/engel precision | %48,99 | %81,23 |
+| Yapı/engel recall | %100,00 | %88,96 |
+| F1 | %65,77 | %84,92 |
+| IoU | %48,99 | %73,79 |
+
+Yanlış kapatma azalırken bazı koyu/gri çatılar kaçırılır; özellikle Industrial_1430 zor örnektir. Bu başarısız örnek ve görüntü bazındaki tüm sonuçlar `sonuclar/sanayi_iyilestirme/` içinde bulunur. Industrial_173, kullanıcı geri bildirimi sonrası eğitim örneğidir; bu görüntünün iyileşmesi bağımsız test başarısı diye sunulmaz. Referans PNG’leri, seçilen bölgeler, eğitim/doğrulama ayrımı ve dosya özetleri `ornekler/yapi_referanslari/` içindedir.
+
+57 yazılım testi ve 200 görüntüde maske/rota tutarlılığı kontrolü yapılmıştır. Bunlar engel tespiti doğruluğu değildir. Yeni ayırıcıyla birlikte mevcut projede 4 EuroSAT sınıflandırma deneyi, hazır OpenEarthMap ve küçük ExtraTrees yapı ayırıcı olmak üzere **6 model yaklaşımı** vardır; gelismis_60 ayrı bir mimari değildir.
+
+## Bağımsız engel değerlendirmesi
+
+Üç MLP ve CNN’in %63,07 / %74,67 / %93,93 / %97,15 sonuçları görüntü sınıflandırmasına aittir. Engel/rota doğruluğu olarak kullanılamaz. Bağımsız, kullanıcı/uzman onaylı ve tercihen tam piksel maskeleriyle yeni test hâlâ gereklidir.
+
+`engel_degerlendir.py`, referans maskeleri verildiğinde doğruluk, precision, recall, F1 ve IoU ölçer. Tek kanallı 64×64 PNG’de **0 açık**, **255 engel**, **128 etiketsiz/belirsiz** demektir. 128 pikseller ölçüme katılmaz. Yanlış boyut, etiketsiz maske ve yinelenen görüntü reddedilir. JSON yolları referans dosyasına göre çözülür:
+
+```json
+[{"goruntu":"test_01.jpg","maske":"test_01_referans.png"}]
+```
+
+```powershell
+.\.venv\Scripts\python.exe engel_degerlendir.py --referans referanslar/test.json --cikti sonuclar/engel_test.json
+```
+
+Yeni nihai test için `ornekler/yapi_referanslari/` içindeki 9 görüntüyü ve önceki CAM eşiklerini ayarlarken kullanılan sınıf başına ilk iki demo fotoğrafını kullanmayın. Tam referans yokken sistemin kırmızı boyadığı yerleri doğru etiket kabul ederek başarı hesaplamayın.
+
+Kaynaklar: [Zhou ve ark., CAM, CVPR 2016](https://openaccess.thecvf.com/content_cvpr_2016/html/Zhou_Learning_Deep_Features_CVPR_2016_paper.html), [scikit-learn ExtraTreesClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html). Bölgesel CNN kanıtı, piksel etiketi değildir. Yapı ayırıcı, referans işaretlemeleri ve geçiş birleştirmesi bu projenin deneysel katkısıdır.
