@@ -30,6 +30,7 @@ from multispektral.veri_ms import (
     NIR_RG_INDEKSLERI, RGB_INDEKSLERI,
     SINIFLAR, SINIF_ADLARI, gorsel_hazirla,
 )
+from sunum.rota_demo import ORNEKLER, RotaDemo
 
 SUNUM_DIR = KOK / "sunum"
 DEMO_ORNEKLERI = SUNUM_DIR / "demo_ornekleri"
@@ -47,6 +48,7 @@ _MS_MODEL.eval()
 _MS_ORT, _MS_SP = _MS_KAYIT["istatistik"]
 
 _RGB_MODEL, _RGB_KAYIT, _RGB_CIHAZ = rgb_modeli_yukle(KOK / "sonuclar/cnn/en_iyi_model.pt", "cpu")
+_ROTA_DEMO = RotaDemo(KOK, _RGB_MODEL, _RGB_KAYIT, _RGB_CIHAZ)
 print("Hazır! 13-Bant SE-CNN (%97,93) ve RGB CNN (%97,15) yüklendi.", flush=True)
 
 
@@ -175,6 +177,25 @@ class SunumHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
+        if parsed.path == "/api/rota-ornekleri":
+            return self._json_cevap(200, {"ornekler": [{"kimlik": kod, "ad": veri[0]}
+                                                       for kod, veri in ORNEKLER.items()]})
+        if parsed.path in ("/api/rota-ornek", "/api/rota"):
+            try:
+                parametreler = urllib.parse.parse_qs(parsed.query)
+                kimlik = parametreler.get("ornek", [""])[0]
+                if parsed.path == "/api/rota-ornek":
+                    sonuc = _ROTA_DEMO.ornek_bilgisi(kimlik)
+                else:
+                    ax, ay, bx, by = (int(parametreler[ad][0]) for ad in ("ax", "ay", "bx", "by"))
+                    sonuc = _ROTA_DEMO.rota(kimlik, (ax, ay), (bx, by))
+                return self._json_cevap(200, sonuc)
+            except (KeyError, ValueError):
+                return self._json_cevap(400, {"hata": "Geçerli bir örnek ve A–B koordinatları seçin."})
+            except OSError as exc:
+                print(f"Rota örneği yüklenemedi: {exc}", file=sys.stderr, flush=True)
+                return self._json_cevap(503, {"hata": "Rota örneği yüklenemedi. Sunum dosyalarını kontrol edin."})
+
         if parsed.path == "/api/durum":
             return self._json_cevap(200, {"hazir": True, "modeller": ["13-Bant SE-CNN", "RGB CNN"]})
 
@@ -234,6 +255,8 @@ def main():
     secenekler = argparse.ArgumentParser(description=__doc__)
     secenekler.add_argument("--tarayici", action="store_true", help="Sunumu tarayıcıda aç.")
     ayarlar = secenekler.parse_args()
+    # Küçük demo görüntülerinde CPU iş parçacığı yükünü sınırla.
+    torch.set_num_threads(min(4, torch.get_num_threads()))
     sunucu = ThreadingHTTPServer(("127.0.0.1", PORT), SunumHandler)
     adres = f"http://localhost:{PORT}"
     print(f"Dino Atlas Sunumu hazır -> {adres}", flush=True)

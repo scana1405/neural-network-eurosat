@@ -200,6 +200,19 @@
     }
     .arch-flow span { color: var(--accent); }
 
+    .training-settings {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 26px;
+      flex-shrink: 0;
+      margin-bottom: 10px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      line-height: 1.35;
+    }
+    .training-settings strong { color: var(--accent); }
+
     /* Hero chart container: takes maximum slide space */
     .hero-chart {
       flex: 1;
@@ -348,6 +361,47 @@
     .ov-num { font-family: var(--mono); font-size: 10px; color: var(--accent); font-weight: 700; }
     .ov-title { font-size: 13px; font-weight: 700; margin-top: 3px; line-height: 1.25; }
 
+    #rota-demo .rota-layout {
+      display: grid; grid-template-columns: 1.18fr .82fr; gap: 16px;
+      min-height: 0; flex: 1;
+    }
+    #rota-demo .rota-map-card { align-items: center; justify-content: space-between; gap: 8px; }
+    #rota-demo .rota-map {
+      width: 470px; height: 470px; position: relative; cursor: crosshair;
+      border-radius: 11px; background: var(--soft);
+      box-shadow: 0 0 0 1px var(--border); flex-shrink: 0;
+    }
+    #rota-demo .rota-map img, #rota-demo .rota-map svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      image-rendering: pixelated; pointer-events: none;
+    }
+    #rota-demo .rota-map img { border-radius: inherit; }
+    #rota-demo .rota-map svg { overflow: visible; }
+    #rota-demo .rota-empty {
+      width: 470px; height: 470px; align-content: center; text-align: center;
+      color: var(--muted); background: var(--soft); border-radius: 11px;
+    }
+    #rota-demo [hidden] { display: none !important; }
+    #rota-demo .rota-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    #rota-demo .rota-control {
+      min-height: 40px; background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 9px; padding: 6px 10px; color: var(--ink);
+      font: 600 13px var(--sans);
+    }
+    #rota-demo button.rota-control { cursor: pointer; }
+    #rota-demo .rota-control:focus-visible, #rota-demo .rota-map:focus-visible {
+      outline: 3px solid var(--accent-dark); outline-offset: 3px;
+    }
+    #rota-demo .rota-control[aria-pressed="true"] { background: var(--lilac-bg); border-color: var(--lilac); }
+    #rota-demo .rota-control.rota-primary { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+    #rota-demo .rota-control:disabled { opacity: .55; cursor: default; }
+    #rota-demo .rota-options { flex: 1; min-width: 0; }
+    #rota-demo .rota-map-check { display: inline-flex; align-items: center; gap: 5px; }
+    #rota-demo .rota-map-check input { accent-color: var(--accent-dark); }
+    #rota-demo .rota-metrics { display: flex; align-items: baseline; gap: 10px; }
+    #rota-demo #rota-sonuc[data-state="ok"] { background: var(--mint-bg); border-color: var(--mint); }
+    #rota-demo #rota-sonuc[data-state="blocked"] { background: var(--hero); border-color: var(--accent); }
+
     @page { size: 1280px 720px; margin: 0; }
     @media print {
       html, body { background: var(--bg); overflow: visible; height: auto; }
@@ -427,7 +481,7 @@
       <section class="slide" data-section="01 · Problem Tanımı" data-title="Problem Tanımı: Gazze ve Antakya Sentinel-2 Değişimi">
         <div class="slide-head">
           <span class="kicker">01 · PROBLEM TANIMI</span>
-          <span class="slide-meta">GERÇEK DÜNYA İHTİYACI · 02 / 25</span>
+          <span class="slide-meta">GERÇEK DÜNYA İHTİYACI · 02 / 26</span>
         </div>
         <h2 class="slide-title">Savaş ve Afet Nedeniyle Anlık Değişen Coğrafyaları Takip Etmek</h2>
         <p class="slide-lead">
@@ -479,7 +533,7 @@
       <section class="slide" data-section="01 · Problem Tanımı" data-title="Literatür Taraması ve Farkımız">
         <div class="slide-head">
           <span class="kicker">01 · PROBLEM TANIMI · LİTERATÜR TARAMASI</span>
-          <span class="slide-meta">EUROSAT ÖNCEKİ ÇALIŞMALAR · 03 / 25</span>
+          <span class="slide-meta">EUROSAT ÖNCEKİ ÇALIŞMALAR · 03 / 26</span>
         </div>
         <h2 class="slide-title">EuroSAT Literatürü: Kim Ne Yaptı, Biz Neyi Fark Ettik?</h2>
 
@@ -556,7 +610,7 @@
       <section class="slide" data-section="02 · Önerilen Yaklaşım" data-title="Önerilen Yaklaşım: Geliştirdiğimiz Modeller">
         <div class="slide-head">
           <span class="kicker">02 · ÖNERİLEN YAKLAŞIM</span>
-          <span class="slide-meta">KULLANILAN MODELLER VE EVRİM SIRASI · 04 / 25</span>
+          <span class="slide-meta">KULLANILAN MODELLER VE EVRİM SIRASI · 04 / 26</span>
         </div>
         <h2 class="slide-title">Kademeli Model Geliştirme Akışımız</h2>
 
@@ -659,7 +713,7 @@
       <section class="slide" data-section="03 · Giriş" data-title="Giriş: Adil Değerlendirme Ortamımız">
         <div class="slide-head">
           <span class="kicker">03 · GİRİŞ · ADİL DEĞERLENDİRME ORTAMI</span>
-          <span class="slide-meta">EĞİTİM VE TEST KURALLARI · 05 / 25</span>
+          <span class="slide-meta">EĞİTİM VE TEST KURALLARI · 05 / 26</span>
         </div>
         <h2 class="slide-title">Tüm Modelleri Nasıl Adil Şartlarda Test Ettik?</h2>
 
@@ -699,7 +753,7 @@
       <section class="slide" data-section="04 · Veri Seti" data-title="Veri Seti: EuroSAT ve 10 Arazi Sınıfı">
         <div class="slide-head">
           <span class="kicker">04 · VERİ SETİ (DATASET)</span>
-          <span class="slide-meta">EUROSAT · 27.000 GÖRÜNTÜ · 10 SINIF · 06 / 25</span>
+          <span class="slide-meta">EUROSAT · 27.000 GÖRÜNTÜ · 10 SINIF · 06 / 26</span>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:8px;">
           <div>
@@ -723,7 +777,7 @@
       <section class="slide" data-section="04 · Veri Seti" data-title="Ölçek Algısı: 1 EuroSAT Karesi = 57× Futbol Sahası">
         <div class="slide-head">
           <span class="kicker">04 · VERİ SETİ · MEKÂNSAL ÖLÇEK ALGISI</span>
-          <span class="slide-meta">1 PİKSEL = 10m × 10m · 1 KARE = 640m × 640m · 07 / 25</span>
+          <span class="slide-meta">1 PİKSEL = 10m × 10m · 1 KARE = 640m × 640m · 07 / 26</span>
         </div>
         <h2 class="slide-title">Tek Bir 64×64 EuroSAT Karesi Gerçek Dünyada Ne Kadar Büyük?</h2>
 
@@ -779,7 +833,7 @@
       <section class="slide" data-section="04 · Veri Seti" data-title="Veri Dağılımı (%80 / %10 / %10) ve 13 Sentinel-2 Bandı">
         <div class="slide-head">
           <span class="kicker">04 · VERİ SETİ · BÖLME VE SPEKTRAL BANTLAR</span>
-          <span class="slide-meta">RGB (3 BANT) &amp; MULTİSPEKTRAL (13 BANT) · 08 / 25</span>
+          <span class="slide-meta">RGB (3 BANT) &amp; MULTİSPEKTRAL (13 BANT) · 08 / 26</span>
         </div>
         <h2 class="slide-title">Veri Dağılımı (%80 / %10 / %10) ve 13 Spektral Bandın Görünümü</h2>
 
@@ -811,7 +865,7 @@
       <section class="slide" data-section="05 · Yöntem" data-title="Yöntem 1: Basit MLP — Eğitim Grafikleri">
         <div class="slide-head">
           <span class="kicker">05 · YÖNTEM · MODEL 1 / 5</span>
-          <span class="slide-meta">BASİT MLP · 6.457.482 PARAMETRE · 09 / 25</span>
+          <span class="slide-meta">BASİT MLP · 6.457.482 PARAMETRE · 09 / 26</span>
         </div>
         <h2 class="slide-title">Model 1 — Basit MLP (Temel Çizgi)</h2>
 
@@ -822,6 +876,12 @@
             <span class="pill pill-lilac">6,46M Param</span>
             <span class="pill pill-berry">Test: %63,07</span>
           </div>
+        </div>
+
+        <div class="card-soft training-settings" role="group" aria-label="Eğitim ayarları">
+          <span><strong>Aktivasyon</strong> ReLU</span>
+          <span><strong>Kayıp (loss)</strong> Cross-Entropy</span>
+          <span><strong>Optimizer</strong> Adam</span>
         </div>
 
         <div class="hero-chart">
@@ -839,7 +899,7 @@
       <section class="slide" data-section="05 · Yöntem" data-title="Yöntem 2: Geliştirilmiş MLP — Eğitim Grafikleri">
         <div class="slide-head">
           <span class="kicker">05 · YÖNTEM · MODEL 2 / 5</span>
-          <span class="slide-meta">GELİŞTİRİLMİŞ MLP · 6.459.274 PARAMETRE · 10 / 25</span>
+          <span class="slide-meta">GELİŞTİRİLMİŞ MLP · 6.459.274 PARAMETRE · 10 / 26</span>
         </div>
         <h2 class="slide-title">Model 2 — Geliştirilmiş MLP (Düzenlileştirme Etkisi)</h2>
 
@@ -849,6 +909,12 @@
             <span class="pill pill-lilac">En İyi: Ep. 117</span>
             <span class="pill pill-mint">Test: %74,67 (+11,60)</span>
           </div>
+        </div>
+
+        <div class="card-soft training-settings" role="group" aria-label="Eğitim ayarları">
+          <span><strong>Aktivasyon</strong> ReLU</span>
+          <span><strong>Kayıp (loss)</strong> Cross-Entropy</span>
+          <span><strong>Optimizer</strong> Adam</span>
         </div>
 
         <div class="hero-chart">
@@ -866,7 +932,7 @@
       <section class="slide" data-section="05 · Yöntem" data-title="Yöntem 3: Öznitelik MLP — Girdinin Gücü">
         <div class="slide-head">
           <span class="kicker">05 · YÖNTEM · MODEL 3 / 5</span>
-          <span class="slide-meta">ÖZNİTELİK MLP · 120.202 PARAMETRE (54× KÜÇÜK!) · 11 / 25</span>
+          <span class="slide-meta">ÖZNİTELİK MLP · 120.202 PARAMETRE (54× KÜÇÜK!) · 11 / 26</span>
         </div>
         <h2 class="slide-title">Model 3 — Öznitelik MLP: 12.288 Piksel Yerine 332 Anlamlı Öznitelik</h2>
 
@@ -876,6 +942,12 @@
             <span class="pill pill-honey">54× Küçük (120K)</span>
             <span class="pill pill-mint">Test: %93,93 (+19,26)</span>
           </div>
+        </div>
+
+        <div class="card-soft training-settings" role="group" aria-label="Eğitim ayarları">
+          <span><strong>Aktivasyon</strong> ReLU</span>
+          <span><strong>Kayıp (loss)</strong> Cross-Entropy</span>
+          <span><strong>Optimizer</strong> Adam</span>
         </div>
 
         <div class="hero-chart">
@@ -893,7 +965,7 @@
       <section class="slide" data-section="05 · Yöntem" data-title="Yöntem 4: Sade CNN ve Doğrulama Dalgalanması">
         <div class="slide-head">
           <span class="kicker">05 · YÖNTEM · MODEL 4 / 5</span>
-          <span class="slide-meta">SADE CNN (RGB) · 94.986 PARAMETRE (68× KÜÇÜK!) · 12 / 25</span>
+          <span class="slide-meta">SADE CNN (RGB) · 94.986 PARAMETRE (68× KÜÇÜK!) · 12 / 26</span>
         </div>
         <h2 class="slide-title">Model 4 — Sade CNN: Elle Öznitelikten Öğrenilen Filtrelere</h2>
 
@@ -904,6 +976,12 @@
             <span class="pill pill-lilac">Highway: %84,6→%95,1</span>
             <span class="pill pill-mint">Test: %97,15</span>
           </div>
+        </div>
+
+        <div class="card-soft training-settings" role="group" aria-label="Eğitim ayarları">
+          <span><strong>Aktivasyon</strong> ReLU</span>
+          <span><strong>Kayıp (loss)</strong> Cross-Entropy</span>
+          <span><strong>Optimizer</strong> Adam</span>
         </div>
 
         <div class="hero-chart">
@@ -922,9 +1000,15 @@
       <section class="slide" data-section="05 · Yöntem" data-title="Yöntem 5: 13-Bant Multispektral ResSE-CNN Mimarisi">
         <div class="slide-head">
           <span class="kicker">05 · YÖNTEM · FAZ 2: 13-BANT MULTİSPEKTRAL</span>
-          <span class="slide-meta">ResSE-CNN MİMARİSİ · 82.442 PARAMETRE · 13 / 25</span>
+          <span class="slide-meta">ResSE-CNN MİMARİSİ · 82.442 PARAMETRE · 13 / 26</span>
         </div>
         <h2 class="slide-title">Model 5 — 13-Bant Multispektral ResSE-CNN Mimarisi</h2>
+
+        <div class="card-soft training-settings" role="group" aria-label="Eğitim ayarları">
+          <span><strong>Aktivasyon</strong> ReLU · SE kapısında Sigmoid</span>
+          <span><strong>Kayıp (loss)</strong> Cross-Entropy (label smoothing 0,05)</span>
+          <span><strong>Optimizer</strong> AdamW</span>
+        </div>
 
         <div class="card" style="padding:14px 16px; margin-bottom:14px;">
           <svg viewBox="0 0 1140 164" style="width:100%; height:auto;">
@@ -999,7 +1083,7 @@
       <section class="slide" data-section="05 · Yöntem" data-title="Ablasyon Deneyleri Tablosu (Tüm Doğruluk Oranlarıyla)">
         <div class="slide-head">
           <span class="kicker">05 · YÖNTEM · KONTROLLÜ ABLASYON TABLOSU</span>
-          <span class="slide-meta">HER BİLEŞENİ TEK TEK DEVRE DIŞI BIRAKMA · 14 / 25</span>
+          <span class="slide-meta">HER BİLEŞENİ TEK TEK DEVRE DIŞI BIRAKMA · 14 / 26</span>
         </div>
         <h2 class="slide-title">Ablasyon Deneyleri: Her Bileşen Çıkarılınca Doğruluk Ne Oldu?</h2>
         <p class="slide-lead">Aynı 30 epoch ve aynı veri bölmesinde Tam Model’den her seferinde tek bir bileşen çıkarılarak gerçek katkı ölçüldü.</p>
@@ -1104,7 +1188,7 @@
       <section class="slide" data-section="05 · Yöntem" data-title="Ablasyon Doğrulama Eğrileri (30 Epoch)">
         <div class="slide-head">
           <span class="kicker">05 · YÖNTEM · ABLASYON EĞİTİM SÜRECİ</span>
-          <span class="slide-meta">DOĞRULAMA DOĞRULUĞU &amp; KAYBI · 15 / 25</span>
+          <span class="slide-meta">DOĞRULAMA DOĞRULUĞU &amp; KAYBI · 15 / 26</span>
         </div>
         <h2 class="slide-title">Ablasyon Modellerinin 30 Epoch Boyunca Öğrenme Eğrileri</h2>
 
@@ -1123,7 +1207,7 @@
       <section class="slide" data-section="06 · Sonuç" data-title="Sonuç 1: 9 Modelin Tam Karşılaştırması">
         <div class="slide-head">
           <span class="kicker">06 · SONUÇ · NİCEL KARŞILAŞTIRMA</span>
-          <span class="slide-meta">SABİT 2.700 TEST GÖRÜNTÜSÜ · 16 / 25</span>
+          <span class="slide-meta">SABİT 2.700 TEST GÖRÜNTÜSÜ · 16 / 26</span>
         </div>
         <h2 class="slide-title">Basit MLP’den 13-Bant SE-CNN’e: 9 Modelin Tam Karşılaştırması</h2>
 
@@ -1142,7 +1226,7 @@
       <section class="slide" data-section="06 · Sonuç" data-title="Sonuç 2: Sentinel-2 Spektral Bant Önem Sıralaması">
         <div class="slide-head">
           <span class="kicker">06 · SONUÇ · SPEKTRAL BANT ÖNEMİ</span>
-          <span class="slide-meta">PERMÜTASYON ANALİZİ (5 TEKRAR) · 17 / 25</span>
+          <span class="slide-meta">PERMÜTASYON ANALİZİ (5 TEKRAR) · 17 / 26</span>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <h2 class="slide-title" style="margin:0;">Model Karar Verirken Hangi Sentinel-2 Bantlarına Güvendi?</h2>
@@ -1164,7 +1248,7 @@
       <section class="slide" data-section="06 · Sonuç" data-title="Sonuç 3: Sınıf Bazlı RGB vs. 13-Bant F1 Kazancı">
         <div class="slide-head">
           <span class="kicker">06 · SONUÇ · SINIF BAZLI PERFORMANS</span>
-          <span class="slide-meta">RGB vs. 13-BANT F1 KARŞILAŞTIRMASI · 18 / 25</span>
+          <span class="slide-meta">RGB vs. 13-BANT F1 KARŞILAŞTIRMASI · 18 / 26</span>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <h2 class="slide-title" style="margin:0;">10 Arazi Sınıfının Tamamında 13-Bant F1 Kazancı</h2>
@@ -1186,7 +1270,7 @@
       <section class="slide" data-section="06 · Sonuç" data-title="Sonuç 4: Kızılötesi Bantların Kurtardığı Test Örnekleri">
         <div class="slide-head">
           <span class="kicker">06 · SONUÇ · NİTEL HATA ANALİZİ</span>
-          <span class="slide-meta">113 KURTARILAN / 40 GERİLEYEN → NET +73 DOĞRU · 19 / 25</span>
+          <span class="slide-meta">113 KURTARILAN / 40 GERİLEYEN → NET +73 DOĞRU · 19 / 26</span>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <h2 class="slide-title" style="margin:0;">RGB’nin Yanıldığı Ama 13-Bant Modelin Kurtardığı Örnekler</h2>
@@ -1213,7 +1297,7 @@
       <section class="slide" data-section="06 · Sonuç" data-title="Sonuç 5: t-SNE Öznitelik Uzayı ve Silhouette">
         <div class="slide-head">
           <span class="kicker">06 · SONUÇ · TEMSİL UZAYI ANALİZİ</span>
-          <span class="slide-meta">t-SNE &amp; SILHOUETTE SKORU · 20 / 25</span>
+          <span class="slide-meta">t-SNE &amp; SILHOUETTE SKORU · 20 / 26</span>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <h2 class="slide-title" style="margin:0;">t-SNE ile Son Katman Sınıf Ayrışması (2.700 Test Örneği)</h2>
@@ -1238,7 +1322,7 @@
       <section class="slide" data-section="06 · Canlı Demo" data-title="Canlı Demo: Görüntü Yükle ve Modeli Çalıştır">
         <div class="slide-head">
           <span class="kicker">06 · CANLI MODEL DEMOSU · GERÇEK ZAMANLI ÇIKARIM</span>
-          <span class="slide-meta" id="demoServerBadge">● SUNUCU KONTROL EDİLİYOR... · 21 / 25</span>
+          <span class="slide-meta" id="demoServerBadge">● SUNUCU KONTROL EDİLİYOR... · 21 / 26</span>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:10px;">
           <div>
@@ -1316,7 +1400,7 @@
       <section class="slide" data-section="07 · Uygulama" data-title="Uygulama 1: Fotoğraftan Otomatik Geçiş Haritası">
         <div class="slide-head">
           <span class="kicker">07 · UYGULAMA · OTOMATİK ENGEL TESPİTİ</span>
-          <span class="slide-meta">OPENEARTHMAP U-NET · 8 ARAZİ SINIFI + BELİRSİZ · 22 / 25</span>
+          <span class="slide-meta">OPENEARTHMAP U-NET · 8 ARAZİ SINIFI + BELİRSİZ · 22 / 26</span>
         </div>
         <h2 class="slide-title">Engel Çizmeden: Fotoğraftan Otomatik Geçiş Haritası</h2>
         <p class="slide-lead">Sınıflandırma görüntünün tamamına tek etiket verir; yürüyüş rotası için ise <strong>her pikselin</strong> ne olduğunu bilmek gerekir. Yüksek çözünürlüklü hava fotoğrafında her piksel sınıflanır, sonra açık bir kuralla “geçilebilir / kapalı” kararına çevrilir.</p>
@@ -1389,7 +1473,7 @@
       <section class="slide" data-section="07 · Uygulama" data-title="Uygulama 2: 64×64 EuroSAT Karesinde Otomatik Engel">
         <div class="slide-head">
           <span class="kicker">07 · UYGULAMA · EUROSAT ENGEL ANALİZİ</span>
-          <span class="slide-meta">CAM + EXTRATREES + RGB KURALLARI · 23 / 25</span>
+          <span class="slide-meta">CAM + EXTRATREES + RGB KURALLARI · 23 / 26</span>
         </div>
         <h2 class="slide-title">64×64 EuroSAT Karesinde Piksel Etiketi Yokken Engel Nasıl Bulunur?</h2>
 
@@ -1485,7 +1569,7 @@
       <section class="slide" data-section="07 · Uygulama" data-title="Uygulama 3: A* ile Rota ve Kapalı Hedefe Ret">
         <div class="slide-head">
           <span class="kicker">07 · UYGULAMA · A* ROTA PLANLAMA</span>
-          <span class="slide-meta">8 KOMŞULUK · ARAZİ MALİYETİ · 24 / 25</span>
+          <span class="slide-meta">8 KOMŞULUK · ARAZİ MALİYETİ · 24 / 26</span>
         </div>
         <h2 class="slide-title">A* ile Rota: En Düşük Arazi Maliyeti, Kapalı Hedefe Ret</h2>
 
@@ -1540,13 +1624,74 @@
         </p>
       </section>
 
+      <!-- SLIDE 25: CANLI ROTA DEMOSU -->
+      <section class="slide" id="rota-demo" data-section="07 · Uygulama" data-title="Canlı Rota Demosu: Engel Maskesini İncele">
+        <div class="slide-head">
+          <span class="kicker">07 · UYGULAMA · CANLI ROTA DEMOSU</span>
+          <span class="slide-meta">10 SEÇİLMİŞ EUROSAT ÖRNEĞİ · 25 / 26</span>
+        </div>
+        <h2 class="slide-title">Otomatik Engelleri Gör, Rotayı Dene</h2>
+        <p class="slide-lead">Kırmızı alanları model tahmin eder. A veya B değiştiğinde A* aynı engel haritasında yeni rota arar.</p>
+
+        <div class="rota-layout">
+          <div class="card rota-map-card">
+            <div id="rota-bos" class="rota-empty">Canlı demo yükleniyor…</div>
+            <div id="rota-harita" class="rota-map" tabindex="0" role="group" aria-label="Rota haritası" aria-describedby="rota-harita-yardim" hidden>
+              <img id="rota-gorsel" alt="" />
+              <img id="rota-maske" alt="" aria-hidden="true" />
+              <img id="rota-hatalar" alt="" aria-hidden="true" hidden />
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <polyline id="rota-cizgi" points="" fill="none" stroke="#ffe54d" stroke-width=".58" stroke-linecap="round" stroke-linejoin="round" />
+                <g id="rota-isaret-a" style="display:none"><circle r="1.45" fill="#17634e" stroke="#fff" stroke-width=".22"/><text y=".43" text-anchor="middle" font-size="1.22" font-weight="800" fill="#fff">A</text></g>
+                <g id="rota-isaret-b" style="display:none"><circle r="1.45" fill="#30427a" stroke="#fff" stroke-width=".22"/><text y=".43" text-anchor="middle" font-size="1.22" font-weight="800" fill="#fff">B</text></g>
+              </svg>
+            </div>
+            <div class="rota-tools card-text">
+              <strong id="rota-kimlik">EuroSAT · 64×64</strong>
+              <label class="rota-map-check"><input type="checkbox" id="rota-maskeyi-goster" checked /> Kırmızı engel maskesi</label>
+              <label class="rota-map-check"><input type="checkbox" id="rota-hatalari-goster" /> İşaretli hataları göster</label>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px; min-width:0;">
+            <div class="card" style="gap:7px; padding:12px 14px;">
+              <label class="card-title" for="rota-ornek">Gösterim örneği</label>
+              <div class="rota-tools">
+                <select id="rota-ornek" class="rota-control rota-options" disabled><option>Yükleniyor…</option></select>
+                <button id="rota-rastgele" class="rota-control rota-primary" type="button" disabled>Rastgele örnek</button>
+              </div>
+              <div class="rota-tools">
+                <button id="rota-a" class="rota-control" type="button" aria-pressed="false" disabled>A</button>
+                <button id="rota-b" class="rota-control" type="button" aria-pressed="true" disabled>B</button>
+                <button id="rota-kapali" class="rota-control" type="button" disabled>B’yi kapalı alana koy</button>
+              </div>
+              <p id="rota-harita-yardim" class="card-text">A veya B’yi seçin ve haritada bir nokta işaretleyin. Klavyeyle haritaya odaklanıp ok tuşlarını da kullanabilirsiniz.</p>
+            </div>
+
+            <div id="rota-sonuc" class="card-soft" role="status" aria-live="polite">
+              <h3 id="rota-durum" class="card-title">Canlı rota hazırlanıyor</h3>
+              <p id="rota-aciklama" class="card-text">Örnek yüklendiğinde sonuç burada görünür.</p>
+            </div>
+
+            <div class="card accent-left-berry" style="gap:6px; padding:12px 14px;">
+              <h3 class="card-title">Engel maskesinin görsel referansla uyumu</h3>
+              <div class="rota-metrics"><strong id="rota-dogruluk" class="stat-num">—</strong><span id="rota-olcum" class="card-text"></span></div>
+              <p class="card-text">Yanlış kapatılan açık piksel <strong id="rota-fp">—</strong> · Kaçırılan engel pikseli <strong id="rota-fn">—</strong></p>
+              <p id="rota-hata-aciklama" class="card-text" hidden><strong>Turuncu</strong> yanlış kapatılan açık alan · <strong>Camgöbeği</strong> kaçırılan engel</p>
+              <p id="rota-kapsam" class="card-text"></p>
+            </div>
+            <p class="card-text" style="padding:0 4px;">Gösterim için seçilen bu karelerde ölçüm, uzman onayı olmayan kısmi görsel işaretlere dayanır. A* rotayı modelin tahmini maskesi üzerinde hesaplar.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- ========================================================= -->
-      <!-- SLIDE 25: HATA MATRİSİ VE DİNOZORLU KAPANIŞ               -->
+      <!-- SLIDE 26: HATA MATRİSİ VE DİNOZORLU KAPANIŞ               -->
       <!-- ========================================================= -->
       <section class="slide" data-section="08 · Kapanış" data-title="En İyi Modelin Hata Matrisi ve Kapanış">
         <div class="slide-head">
           <span class="kicker">08 · KAPANIŞ · HATA MATRİSİ VE ÖZET</span>
-          <span class="slide-meta">13-BANT SE-CNN (%97,93) · 25 / 25</span>
+          <span class="slide-meta">13-BANT SE-CNN (%97,93) · 26 / 26</span>
         </div>
         <h2 class="slide-title">En İyi Modelin Karışıklık Matrisi ve Özet</h2>
 
@@ -1583,7 +1728,7 @@
   <!-- Overview -->
   <div id="overview">
     <div style="max-width:1320px; margin:0 auto 16px auto; display:flex; justify-content:space-between; align-items:center; color:#FFF4F8;">
-      <span style="font-size:20px; font-weight:800;">Dino Atlas · Slayt Genel Bakış (25 Slayt)</span>
+      <span style="font-size:20px; font-weight:800;">Dino Atlas · Slayt Genel Bakış (26 Slayt)</span>
       <button class="ctrl-btn" onclick="toggleOverview()">Kapat [ESC]</button>
     </div>
     <div class="ov-grid" id="ovGrid"></div>
@@ -1594,7 +1739,7 @@
     <div class="ctrl-group">
       <button class="ctrl-btn" id="btnPrev">← Önceki</button>
       <button class="ctrl-btn" id="btnNext">Sonraki →</button>
-      <span id="counter" style="margin-left:6px; color:#FFF; font-weight:700;">01 / 25</span>
+      <span id="counter" style="margin-left:6px; color:#FFF; font-weight:700;">01 / 26</span>
       <span id="secLabel" style="color:#F0BBD0; margin-left:6px;">Kapak</span>
     </div>
     <div class="ctrl-group">
@@ -1605,6 +1750,7 @@
     </div>
   </div>
 
+  <script src="rota_demo.js" defer></script>
   <script>
     const slides = Array.from(document.querySelectorAll('.slide'));
     let current = 0;
@@ -1664,6 +1810,8 @@
     document.getElementById('btnPrev').addEventListener('click', prev);
 
     document.addEventListener('keydown', (e) => {
+      const rotaControl = e.target instanceof Element && e.target.closest('#rota-demo :is(button, input, select)');
+      if (rotaControl && (e.key === ' ' || e.key.startsWith('Arrow') || e.key === 'Home' || e.key === 'End')) return;
       if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
       else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
       else if (e.key === 'Home') showSlide(0);
@@ -1786,12 +1934,12 @@
         try {
           const r = await fetch(`${API}/api/durum`);
           if (r.ok) {
-            badge.textContent = '● CANLI MODEL SUNUCUSU BAĞLI · 21 / 25';
+            badge.textContent = '● CANLI MODEL SUNUCUSU BAĞLI · 21 / 26';
             badge.style.color = '#19876E';
             return true;
           }
         } catch (_) {}
-        badge.textContent = '○ SUNUCU KAPALI · SUNUM BAŞLATICISINI AÇIN · 21 / 25';
+        badge.textContent = '○ SUNUCU KAPALI · SUNUM BAŞLATICISINI AÇIN · 21 / 26';
         badge.style.color = '#B92967';
         return false;
       }

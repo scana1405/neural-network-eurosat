@@ -43,6 +43,8 @@ Python bağımlılıklarını bir kez kurduktan sonra Windows'ta sunum klasörü
 
 **Rastgele 13-Bant Test** düğmesi, depoyla gelen 30 özgün EuroSAT GeoTIFF örneğinden birini seçip kayıtlı modeli çalıştırır. Örnekler 10 sınıfın her birinden üç test görüntüsü içerir. İlk kurulumdan sonra tam veri setini indirmek, arşiv çıkarmak veya dosya yolu ayarlamak gerekmez. Örneklerin kaynağı ve SHA256 özetleri `sunum/demo_ornekleri/kaynak.json` dosyasındadır.
 
+Sunumun 25. slaydındaki canlı rota demosu, gösterim için seçilmiş 10 EuroSAT görüntüsünde mevcut RGB CNN ve v2 engel tahminini çalıştırır. **Rastgele örnek** düğmesi örnekleri karışık sırayla dolaşır. A veya B değişince A* tahmini maske üzerinde yeniden rota arar. **İşaretli hataları göster** seçeneği, kısmi görsel referansa göre yanlış kapatılan ve kaçırılan pikselleri renklendirir. Ekrandaki uyum oranı yalnızca o örnekte işaretli piksellere aittir.
+
 ## Hocanın önünde hızlı gösterim
 
 Kurulumdan sonra `BASLAT.cmd` dosyasına çift tıklayın veya `.\.venv\Scripts\python.exe arayuz.py` çalıştırın. Sağ panel sığmazsa panelin üzerinde kaydırın. Ayrıntılı akış `SUNUM_KILAVUZU.txt` ve paketteki `Dino_Atlas_Gosterim_Kilavuzu.pdf` içindedir. PDF, `kilavuz_uret.py` ile yeniden üretilir (`pip install reportlab` gerekir); arayüz değişince betikteki metin güncellenip yeniden çalıştırılır.
