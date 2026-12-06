@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dino Atlas · EuroSAT Uydu Görüntüsü Arazi Sınıflandırma Sunumu</title>
+  <style>
+    :root {
+      --bg: #FFF4F8;
+      --matte: #F4DCE6;
+      --card: #FFFFFF;
+      --hero: #FCE0ED;
+      --soft: #FCECF3;
+      --border: #F0BBD0;
+      --accent: #B92967;
+      --accent-dark: #9D2056;
+      --ink: #503245;
+      --muted: #775A6B;
+      --subtle: #9A7D8E;
+      --mint-bg: #E4F5EE;
+      --mint: #19876E;
+      --lilac-bg: #EEE8FA;
+      --lilac: #6C56A8;
+      --honey-bg: #FDF4E2;
+      --honey: #B87412;
+      --sans: "Segoe UI", "Avenir Next", "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--matte);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage {
+      position: fixed;
+      inset: 0 0 46px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #deck {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      transform-origin: center center;
+      box-shadow: 0 24px 60px rgba(157, 32, 86, 0.16), 0 0 0 1px var(--border);
+      background: var(--bg);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      background: var(--bg);
+      padding: 26px 44px 24px 44px;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .slide.active {
+      display: flex;
+      animation: fadeSlide 0.2s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0.35; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .cover-bg {
+      background:
+        radial-gradient(circle at 86% 16%, rgba(252, 224, 237, 0.95) 0%, rgba(255, 244, 248, 0) 48%),
+        radial-gradient(circle at 12% 88%, rgba(228, 245, 238, 0.72) 0%, rgba(255, 244, 248, 0) 45%),
+        var(--bg);
+    }
+
+    .slide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 9px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid var(--border);
+      flex-shrink: 0;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      background: var(--hero);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .slide-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      color: var(--subtle);
+      font-weight: 600;
+    }
+
+    h1.cover-title {
+      font-size: 46px;
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    h2.slide-title {
+      font-size: 26px;
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+    .slide-lead {
+      font-size: 13.8px;
+      line-height: 1.44;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; min-height: 0; }
+    .grid-left-wide { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 18px; flex: 1; min-height: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-soft  { background: var(--soft);     border: 1.5px solid var(--border); border-radius: 14px; padding: 11px 15px; }
+    .card-mint  { background: var(--mint-bg);  border: 1.5px solid #BCE3D3;       border-radius: 14px; padding: 11px 15px; }
+    .card-lilac { background: var(--lilac-bg); border: 1.5px solid #D6CBEF;       border-radius: 14px; padding: 11px 15px; }
+    .card-honey { background: var(--honey-bg); border: 1.5px solid #F0D6A6;       border-radius: 14px; padding: 11px 15px; }
+
+    .accent-left-berry { border-left: 4px solid var(--accent); }
+    .accent-left-mint  { border-left: 4px solid var(--mint); }
+    .accent-left-lilac { border-left: 4px solid var(--lilac); }
+    .accent-left-honey { border-left: 4px solid var(--honey); }
+
+    .card-title { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+    .card-text  { font-size: 12.6px; line-height: 1.46; color: var(--muted); }
+
+    .stat-num { font-family: var(--mono); font-size: 24px; font-weight: 800; color: var(--ink); line-height: 1.1; }
+    .stat-label { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .pill-berry { background: var(--hero); color: var(--accent); }
+    .pill-mint  { background: var(--mint-bg); color: var(--mint); }
+    .pill-lilac { background: var(--lilac-bg); color: var(--lilac); }
+    .pill-honey { background: var(--honey-bg); color: var(--honey); }
+
+    /* Compact architecture header bar for model slides */
+    .spec-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 15px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .arch-flow {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .arch-flow span { color: var(--accent); }
+
+    /* Hero chart container: takes maximum slide space */
+    .hero-chart {
+      flex: 1;
+      min-height: 0;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-chart img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    table.ed-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    table.ed-table th {
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-dark);
+      background: var(--hero);
+      padding: 10px 11px;
+      border-bottom: 1.5px solid var(--border);
+      font-weight: 700;
+    }
+    table.ed-table td {
+      padding: 10px 11px;
+      border-bottom: 1px solid #F7DFEA;
+      color: var(--ink);
+      vertical-align: middle;
+    }
+    table.ed-table tr:last-child td { border-bottom: none; }
+    table.ed-table td.num, table.ed-table th.num {
+      text-align: right;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+    table.ed-table tr.row-best td { background: var(--mint-bg); font-weight: 700; color: #115E4D; }
+    table.ed-table tr.row-ref td  { background: var(--lilac-bg); font-weight: 600; }
+
+    ul.clean-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.clean-list li { position: relative; padding-left: 16px; font-size: 13px; line-height: 1.46; color: var(--muted); }
+    ul.clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    ul.clean-list.mint li::before { background: var(--mint); }
+    ul.clean-list li strong { color: var(--ink); }
+
+    .dino-badge {
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(185, 41, 103, 0.14));
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Interactive Before/After sliders */
+    .ba-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 10px;
+      cursor: ew-resize;
+      user-select: none;
+      background: #23171E;
+      border: 1.5px solid var(--border);
+    }
+    .ba-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .ba-after { clip-path: inset(0 0 0 50%); }
+    .ba-line {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2.5px;
+      background: #FFFFFF; box-shadow: 0 0 8px rgba(0,0,0,0.55); pointer-events: none;
+    }
+    .ba-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--bg); border: 2.5px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--mono); font-size: 13px; font-weight: 800; color: var(--accent);
+      pointer-events: none; box-shadow: 0 3px 12px rgba(80, 50, 69, 0.35);
+    }
+    .ba-badge {
+      position: absolute; top: 10px; padding: 4px 10px;
+      font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+      background: rgba(80, 50, 69, 0.86); color: #FFF4F8;
+      border-radius: 999px; pointer-events: none;
+    }
+    .ba-badge.left { left: 10px; }
+    .ba-badge.right { right: 10px; background: rgba(185, 41, 103, 0.92); }
+
+    /* Bottom Control Bar */
+    #controls {
+      position: fixed; left: 0; right: 0; bottom: 0; height: 46px;
+      background: #503245; color: #FCECF3;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px; font-family: var(--mono); font-size: 11.5px;
+      z-index: 100; border-top: 1px solid #6E4760;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 10px; }
+    .ctrl-btn {
+      background: #69425B; color: #FFF4F8; border: 1px solid #8A5B79;
+      border-radius: 8px; padding: 5px 11px;
+      font-family: var(--mono); font-size: 11px; font-weight: 600;
+      cursor: pointer; transition: background 0.12s;
+    }
+    .ctrl-btn:hover { background: var(--accent); border-color: var(--accent); }
+    #progressTrack { width: 210px; height: 5px; background: #6D485F; border-radius: 999px; overflow: hidden; }
+    #progressFill { height: 100%; background: #F48FB1; width: 5%; transition: width 0.2s ease; }
+
+    #overview {
+      position: fixed; inset: 0 0 46px 0; background: rgba(80, 50, 69, 0.95);
+      z-index: 90; display: none; padding: 26px 34px; overflow-y: auto;
+    }
+    #overview.open { display: block; }
+    .ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; max-width: 1320px; margin: 0 auto; }
+    .ov-item {
+      background: var(--bg); color: var(--ink); border: 2px solid var(--border);
+      border-radius: 12px; padding: 11px 13px; cursor: pointer;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .ov-item:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .ov-item.current { border-color: var(--accent); background: var(--hero); }
+    .ov-num { font-family: var(--mono); font-size: 10px; color: var(--accent); font-weight: 700; }
+    .ov-title { font-size: 13px; font-weight: 700; margin-top: 3px; line-height: 1.25; }
+
+    @page { size: 1280px 720px; margin: 0; }
+    @media print {
+      html, body { background: var(--bg); overflow: visible; height: auto; }
+      #controls, #overview { display: none !important; }
+      #stage { position: static; display: block; overflow: visible; }
+      #deck { transform: none !important; box-shadow: none; width: 1280px; height: auto; border-radius: 0; }
+      .slide { position: relative !important; display: flex !important; page-break-after: always; break-after: page; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="deck">
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 1: KAPAK                                            -->
+      <!-- ========================================================= -->
+      <section class="slide active cover-bg" data-section="Kapak" data-title="Dino Atlas · EuroSAT Arazi Sınıflandırma">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid var(--border); padding-bottom:10px;">
+          <span class="kicker">İSTANBUL SABAHATTİN ZAİM ÜNİVERSİTESİ · YAPAY SİNİR AĞLARI</span>
+          <span class="slide-meta">DİNO ATLAS · SENTINEL-2 EUROSAT · 2026</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1.22fr 0.78fr; gap:30px; flex:1; align-items:center;">
+          <div style="display:flex; flex-direction:column; gap:15px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span class="pill pill-berry">13 SPEKTRAL BANT</span>
+              <span class="pill pill-mint">SIFIRDAN MİMARİ</span>
+              <span class="pill pill-lilac">KONTROLLÜ ABLASYON</span>
+            </div>
+            <h1 class="cover-title">Uydu Görüntülerinde<br/>Arazi Örtüsü Sınıflandırması</h1>
+            <p style="font-size:16px; line-height:1.52; color:var(--muted); max-width:650px;">
+              Basit MLP’den 13-Bant Multispektral SE-CNN’e: Parametre sayısını <strong style="color:var(--ink);">81 kat küçülterek</strong> doğruluğu <strong style="color:var(--accent);">%63,07’den %97,93’e</strong> çıkaran sistematik yapay sinir ağı çalışması.
+            </p>
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:6px;">
+              <div class="card" style="padding:12px 13px;">
+                <div class="stat-num" style="font-size:22px;">27.000</div>
+                <div class="stat-label">Sentinel-2 Görüntü<br/>10 Arazi Sınıfı</div>
+              </div>
+              <div class="card" style="padding:12px 13px;">
+                <div class="stat-num" style="font-size:22px; color:var(--lilac);">9 Model</div>
+                <div class="stat-label">4 RGB Temel +<br/>5 MS Ablasyon</div>
+              </div>
+              <div class="card-mint" style="padding:12px 13px;">
+                <div class="stat-num" style="font-size:22px; color:var(--mint);">%97,93</div>
+                <div class="stat-label">En Yüksek Test<br/>Makro F1: 0,9786</div>
+              </div>
+              <div class="card-soft" style="padding:12px 13px;">
+                <div class="stat-num" style="font-size:22px; color:var(--accent);">79,7K</div>
+                <div class="stat-label">En İyi Parametre<br/>(MLP’den 81× küçük)</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; height:430px;">
+            <div class="hero-chart" style="width:100%; height:370px; padding:10px;">
+              <img src="assets/izu_kampus_uydu.png" alt="Sentinel-2 Uydu" style="width:100%; height:100%; object-fit:cover; border-radius:10px;" />
+            </div>
+            <img src="assets/dinolar/mint.png" alt="Dino" class="dino-badge" style="position:absolute; right:-18px; bottom:4px; width:148px; height:148px;" />
+            <img src="assets/dinolar/sari.png" alt="Dino" class="dino-badge" style="position:absolute; left:-16px; top:6px; width:96px; height:96px;" />
+            <div style="width:100%; display:flex; justify-content:space-between; font-family:var(--mono); font-size:10.5px; color:var(--muted); margin-top:8px; padding-right:125px;">
+              <span>SENTINEL-2 · 10 m / PİKSEL</span>
+              <span>13 SPEKTRAL BANT</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1.5px solid var(--border); font-size:12.5px; color:var(--muted);">
+          <span><strong>Hazırlayan:</strong> Selim Can Aydın · Bilgisayar Mühendisliği</span>
+          <span style="font-family:var(--mono); font-size:11px; color:var(--subtle);">← → Gezin · [F] Tam Ekran · [O] Genel Bakış</span>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 2: PROBLEM TANIMI (ÇİFT KAYDIRMALI SENTINEL-2)      -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="01 · Problem Tanımı" data-title="Problem Tanımı: Gazze ve Antakya Sentinel-2 Değişimi">
+        <div class="slide-head">
+          <span class="kicker">01 · PROBLEM TANIMI</span>
+          <span class="slide-meta">GERÇEK DÜNYA İHTİYACI · 02 / 22</span>
+        </div>
+        <h2 class="slide-title">Savaş ve Afet Nedeniyle Anlık Değişen Coğrafyaları Takip Etmek</h2>
+        <p class="slide-lead">
+          Erişilmesi zor veya olağanüstü durumlar nedeniyle anlık değişime uğrayan bölgelerin arazi yapısını geleneksel yöntemlerle pratik ve doğru takip etmek mümkün değildir.
+        </p>
+
+        <div class="grid-2">
+          <div class="card" style="padding:11px 13px; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="card-title" style="margin:0;">Filistin / Gazze · Çatışma (Sentinel-2)</span>
+              <span class="pill pill-berry">⇄ KAYDIR</span>
+            </div>
+            <div style="flex:1; min-height:0;">
+              <div class="ba-wrap">
+                <img src="assets/gazze_oncesi.png" alt="Gazze 27 Eylül 2023" />
+                <img src="assets/gazze_sonrasi.png" alt="Gazze 26 Eylül 2024" class="ba-after" />
+                <div class="ba-line"></div>
+                <div class="ba-knob">⇄</div>
+                <div class="ba-badge left">27 EYLÜL 2023 (ÖNCE)</div>
+                <div class="ba-badge right">26 EYLÜL 2024 (SONRA)</div>
+              </div>
+            </div>
+            <p class="card-text" style="font-size:12px;">Aynı Sentinel-2 uydusundan 1 yıl arayla: tarım kuşakları ve yerleşim dokusundaki ani değişim.</p>
+          </div>
+
+          <div class="card" style="padding:11px 13px; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="card-title" style="margin:0;">Hatay / Antakya · 6 Şubat Depremi (Sentinel-2)</span>
+              <span class="pill pill-mint">⇄ KAYDIR</span>
+            </div>
+            <div style="flex:1; min-height:0;">
+              <div class="ba-wrap">
+                <img src="assets/antakya_oncesi.png" alt="Antakya 25 Ocak 2023" />
+                <img src="assets/antakya_sonrasi.png" alt="Antakya 14 Şubat 2023" class="ba-after" />
+                <div class="ba-line"></div>
+                <div class="ba-knob">⇄</div>
+                <div class="ba-badge left">25 OCAK 2023 (ÖNCE)</div>
+                <div class="ba-badge right">14 ŞUBAT 2023 (SONRA)</div>
+              </div>
+            </div>
+            <p class="card-text" style="font-size:12px;">ESA Copernicus Sentinel-2 (20 gün ara): kriz alanlarında hızlı, otomatik arazi sınıflandırma ihtiyacı.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 3: LİTERATÜR TARAMASI                               -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="01 · Problem Tanımı" data-title="Literatür Taraması ve Farkımız">
+        <div class="slide-head">
+          <span class="kicker">01 · PROBLEM TANIMI · LİTERATÜR TARAMASI</span>
+          <span class="slide-meta">EUROSAT ÖNCEKİ ÇALIŞMALAR · 03 / 22</span>
+        </div>
+        <h2 class="slide-title">EuroSAT Literatürü: Kim Ne Yaptı, Biz Neyi Fark Ettik?</h2>
+
+        <div class="grid-left-wide" style="align-items:stretch; margin-top:6px;">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <table class="ed-table" style="font-size:12.5px;">
+              <thead>
+                <tr>
+                  <th>Çalışma</th>
+                  <th>Yöntem / Mimari</th>
+                  <th>Veri</th>
+                  <th class="num">Parametre</th>
+                  <th class="num">Doğruluk</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Helber ve ark. (2019)</strong><br/><span style="font-size:11px; color:var(--muted);">IEEE JSTARS · Kurucu Makale</span></td>
+                  <td>Fine-tuned GoogLeNet &amp; ResNet-50 (ImageNet)</td>
+                  <td>RGB &amp; 13-Bant</td>
+                  <td class="num">~25,6 M</td>
+                  <td class="num">%98,18 – %98,57</td>
+                </tr>
+                <tr>
+                  <td><strong>Naushad ve ark. (2021)</strong><br/><span style="font-size:11px; color:var(--muted);">Sensors · Transfer Learning</span></td>
+                  <td>VGG16 &amp; WideResNet-50 + Veri Artırma</td>
+                  <td>Sadece RGB</td>
+                  <td class="num">68,9 M – 138 M</td>
+                  <td class="num">%98,55 – %99,17</td>
+                </tr>
+                <tr>
+                  <td><strong>Hussain ve ark. (2025/26)</strong><br/><span style="font-size:11px; color:var(--muted);">Big Earth Data · Hibrit</span></td>
+                  <td>WideResNet + Dual Spatial ViT + SE</td>
+                  <td>13-Bant MS</td>
+                  <td class="num">3,26 M</td>
+                  <td class="num">%98,80</td>
+                </tr>
+                <tr class="row-best">
+                  <td><strong>Bizim Çalışmamız (2026)</strong><br/><span style="font-size:11px; font-weight:500;">Sıfırdan Hafif SE-CNN</span></td>
+                  <td>Sıfırdan 3 Aşamalı SE-CNN + Ablasyon</td>
+                  <td><strong>13-Bant MS</strong></td>
+                  <td class="num"><strong>79,7 K</strong></td>
+                  <td class="num"><strong>%97,93</strong></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="card-mint" style="display:flex; gap:16px; align-items:center;">
+              <div style="font-family:var(--mono); font-size:28px; font-weight:800; color:var(--mint); white-space:nowrap;">~320×</div>
+              <div class="card-text">Hazır ResNet-50’den (~25,6M) yüzlerce kat daha küçük, sıfırdan eğitilmiş <strong>79,7K parametreli</strong> ağımız 1 puanın altında bir farkla yarışıyor.</div>
+            </div>
+          </div>
+
+          <div class="card accent-left-berry" style="justify-content:space-between;">
+            <div>
+              <div class="kicker" style="margin-bottom:10px; display:inline-block;">TESPİT ETTİĞİMİZ EKSİKLER &amp; FARKIMIZ</div>
+              <ul class="clean-list" style="gap:14px;">
+                <li><strong>Dev hazır ağ bağımlılığı:</strong> Çoğu çalışma 25M–138M parametreli ImageNet ağırlıklarına yaslanıyor.</li>
+                <li><strong>Spektral bantların atılması:</strong> Birçok çalışma sadece 3 RGB bandını kullanıp 10 kızılötesi bandı ihmal ediyor.</li>
+                <li><strong>Bileşen kanıtı eksikliği:</strong> Her mimari ve eğitim tekniğinin tek tek katkısını aynı bölmede ölçen ablasyon az.</li>
+              </ul>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; padding-top:10px; border-top:1px solid var(--border);">
+              <span style="font-size:12.5px; color:var(--ink);"><strong>Farkımız:</strong> Sıfırdan &lt;85K ağ · 13 bant · gerçek ablasyon.</span>
+              <img src="assets/dinolar/mor.png" alt="Dino" class="dino-badge" style="width:56px; height:56px;" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 4: ÖNERİLEN YAKLAŞIM (SADE GÖRSEL MODEL AKIŞI)      -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="02 · Önerilen Yaklaşım" data-title="Önerilen Yaklaşım: Geliştirdiğimiz Modeller">
+        <div class="slide-head">
+          <span class="kicker">02 · ÖNERİLEN YAKLAŞIM</span>
+          <span class="slide-meta">KULLANILAN MODELLER VE EVRİM SIRASI · 04 / 22</span>
+        </div>
+        <h2 class="slide-title">Kademeli Model Geliştirme Akışımız</h2>
+
+        <!-- Sıfır laf kalabalığı: Sadece 6 aşamalı tertemiz görsel akış şeması -->
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:24px;">
+          <svg viewBox="0 0 1180 340" style="width:100%; height:auto;">
+            <defs>
+              <marker id="flowArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#B92967"/>
+              </marker>
+            </defs>
+
+            <!-- ÜST SATIR: FAZ 1 (RGB - 4 MODEL) -->
+            <text x="16" y="24" font-family="SF Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#6C56A8">FAZ 1 · RGB (3 BANT) TEMEL MODELLER</text>
+
+            <!-- 1. Basit MLP -->
+            <rect x="16" y="40" width="250" height="108" rx="14" fill="#FFFFFF" stroke="#F0BBD0" stroke-width="2"/>
+            <rect x="16" y="40" width="250" height="28" rx="14" fill="#FCE0ED"/>
+            <text x="32" y="59" font-family="SF Mono, monospace" font-size="11.5" font-weight="700" fill="#B92967">01 · BASİT MLP</text>
+            <text x="32" y="92" font-family="Segoe UI, sans-serif" font-size="17" font-weight="800" fill="#503245">Ham Piksel MLP</text>
+            <text x="32" y="114" font-family="SF Mono, monospace" font-size="12" fill="#775A6B">6,46M param · 3 Bant</text>
+            <text x="250" y="136" text-anchor="end" font-family="SF Mono, monospace" font-size="14" font-weight="800" fill="#B92967">%63,07</text>
+
+            <path d="M270 94 L308 94" stroke="#B92967" stroke-width="2.5" marker-end="url(#flowArr)"/>
+
+            <!-- 2. Geliştirilmiş MLP -->
+            <rect x="314" y="40" width="250" height="108" rx="14" fill="#FFFFFF" stroke="#F0BBD0" stroke-width="2"/>
+            <rect x="314" y="40" width="250" height="28" rx="14" fill="#EEE8FA"/>
+            <text x="330" y="59" font-family="SF Mono, monospace" font-size="11.5" font-weight="700" fill="#6C56A8">02 · GELİŞTİRİLMİŞ MLP</text>
+            <text x="330" y="92" font-family="Segoe UI, sans-serif" font-size="17" font-weight="800" fill="#503245">Düzenlileştirilmiş MLP</text>
+            <text x="330" y="114" font-family="SF Mono, monospace" font-size="12" fill="#775A6B">BN + Dropout + Artırma</text>
+            <text x="548" y="136" text-anchor="end" font-family="SF Mono, monospace" font-size="14" font-weight="800" fill="#6C56A8">%74,67</text>
+
+            <path d="M568 94 L606 94" stroke="#B92967" stroke-width="2.5" marker-end="url(#flowArr)"/>
+
+            <!-- 3. Öznitelik MLP -->
+            <rect x="612" y="40" width="250" height="108" rx="14" fill="#FFFFFF" stroke="#F0BBD0" stroke-width="2"/>
+            <rect x="612" y="40" width="250" height="28" rx="14" fill="#FDF4E2"/>
+            <text x="628" y="59" font-family="SF Mono, monospace" font-size="11.5" font-weight="700" fill="#B87412">03 · ÖZNİTELİK MLP</text>
+            <text x="628" y="92" font-family="Segoe UI, sans-serif" font-size="17" font-weight="800" fill="#503245">332 Öznitelik + MLP</text>
+            <text x="628" y="114" font-family="SF Mono, monospace" font-size="12" fill="#775A6B">120K param · Renk/LBP/HOG</text>
+            <text x="846" y="136" text-anchor="end" font-family="SF Mono, monospace" font-size="14" font-weight="800" fill="#B87412">%93,93</text>
+
+            <path d="M866 94 L904 94" stroke="#B92967" stroke-width="2.5" marker-end="url(#flowArr)"/>
+
+            <!-- 4. Sade CNN -->
+            <rect x="910" y="40" width="254" height="108" rx="14" fill="#FFFFFF" stroke="#19876E" stroke-width="2"/>
+            <rect x="910" y="40" width="254" height="28" rx="14" fill="#E4F5EE"/>
+            <text x="926" y="59" font-family="SF Mono, monospace" font-size="11.5" font-weight="700" fill="#19876E">04 · SADE CNN (RGB)</text>
+            <text x="926" y="92" font-family="Segoe UI, sans-serif" font-size="17" font-weight="800" fill="#503245">3 Bloklu Evrişimli Ağ</text>
+            <text x="926" y="114" font-family="SF Mono, monospace" font-size="12" fill="#775A6B">95K param · Öğrenilen Filtre</text>
+            <text x="1148" y="136" text-anchor="end" font-family="SF Mono, monospace" font-size="14" font-weight="800" fill="#19876E">%97,15</text>
+
+            <!-- Geçiş oku aşağı -->
+            <path d="M1037 152 L1037 182 L180 182 L180 206" fill="none" stroke="#B92967" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#flowArr)"/>
+
+            <!-- ALT SATIR: FAZ 2 (13-BANT MULTİSPEKTRAL + ABLASYON) -->
+            <text x="16" y="200" font-family="SF Mono, Menlo, monospace" font-size="12" font-weight="700" fill="#19876E">FAZ 2 · 13-BANT MULTİSPEKTRAL VE ABLASYON</text>
+
+            <!-- 5. Tam Model ResSE-CNN -->
+            <rect x="16" y="214" width="340" height="114" rx="14" fill="#FFFFFF" stroke="#6C56A8" stroke-width="2.2"/>
+            <rect x="16" y="214" width="340" height="28" rx="14" fill="#EEE8FA"/>
+            <text x="32" y="233" font-family="SF Mono, monospace" font-size="11.5" font-weight="700" fill="#6C56A8">05 · TAM MODEL (13-BANT ResSE-CNN)</text>
+            <text x="32" y="268" font-family="Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#503245">13 Bant + Residual + SE + Cosine</text>
+            <text x="32" y="292" font-family="SF Mono, monospace" font-size="12" fill="#775A6B">82,4K param · 30 Epoch · Label Smoothing</text>
+            <text x="340" y="316" text-anchor="end" font-family="SF Mono, monospace" font-size="15" font-weight="800" fill="#6C56A8">%97,44</text>
+
+            <path d="M362 271 L410 271" stroke="#B92967" stroke-width="2.5" marker-end="url(#flowArr)"/>
+
+            <!-- 6. 4 Ablasyon Deneyi -->
+            <rect x="416" y="214" width="340" height="114" rx="14" fill="#FFFFFF" stroke="#B92967" stroke-width="2.2"/>
+            <rect x="416" y="214" width="340" height="28" rx="14" fill="#FCE0ED"/>
+            <text x="432" y="233" font-family="SF Mono, monospace" font-size="11.5" font-weight="700" fill="#B92967">06 · KONTROLLÜ ABLASYON (4 VARYANT)</text>
+            <text x="432" y="266" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#503245">− 13 Bant · − SE · − Residual · − Cosine</text>
+            <text x="432" y="291" font-family="SF Mono, monospace" font-size="12" fill="#775A6B">Her bileşeni tek tek çıkarıp ölçme</text>
+            <text x="432" y="314" font-family="SF Mono, monospace" font-size="11.5" fill="#B92967" font-weight="700">+ Permütasyon Bant Önemi &amp; t-SNE</text>
+
+            <path d="M762 271 L810 271" stroke="#19876E" stroke-width="2.5" marker-end="url(#flowArr)"/>
+
+            <!-- 7. En İyi Model: 13-Bant SE-CNN -->
+            <rect x="816" y="214" width="348" height="114" rx="14" fill="#E4F5EE" stroke="#19876E" stroke-width="2.6"/>
+            <rect x="816" y="214" width="348" height="28" rx="14" fill="#19876E"/>
+            <text x="832" y="233" font-family="SF Mono, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">★ NİHAİ EN İYİ MODEL · 13-BANT SE-CNN</text>
+            <text x="832" y="268" font-family="Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#115E4D">13 Bant + SE + Cosine/Smoothing</text>
+            <text x="832" y="292" font-family="SF Mono, monospace" font-size="12" fill="#19876E">79,7K param (MLP’den 81× küçük)</text>
+            <text x="1148" y="316" text-anchor="end" font-family="SF Mono, monospace" font-size="18" font-weight="800" fill="#115E4D">%97,93</text>
+          </svg>
+
+          <div style="display:flex; justify-content:flex-end; align-items:center; gap:12px;">
+            <span class="pill pill-berry">SIFIR HAZIR AĞIRLIK</span>
+            <span class="pill pill-mint">9 KONTROLLÜ DENEY</span>
+            <img src="assets/dinolar/yesil.png" alt="Dino" class="dino-badge" style="width:68px; height:68px;" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 5: GİRİŞ (KOD TERİMSİZ, KISA VE NET MADDELER)       -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="03 · Giriş" data-title="Giriş: Adil Değerlendirme Ortamımız">
+        <div class="slide-head">
+          <span class="kicker">03 · GİRİŞ · ADİL DEĞERLENDİRME ORTAMI</span>
+          <span class="slide-meta">EĞİTİM VE TEST KURALLARI · 05 / 22</span>
+        </div>
+        <h2 class="slide-title">Tüm Modelleri Nasıl Adil Şartlarda Test Ettik?</h2>
+
+        <div style="display:grid; grid-template-columns:1.35fr 0.65fr; gap:26px; flex:1; align-items:center;">
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="card accent-left-mint" style="padding:18px 22px;">
+              <div style="font-size:17px; font-weight:800; color:var(--ink);">1. Aynı Veri, Aynı Dağılım</div>
+              <p class="card-text" style="font-size:14.5px; margin-top:4px;">Tüm 9 modelde birebir aynı eğitim (%80), doğrulama (%10) ve test (%10) görüntüleri kullanıldı.</p>
+            </div>
+            <div class="card accent-left-berry" style="padding:18px 22px;">
+              <div style="font-size:17px; font-weight:800; color:var(--ink);">2. Sıfır Veri Sızıntısı</div>
+              <p class="card-text" style="font-size:14.5px; margin-top:4px;">Normalizasyon istatistikleri yalnızca eğitim verisinden hesaplandı; test verisine eğitim boyunca hiç dokunulmadı.</p>
+            </div>
+            <div class="card accent-left-lilac" style="padding:18px 22px;">
+              <div style="font-size:17px; font-weight:800; color:var(--ink);">3. Doğrulamayla Seçim, Tek Seferlik Test</div>
+              <p class="card-text" style="font-size:14.5px; margin-top:4px;">Her modelin en iyi ağırlığı yalnızca doğrulama setinde seçildi; test başarısı en sonda tek kez ölçüldü.</p>
+            </div>
+            <div class="card accent-left-honey" style="padding:18px 22px;">
+              <div style="font-size:17px; font-weight:800; color:var(--ink);">4. Eşit Deney Şartları</div>
+              <p class="card-text" style="font-size:14.5px; margin-top:4px;">Tüm ablasyon deneyleri aynı donanım, aynı epoch sayısı, aynı veri artırma ve aynı başlangıç koşullarıyla koşuldu.</p>
+            </div>
+          </div>
+
+          <div class="card-soft" style="height:100%; justify-content:center; align-items:center; text-align:center; gap:14px; padding:24px;">
+            <img src="assets/dinolar/sari.png" alt="Dino" class="dino-badge" style="width:170px; height:170px;" />
+            <div style="font-size:20px; font-weight:800; color:var(--accent);">%100 Karşılaştırılabilir</div>
+            <p class="card-text" style="font-size:13.5px;">
+              Sonuçlardaki her puan artışı rastlantıdan değil, doğrudan <strong>mimari veya spektral iyileştirmeden</strong> gelir.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 6: DATASET — 10 SINIF GALERİSİ                      -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="04 · Veri Seti" data-title="Veri Seti: EuroSAT ve 10 Arazi Sınıfı">
+        <div class="slide-head">
+          <span class="kicker">04 · VERİ SETİ (DATASET)</span>
+          <span class="slide-meta">EUROSAT · 27.000 GÖRÜNTÜ · 10 SINIF · 06 / 22</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:8px;">
+          <div>
+            <h2 class="slide-title" style="margin-bottom:2px;">EuroSAT Veri Seti: 10 Arazi Sınıfı ve Görüntü Sayıları</h2>
+            <p class="card-text">Sentinel-2A uydusu · 27.000 adet 64×64 piksel görüntü (sınıf başına 2.000–3.000 örnek).</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <span class="pill pill-lilac">RGB: 3 Kanal</span>
+            <span class="pill pill-mint">Multispektral: 13 Kanal</span>
+          </div>
+        </div>
+
+        <div class="hero-chart" style="padding:8px; background:var(--bg);">
+          <img src="assets/eurosat_10_sinif.png" alt="EuroSAT 10 Sınıf Galerisi" />
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 7: ÖLÇEK ALGISI — 1 EUROSAT KARESİ = 57× FUTBOL SAHASI -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="04 · Veri Seti" data-title="Ölçek Algısı: 1 EuroSAT Karesi = 57× Futbol Sahası">
+        <div class="slide-head">
+          <span class="kicker">04 · VERİ SETİ · MEKÂNSAL ÖLÇEK ALGISI</span>
+          <span class="slide-meta">1 PİKSEL = 10m × 10m · 1 KARE = 640m × 640m · 07 / 22</span>
+        </div>
+        <h2 class="slide-title">Tek Bir 64×64 EuroSAT Karesi Gerçek Dünyada Ne Kadar Büyük?</h2>
+
+        <div style="display:grid; grid-template-columns:0.88fr 0.14fr 1.18fr; gap:14px; flex:1; min-height:0; align-items:center; margin-top:6px;">
+          <!-- Sol: Veri setinden gerçek 64x64 kare -->
+          <div class="card" style="height:100%; padding:14px; gap:10px; justify-content:space-between;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="card-title" style="margin:0; font-size:14px;">Veri Setinden 1 Kare (64×64 px)</span>
+              <span class="pill pill-berry">409.600 m²</span>
+            </div>
+            <div style="position:relative; flex:1; min-height:0; border-radius:12px; overflow:hidden; border:2px solid var(--accent); background:#23171E;">
+              <img src="assets/eurosat_ornek_kare.png" alt="Gerçek EuroSAT 64x64 Karesi" style="width:100%; height:100%; object-fit:cover; image-rendering:pixelated;" />
+              <div style="position:absolute; top:10px; left:10px; background:rgba(185,41,103,0.92); color:#FFF; font-family:var(--mono); font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px;">
+                640 m × 640 m
+              </div>
+              <div style="position:absolute; bottom:10px; left:10px; right:10px; background:rgba(80,50,69,0.88); color:#FFF4F8; font-size:12px; padding:7px 10px; border-radius:8px; text-align:center;">
+                <strong>1 piksel = 10 m × 10 m (100 m²)</strong> · ≈ 1 üniversite dersliği
+              </div>
+            </div>
+          </div>
+
+          <!-- Orta: Eşittir -->
+          <div style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+            <div style="width:58px; height:58px; border-radius:50%; background:var(--hero); border:2px solid var(--accent); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:32px; font-weight:800; color:var(--accent);">=</div>
+          </div>
+
+          <!-- Sağ: 57× Futbol Sahası görsel dizilimi -->
+          <div class="card" style="height:100%; padding:16px 18px; justify-content:space-between; gap:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <div>
+                <div style="font-family:var(--mono); font-size:38px; font-weight:800; color:var(--mint); line-height:1;">≈ 57× Futbol Sahası</div>
+                <div style="font-size:13px; color:var(--muted); margin-top:4px;">1 standart FIFA futbol sahası = <strong>105 m × 68 m = 7.140 m²</strong> → <code>409.600 / 7.140 = 57,4</code></div>
+              </div>
+              <img src="assets/dinolar/mavi.png" alt="Dino" class="dino-badge" style="width:68px; height:68px;" />
+            </div>
+
+            <!-- 4x3 + ... devam eden yeşil futbol sahaları SVG ızgarası -->
+            <div style="flex:1; display:flex; align-items:center; justify-content:center; background:var(--mint-bg); border:1.5px solid #BCE3D3; border-radius:12px; padding:12px;">
+              <svg id="pitchGridSvg" viewBox="0 0 600 250" style="width:100%; height:100%;"></svg>
+            </div>
+
+            <div class="card-soft" style="display:flex; justify-content:space-between; align-items:center; padding:9px 14px; font-size:12.5px;">
+              <span><strong>Kampüs ölçeğiyle:</strong> 1 EuroSAT karesi ≈ <strong>0,65 İZÜ Halkalı Kampüsü</strong> (kampüsün ~%65’i)</span>
+              <span class="pill pill-mint">~41 HEKTAR</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 8: DATASET — DAĞILIM & 13 BANT                      -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="04 · Veri Seti" data-title="Veri Dağılımı (%80 / %10 / %10) ve 13 Sentinel-2 Bandı">
+        <div class="slide-head">
+          <span class="kicker">04 · VERİ SETİ · BÖLME VE SPEKTRAL BANTLAR</span>
+          <span class="slide-meta">RGB (3 BANT) &amp; MULTİSPEKTRAL (13 BANT) · 08 / 22</span>
+        </div>
+        <h2 class="slide-title">Veri Dağılımı (%80 / %10 / %10) ve 13 Spektral Bandın Görünümü</h2>
+
+        <div class="card" style="padding:11px 16px; margin-bottom:10px; gap:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="card-title" style="margin:0;">Hem RGB (3 Bant) Hem Multispektral (13 Bant) İçin Birebir Aynı Bölme</span>
+            <span class="pill pill-berry">TOPLAM: 27.000 GÖRÜNTÜ</span>
+          </div>
+          <div style="display:flex; height:26px; border-radius:999px; overflow:hidden; font-family:var(--mono); font-size:11.5px; font-weight:700; color:#FFF;">
+            <div style="width:80%; background:var(--mint); display:flex; align-items:center; justify-content:center;">EĞİTİM · %80 · 21.600 GÖRÜNTÜ</div>
+            <div style="width:10%; background:var(--lilac); display:flex; align-items:center; justify-content:center;">%10 · 2.700</div>
+            <div style="width:10%; background:var(--accent); display:flex; align-items:center; justify-content:center;">%10 · 2.700</div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; font-size:12px; color:var(--muted);">
+            <div><strong style="color:var(--mint);">Eğitim (%80 = 21.600):</strong> 2.400 / 2.000 / 1.600 (sınıf oranlı)</div>
+            <div><strong style="color:var(--lilac);">Doğrulama (%10 = 2.700):</strong> 300 / 250 / 200 (model seçimi)</div>
+            <div><strong style="color:var(--accent);">Test (%10 = 2.700):</strong> 300 / 250 / 200 (nihai ölçüm)</div>
+          </div>
+        </div>
+
+        <div class="hero-chart" style="padding:6px; background:var(--bg);">
+          <img src="assets/sentinel_13_bant.png" alt="13 Sentinel-2 Spektral Bandı" />
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 9: YÖNTEM 1 — BASİT MLP (BÜYÜK ANA ODAK GRAFİK)     -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="05 · Yöntem" data-title="Yöntem 1: Basit MLP — Eğitim Grafikleri">
+        <div class="slide-head">
+          <span class="kicker">05 · YÖNTEM · MODEL 1 / 5</span>
+          <span class="slide-meta">BASİT MLP · 6.457.482 PARAMETRE · 09 / 22</span>
+        </div>
+        <h2 class="slide-title">Model 1 — Basit MLP (Temel Çizgi)</h2>
+
+        <div class="spec-bar">
+          <div class="arch-flow">Girdi: <span>12.288</span> (64×64×3) → <span>512</span> → <span>256</span> → <span>128</span> → <span>10 Sınıf</span></div>
+          <div style="display:flex; gap:7px;">
+            <span class="pill pill-berry">Düzenlileştirme: Yok</span>
+            <span class="pill pill-lilac">6,46M Param</span>
+            <span class="pill pill-berry">Test: %63,07</span>
+          </div>
+        </div>
+
+        <div class="hero-chart">
+          <img src="assets/egri_sade.png" alt="Basit MLP Kayıp ve Doğruluk Grafiği" />
+        </div>
+
+        <div class="card-soft accent-left-berry" style="margin-top:10px; padding:9px 14px; font-size:12.8px;">
+          <strong>Gözlem:</strong> 6. epoch’tan sonra doğrulama kaybı hızla yükseldi (<strong>şiddetli overfitting</strong>). Pikseller düzleştirildiği için konum bilgisi kayboldu; en zor sınıf <strong>Karayolu (%40,2 F1)</strong> oldu.
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 10: YÖNTEM 2 — GELİŞTİRİLMİŞ MLP (BÜYÜK GRAFİK)     -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="05 · Yöntem" data-title="Yöntem 2: Geliştirilmiş MLP — Eğitim Grafikleri">
+        <div class="slide-head">
+          <span class="kicker">05 · YÖNTEM · MODEL 2 / 5</span>
+          <span class="slide-meta">GELİŞTİRİLMİŞ MLP · 6.459.274 PARAMETRE · 10 / 22</span>
+        </div>
+        <h2 class="slide-title">Model 2 — Geliştirilmiş MLP (Düzenlileştirme Etkisi)</h2>
+
+        <div class="spec-bar">
+          <div class="arch-flow">Aynı katmanlar (<span>512 → 256 → 128</span>) + <span>BatchNorm</span> + <span>Dropout(0,4)</span> + <span>Weight Decay</span> + <span>D4 Artırma</span></div>
+          <div style="display:flex; gap:7px;">
+            <span class="pill pill-lilac">En İyi: Ep. 117</span>
+            <span class="pill pill-mint">Test: %74,67 (+11,60)</span>
+          </div>
+        </div>
+
+        <div class="hero-chart">
+          <img src="assets/egri_gelismis.png" alt="Geliştirilmiş MLP Kayıp ve Doğruluk Grafiği" />
+        </div>
+
+        <div class="card-lilac accent-left-lilac" style="margin-top:10px; padding:9px 14px; font-size:12.8px;">
+          <strong>Gözlem:</strong> Overfitting tamamen çözüldü (+11,60 puan), ancak model <strong>%75 civarında tavan yaptı</strong>. Sorun eğitimde değil, ham pikselleri düz vektöre çeviren <strong>girdi temsilinde</strong>.
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 11: YÖNTEM 3 — ÖZNİTELİK MLP (BÜYÜK GRAFİK)         -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="05 · Yöntem" data-title="Yöntem 3: Öznitelik MLP — Girdinin Gücü">
+        <div class="slide-head">
+          <span class="kicker">05 · YÖNTEM · MODEL 3 / 5</span>
+          <span class="slide-meta">ÖZNİTELİK MLP · 120.202 PARAMETRE (54× KÜÇÜK!) · 11 / 22</span>
+        </div>
+        <h2 class="slide-title">Model 3 — Öznitelik MLP: 12.288 Piksel Yerine 332 Anlamlı Öznitelik</h2>
+
+        <div class="spec-bar">
+          <div class="arch-flow"><span>332 Öznitelik</span> [Renk/HSV:126 · LBP:30 · GLCM:30 · HOG:146] → <span>256 → 128 → 10</span></div>
+          <div style="display:flex; gap:7px;">
+            <span class="pill pill-honey">54× Küçük (120K)</span>
+            <span class="pill pill-mint">Test: %93,93 (+19,26)</span>
+          </div>
+        </div>
+
+        <div class="hero-chart">
+          <img src="assets/egri_oznitelik.png" alt="Öznitelik MLP Kayıp ve Doğruluk Grafiği" />
+        </div>
+
+        <div class="card-honey accent-left-honey" style="margin-top:10px; padding:9px 14px; font-size:12.8px;">
+          <strong>Girdinin Etkisi:</strong> Renk dağılımı, dönmeden bağımsız doku (LBP/GLCM) ve kenar yönelimi (HOG) konum körlüğünü kırdı; <strong>54 kat daha küçük</strong> ağ 23 epoch’ta <strong>+19,26 puan</strong> sıçradı.
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 12: YÖNTEM 4 — SADE CNN + DALGALANMA AÇIKLAMASI     -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="05 · Yöntem" data-title="Yöntem 4: Sade CNN ve Doğrulama Dalgalanması">
+        <div class="slide-head">
+          <span class="kicker">05 · YÖNTEM · MODEL 4 / 5</span>
+          <span class="slide-meta">SADE CNN (RGB) · 94.986 PARAMETRE (68× KÜÇÜK!) · 12 / 22</span>
+        </div>
+        <h2 class="slide-title">Model 4 — Sade CNN: Elle Öznitelikten Öğrenilen Filtrelere</h2>
+
+        <div class="spec-bar">
+          <div class="arch-flow">3× [<span>Conv 3×3 → BN → ReLU → MaxPool</span>] (<span>32 → 64 → 128</span>) → <span>GAP → 10</span></div>
+          <div style="display:flex; gap:7px;">
+            <span class="pill pill-mint">95K Param</span>
+            <span class="pill pill-lilac">Highway: %84,6→%95,1</span>
+            <span class="pill pill-mint">Test: %97,15</span>
+          </div>
+        </div>
+
+        <div class="hero-chart">
+          <img src="assets/egri_cnn.png" alt="Sade CNN Kayıp ve Doğruluk Grafiği" />
+        </div>
+
+        <div class="card-soft accent-left-berry" style="margin-top:10px; padding:9px 14px; font-size:12.2px; line-height:1.45;">
+          <strong style="color:var(--accent);">23–29. Epoch’taki Doğrulama Sıçramalarının Nedeni:</strong>
+          <strong>BatchNorm</strong> eğitimde mini-batch, doğrulamada hareketli ortalama (<em>running stats</em>) kullanır; öğrenme oranı henüz düşmemişken (<code>0,001</code>) büyük bir adım + yumuşatmasız Cross-Entropy anlık sıçrama yaratır. 30. epoch civarında LR yarıya indirilince <strong>35–100. epoch arası tamamen pürüzsüzleşir</strong>.
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 13: YÖNTEM 5 — 13-BANT ResSE-CNN MİMARİSİ           -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="05 · Yöntem" data-title="Yöntem 5: 13-Bant Multispektral ResSE-CNN Mimarisi">
+        <div class="slide-head">
+          <span class="kicker">05 · YÖNTEM · FAZ 2: 13-BANT MULTİSPEKTRAL</span>
+          <span class="slide-meta">ResSE-CNN MİMARİSİ · 82.442 PARAMETRE · 13 / 22</span>
+        </div>
+        <h2 class="slide-title">Model 5 — 13-Bant Multispektral ResSE-CNN Mimarisi</h2>
+
+        <div class="card" style="padding:14px 16px; margin-bottom:14px;">
+          <svg viewBox="0 0 1140 164" style="width:100%; height:auto;">
+            <defs>
+              <marker id="arrM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#775A6B"/>
+              </marker>
+            </defs>
+            <g font-family="SF Mono, Menlo, monospace" font-size="11" text-anchor="middle">
+              <rect x="8" y="26" width="118" height="92" rx="10" fill="#FCE0ED" stroke="#B92967" stroke-width="2"/>
+              <text x="67" y="56" font-weight="700" fill="#B92967">13-Bant Giriş</text>
+              <text x="67" y="76" fill="#503245" font-weight="700">64 × 64 × 13</text>
+              <text x="67" y="96" font-size="9.5" fill="#775A6B">RGB+RE+NIR+SWIR</text>
+
+              <path d="M128 72 L152 72" stroke="#775A6B" stroke-width="1.8" marker-end="url(#arrM)"/>
+              <rect x="156" y="32" width="128" height="80" rx="10" fill="#EEE8FA" stroke="#6C56A8" stroke-width="1.8"/>
+              <text x="220" y="58" font-weight="700" fill="#6C56A8">Kök (Stem)</text>
+              <text x="220" y="77" fill="#503245">Conv 3×3, s=2</text>
+              <text x="220" y="96" font-size="10" fill="#775A6B">16 kanal · 32×32</text>
+
+              <path d="M286 72 L310 72" stroke="#775A6B" stroke-width="1.8" marker-end="url(#arrM)"/>
+              <rect x="314" y="22" width="154" height="100" rx="10" fill="#FFFFFF" stroke="#19876E" stroke-width="1.8"/>
+              <text x="391" y="46" font-weight="700" fill="#19876E">ResSE Aşama 1</text>
+              <text x="391" y="66" fill="#503245">2× Conv 3×3 (16)</text>
+              <text x="391" y="85" fill="#B92967" font-weight="700">+ SE-Block + Skip</text>
+              <text x="391" y="105" font-size="10" fill="#775A6B">s=1 · 32×32</text>
+
+              <path d="M470 72 L494 72" stroke="#775A6B" stroke-width="1.8" marker-end="url(#arrM)"/>
+              <rect x="498" y="22" width="154" height="100" rx="10" fill="#FFFFFF" stroke="#19876E" stroke-width="1.8"/>
+              <text x="575" y="46" font-weight="700" fill="#19876E">ResSE Aşama 2</text>
+              <text x="575" y="66" fill="#503245">2× Conv 3×3 (32)</text>
+              <text x="575" y="85" fill="#B92967" font-weight="700">+ SE-Block + Skip</text>
+              <text x="575" y="105" font-size="10" fill="#775A6B">s=2 · 16×16</text>
+
+              <path d="M654 72 L678 72" stroke="#775A6B" stroke-width="1.8" marker-end="url(#arrM)"/>
+              <rect x="682" y="22" width="154" height="100" rx="10" fill="#FFFFFF" stroke="#19876E" stroke-width="1.8"/>
+              <text x="759" y="46" font-weight="700" fill="#19876E">ResSE Aşama 3</text>
+              <text x="759" y="66" fill="#503245">2× Conv 3×3 (64)</text>
+              <text x="759" y="85" fill="#B92967" font-weight="700">+ SE-Block + Skip</text>
+              <text x="759" y="105" font-size="10" fill="#775A6B">s=2 · 8×8</text>
+
+              <path d="M838 72 L862 72" stroke="#775A6B" stroke-width="1.8" marker-end="url(#arrM)"/>
+              <rect x="866" y="26" width="264" height="92" rx="10" fill="#E4F5EE" stroke="#19876E" stroke-width="2"/>
+              <text x="998" y="52" font-weight="700" fill="#19876E">Sınıflandırma Başı</text>
+              <text x="998" y="73" fill="#503245" font-weight="700">GAP(64) → Dropout(0,2) → 10</text>
+              <text x="998" y="96" font-size="10.5" fill="#19876E" font-weight="700">82.442 Parametre · 30 Epoch</text>
+
+              <text x="570" y="150" font-size="10.5" fill="#775A6B">Önceki 95K RGB CNN’den bile daha az parametreyle 13 Sentinel-2 bandının tamamını işler</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="grid-3" style="flex:1;">
+          <div class="card accent-left-berry">
+            <div class="card-title">SE-Block (Kanal Dikkat)</div>
+            <p class="card-text">Her özelliğin önemini 0–1 arasında ağırlıklandırır; fotoğrafta nehir varsa su/NIR filtrelerinin sesini açar.</p>
+          </div>
+          <div class="card accent-left-lilac">
+            <div class="card-title">Residual Bağlantı (Skip)</div>
+            <p class="card-text">Blok girişini çıkışa ekler (F(x)+x). Sığ ağda gerçekten faydalı mı diye ablasyonda ayrıca test edildi.</p>
+          </div>
+          <div class="card accent-left-mint">
+            <div class="card-title">Cosine LR + Label Smoothing</div>
+            <p class="card-text">Öğrenme oranını 30 epoch’ta yumuşakça düşürür; aşırı özgüveni engelleyip dalgalanmayı azaltır.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 14: ABLASYON DENEYLERİ TABLOSU (TAM SAYFA FERAH)    -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="05 · Yöntem" data-title="Ablasyon Deneyleri Tablosu (Tüm Doğruluk Oranlarıyla)">
+        <div class="slide-head">
+          <span class="kicker">05 · YÖNTEM · KONTROLLÜ ABLASYON TABLOSU</span>
+          <span class="slide-meta">HER BİLEŞENİ TEK TEK DEVRE DIŞI BIRAKMA · 14 / 22</span>
+        </div>
+        <h2 class="slide-title">Ablasyon Deneyleri: Her Bileşen Çıkarılınca Doğruluk Ne Oldu?</h2>
+        <p class="slide-lead">Aynı 30 epoch ve aynı veri bölmesinde Tam Model’den her seferinde tek bir bileşen çıkarılarak gerçek katkı ölçüldü.</p>
+
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:18px;">
+          <table class="ed-table" style="font-size:13.5px;">
+            <thead>
+              <tr>
+                <th>Ablasyon Deneyi</th>
+                <th class="num">Bant</th>
+                <th style="text-align:center;">Residual</th>
+                <th style="text-align:center;">SE</th>
+                <th style="text-align:center;">Cosine+LS</th>
+                <th class="num">Parametre</th>
+                <th class="num">Doğrulama</th>
+                <th class="num">Test Doğruluğu</th>
+                <th class="num">Makro F1</th>
+                <th class="num">Fark</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-ref">
+                <td><strong>1. Tam Model</strong> (13-Bant ResSE-CNN)</td>
+                <td class="num">13</td>
+                <td style="text-align:center; color:var(--mint); font-weight:800;">✓</td>
+                <td style="text-align:center; color:var(--mint); font-weight:800;">✓</td>
+                <td style="text-align:center; color:var(--mint); font-weight:800;">✓</td>
+                <td class="num">82.442</td>
+                <td class="num">%98,04</td>
+                <td class="num"><strong>%97,44</strong> (2631)</td>
+                <td class="num">0,9732</td>
+                <td class="num">Referans</td>
+              </tr>
+              <tr>
+                <td><strong>2. Sadece RGB</strong> (− 13 Bant)</td>
+                <td class="num" style="color:var(--accent); font-weight:800;">3</td>
+                <td style="text-align:center; color:var(--mint);">✓</td>
+                <td style="text-align:center; color:var(--mint);">✓</td>
+                <td style="text-align:center; color:var(--mint);">✓</td>
+                <td class="num">81.002</td>
+                <td class="num">%96,07</td>
+                <td class="num">%94,74 (2558)</td>
+                <td class="num">0,9456</td>
+                <td class="num" style="color:var(--accent); font-weight:800;">−2,70 puan</td>
+              </tr>
+              <tr>
+                <td><strong>3. SE-Attention Yok</strong></td>
+                <td class="num">13</td>
+                <td style="text-align:center; color:var(--mint);">✓</td>
+                <td style="text-align:center; color:var(--accent); font-weight:800;">✕</td>
+                <td style="text-align:center; color:var(--mint);">✓</td>
+                <td class="num">79.482</td>
+                <td class="num">%97,78</td>
+                <td class="num">%97,37 (2629)</td>
+                <td class="num">0,9730</td>
+                <td class="num" style="color:var(--accent);">−0,07 puan</td>
+              </tr>
+              <tr class="row-best">
+                <td><strong>4. Residual Yok</strong> (★ 13-Bant SE-CNN)</td>
+                <td class="num">13</td>
+                <td style="text-align:center; color:var(--accent); font-weight:800;">✕</td>
+                <td style="text-align:center; color:var(--mint);">✓</td>
+                <td style="text-align:center; color:var(--mint);">✓</td>
+                <td class="num">79.690</td>
+                <td class="num">%98,00</td>
+                <td class="num"><strong>%97,93</strong> (2644)</td>
+                <td class="num"><strong>0,9786</strong></td>
+                <td class="num" style="color:var(--mint);"><strong>+0,48 puan</strong></td>
+              </tr>
+              <tr>
+                <td><strong>5. Sabit Eğitim</strong> (− Cosine &amp; Smoothing)</td>
+                <td class="num">13</td>
+                <td style="text-align:center; color:var(--mint);">✓</td>
+                <td style="text-align:center; color:var(--mint);">✓</td>
+                <td style="text-align:center; color:var(--accent); font-weight:800;">✕</td>
+                <td class="num">82.442</td>
+                <td class="num">%97,26</td>
+                <td class="num">%96,56 (2607)</td>
+                <td class="num">0,9642</td>
+                <td class="num" style="color:var(--accent); font-weight:800;">−0,89 puan</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="grid-3">
+            <div class="card-soft accent-left-berry" style="padding:10px 14px; font-size:12.5px;">
+              <strong>13 Bant en kritik unsur:</strong> Çıkarılınca doğruluk <strong>−2,70 puan</strong> düştü.
+            </div>
+            <div class="card-lilac accent-left-lilac" style="padding:10px 14px; font-size:12.5px;">
+              <strong>Cosine + Smoothing:</strong> Çıkarılınca <strong>−0,89 puan</strong> kayıp ve salınım oluştu.
+            </div>
+            <div class="card-mint accent-left-mint" style="padding:10px 14px; font-size:12.5px;">
+              <strong>Sığ ağda Residual keşfi:</strong> Çıkarılınca <strong>%97,93</strong> ile en iyi genelleme yakalandı.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 15: ABLASYON DOĞRULAMA EĞRİLERİ (BÜYÜK TEK SAYFA)   -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="05 · Yöntem" data-title="Ablasyon Doğrulama Eğrileri (30 Epoch)">
+        <div class="slide-head">
+          <span class="kicker">05 · YÖNTEM · ABLASYON EĞİTİM SÜRECİ</span>
+          <span class="slide-meta">DOĞRULAMA DOĞRULUĞU &amp; KAYBI · 15 / 22</span>
+        </div>
+        <h2 class="slide-title">Ablasyon Modellerinin 30 Epoch Boyunca Öğrenme Eğrileri</h2>
+
+        <div class="hero-chart">
+          <img src="assets/egri_13bant_karsilastirma.png" alt="Ablasyon Doğrulama Eğrileri" />
+        </div>
+
+        <div class="card-soft" style="margin-top:10px; padding:9px 15px; font-size:12.8px; display:flex; justify-content:space-between;">
+          <span><strong>1. Epoch’tan itibaren ~10 puan fark:</strong> 13-Bant modeller ilk epoch’ta %83’ü aşarken RGB %72’de başlıyor; Cosine Annealing sona doğru kaybı pürüzsüzce indiriyor.</span>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 16: SONUÇ 1 — 9 MODEL & ABLASYON FARKI (TAM SAYFA)  -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="06 · Sonuç" data-title="Sonuç 1: 9 Modelin Tam Karşılaştırması">
+        <div class="slide-head">
+          <span class="kicker">06 · SONUÇ · NİCEL KARŞILAŞTIRMA</span>
+          <span class="slide-meta">SABİT 2.700 TEST GÖRÜNTÜSÜ · 16 / 22</span>
+        </div>
+        <h2 class="slide-title">Basit MLP’den 13-Bant SE-CNN’e: 9 Modelin Tam Karşılaştırması</h2>
+
+        <div class="hero-chart" style="background:var(--bg); padding:6px;">
+          <img src="assets/grafik_ablasyon.png" alt="9 Model ve Ablasyon Karşılaştırması" />
+        </div>
+
+        <div class="card-mint" style="margin-top:10px; padding:9px 15px; font-size:12.8px; display:flex; justify-content:space-between;">
+          <span><strong>Büyük Tablo:</strong> <code>6,46M</code> parametreli Basit MLP (<strong>%63,07</strong>) noktasından, <strong>81 kat küçük</strong> <code>79,7K</code> parametreli 13-Bant SE-CNN (<strong>%97,93 · Makro F1: 0,9786</strong>) noktasına ulaşıldı.</span>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 17: SONUÇ 2 — SPEKTRAL BANT ÖNEMİ (AYRI TAM SAYFA)  -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="06 · Sonuç" data-title="Sonuç 2: Sentinel-2 Spektral Bant Önem Sıralaması">
+        <div class="slide-head">
+          <span class="kicker">06 · SONUÇ · SPEKTRAL BANT ÖNEMİ</span>
+          <span class="slide-meta">PERMÜTASYON ANALİZİ (5 TEKRAR) · 17 / 22</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2 class="slide-title" style="margin:0;">Model Karar Verirken Hangi Sentinel-2 Bantlarına Güvendi?</h2>
+          <span class="pill pill-berry">B12 (SWIR 2) &amp; B08 (NIR) ZİRVEDE</span>
+        </div>
+
+        <div class="hero-chart" style="background:var(--bg); padding:8px;">
+          <img src="assets/grafik_bant_onemi.png" alt="Sentinel-2 Bant Önem Sıralaması" />
+        </div>
+
+        <div class="card-soft accent-left-berry" style="margin-top:10px; padding:9px 15px; font-size:12.8px;">
+          <strong>Fiziksel Doğrulama:</strong> İlk iki bant insan gözünün göremediği <strong>SWIR 2 (−57,44)</strong> ve <strong>NIR (−49,30)</strong>. Bulutsuz EuroSAT görüntülerinde anlam taşımayan <strong>B10 Sirüs (−0,07)</strong> model tarafından kendiliğinden elendi!
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 18: SONUÇ 3 — SINIF BAZLI F1 (AYRI TAM SAYFA)       -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="06 · Sonuç" data-title="Sonuç 3: Sınıf Bazlı RGB vs. 13-Bant F1 Kazancı">
+        <div class="slide-head">
+          <span class="kicker">06 · SONUÇ · SINIF BAZLI PERFORMANS</span>
+          <span class="slide-meta">RGB vs. 13-BANT F1 KARŞILAŞTIRMASI · 18 / 22</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2 class="slide-title" style="margin:0;">10 Arazi Sınıfının Tamamında 13-Bant F1 Kazancı</h2>
+          <span class="pill pill-mint">10 / 10 SINIFTA ARTIŞ</span>
+        </div>
+
+        <div class="hero-chart" style="background:var(--bg); padding:8px;">
+          <img src="assets/grafik_sinif_f1.png" alt="Sınıf Bazlı F1 Karşılaştırması" />
+        </div>
+
+        <div class="card-mint accent-left-mint" style="margin-top:10px; padding:9px 15px; font-size:12.8px;">
+          <strong>En Çok İyileşenler:</strong> <strong>Nehir (+5,82)</strong>, <strong>Kalıcı Tarım (+5,40)</strong>, <strong>Otsu Bitki (+4,67)</strong> ve <strong>Karayolu (+3,80)</strong> — hiçbir sınıfta gerileme yok.
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 19: SONUÇ 4 — KURTARILAN ÖRNEKLER                   -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="06 · Sonuç" data-title="Sonuç 4: Kızılötesi Bantların Kurtardığı Test Örnekleri">
+        <div class="slide-head">
+          <span class="kicker">06 · SONUÇ · NİTEL HATA ANALİZİ</span>
+          <span class="slide-meta">113 KURTARILAN / 40 GERİLEYEN → NET +73 DOĞRU · 19 / 22</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2 class="slide-title" style="margin:0;">RGB’nin Yanıldığı Ama 13-Bant Modelin Kurtardığı Örnekler</h2>
+          <span class="pill pill-mint">ÜST: RGB · ALT: NIR (B08-R-G)</span>
+        </div>
+
+        <div class="hero-chart" style="background:var(--bg); padding:8px;">
+          <img src="assets/grafik_kurtarilan.png" alt="Kurtarılan Test Örnekleri" />
+        </div>
+
+        <div class="grid-2" style="flex:none; gap:14px; margin-top:10px;">
+          <div class="card-soft" style="padding:8px 13px; font-size:12.2px;">
+            <strong>1. Sütun (Nehir):</strong> RGB kıvrımlı nehri <em>Karayolu (%57)</em> sandı; NIR’da su koyu maviye ayrıştı → <strong>%98 Nehir</strong>.
+          </div>
+          <div class="card-mint" style="padding:8px 13px; font-size:12.2px;">
+            <strong>2. Sütun (Karayolu):</strong> RGB koyu kavşağı <em>Nehir (%89)</em> sandı; NIR’da bitki kırmızı, asfalt gri → <strong>%98 Karayolu</strong>.
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 20: SONUÇ 5 — t-SNE & SILHOUETTE                    -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="06 · Sonuç" data-title="Sonuç 5: t-SNE Öznitelik Uzayı ve Silhouette">
+        <div class="slide-head">
+          <span class="kicker">06 · SONUÇ · TEMSİL UZAYI ANALİZİ</span>
+          <span class="slide-meta">t-SNE &amp; SILHOUETTE SKORU · 20 / 22</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2 class="slide-title" style="margin:0;">t-SNE ile Son Katman Sınıf Ayrışması (2.700 Test Örneği)</h2>
+          <div style="display:flex; gap:8px;">
+            <span class="pill pill-lilac">RGB Silhouette: 0,429</span>
+            <span class="pill pill-mint">13-Bant Silhouette: 0,587 (+%37)</span>
+          </div>
+        </div>
+
+        <div class="hero-chart" style="background:var(--bg); padding:8px;">
+          <img src="assets/grafik_tsne.png" alt="t-SNE Öznitelik Uzayı" />
+        </div>
+
+        <div class="card-soft" style="margin-top:10px; padding:9px 15px; font-size:12.6px;">
+          <strong>Anlamı:</strong> Silhouette skoru <strong>0,429 → 0,587</strong>’ye yükseldi — 13-Bant model 10 sınıfı iç temsil uzayında çok daha sıkı ve birbirinden net ayrılmış kümelere topluyor.
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 21: CANLI MODEL DEMO EKRANI (YÜKLE & TAHMİN ET!)    -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="06 · Canlı Demo" data-title="Canlı Demo: Görüntü Yükle ve Modeli Çalıştır">
+        <div class="slide-head">
+          <span class="kicker">06 · CANLI MODEL DEMOSU · GERÇEK ZAMANLI ÇIKARIM</span>
+          <span class="slide-meta" id="demoServerBadge">● SUNUCU KONTROL EDİLİYOR... · 21 / 22</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:10px;">
+          <div>
+            <h2 class="slide-title" style="margin-bottom:2px;">Canlı Demo: Görüntü Yükle, Model Anında Sınıflandırsın</h2>
+            <p class="card-text"><strong>13-Bant <code>.tif</code></strong> yüklersen en iyi modelimiz <strong>13-Bant SE-CNN (%97,93)</strong>, <strong><code>.jpg/.png</code></strong> yüklersen <strong>RGB CNN (%97,15)</strong> arka planda çalışır.</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="ctrl-btn" id="btnPickFile" style="background:var(--accent); border-color:var(--accent); padding:7px 14px; font-size:12px;">📁 Görüntü Seç (.tif / .jpg / .png)</button>
+            <button type="button" class="ctrl-btn" id="btnRandomTest" style="background:var(--mint); border-color:var(--mint); padding:7px 14px; font-size:12px;">🎲 Rastgele 13-Bant Test</button>
+            <input type="file" id="demoFileInput" accept=".tif,.tiff,.jpg,.jpeg,.png" style="display:none;" />
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:18px; align-items:stretch;">
+          <!-- Sol: Sürükle-Bırak Yükleme Alanı + Önizleme -->
+          <div class="card" id="demoDropZone" style="padding:14px; gap:10px; justify-content:space-between; border:2px dashed var(--border); cursor:pointer; transition:border-color 0.15s, background 0.15s;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="card-title" id="demoFileName" style="margin:0;">Görüntü Yükleme Alanı</span>
+              <div id="demoViewToggle" style="display:none; gap:6px;">
+                <button type="button" class="ctrl-btn" id="btnViewRgb" style="padding:3px 9px; font-size:10.5px; background:var(--accent); border-color:var(--accent);">RGB</button>
+                <button type="button" class="ctrl-btn" id="btnViewNir" style="padding:3px 9px; font-size:10.5px; background:var(--lilac); border-color:var(--lilac);">NIR (B08)</button>
+              </div>
+            </div>
+
+            <div style="flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--soft); border-radius:12px; overflow:hidden; position:relative;">
+              <div id="demoPlaceholder" style="text-align:center; padding:24px; display:flex; flex-direction:column; align-items:center; gap:10px;">
+                <img src="assets/dinolar/mint.png" alt="Dino" class="dino-badge" style="width:110px; height:110px;" />
+                <div style="font-size:16px; font-weight:800; color:var(--ink);">Bir uydu görüntüsünü buraya sürükle veya tıkla</div>
+                <div style="font-size:12.5px; color:var(--muted);">Desteklenen formatlar: <strong>Sentinel-2 13-Bant (.tif)</strong> veya <strong>RGB (.jpg, .png)</strong></div>
+              </div>
+              <img id="demoPreviewImg" alt="Yüklenen Görüntü" style="display:none; width:100%; height:100%; object-fit:contain; image-rendering:pixelated;" />
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:11px; color:var(--muted);">
+              <span id="demoMetaLeft">Bekleniyor…</span>
+              <span id="demoMetaRight">http://localhost:8088</span>
+            </div>
+          </div>
+
+          <!-- Sağ: Canlı Model Tahmin Sonucu -->
+          <div class="card" style="padding:16px 18px; justify-content:space-between; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px;">
+              <span class="pill pill-lilac" id="demoModelPill">Model: Bekleniyor</span>
+              <span class="pill pill-mint" id="demoLatencyPill">— ms</span>
+            </div>
+
+            <!-- Ana Tahmin Kutusu -->
+            <div class="card-mint" id="demoResultBox" style="padding:16px 18px; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-family:var(--mono); font-size:11px; color:var(--mint); font-weight:700; letter-spacing:0.06em;">MODEL TAHMİNİ</div>
+                <div id="demoPredTr" style="font-size:32px; font-weight:800; color:var(--ink); line-height:1.15; margin-top:2px;">Görüntü Yükleyin</div>
+                <div id="demoPredEn" style="font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:2px;">Soldan dosya seçin veya rastgele test çekin</div>
+              </div>
+              <div style="text-align:right;">
+                <div id="demoConfNum" style="font-family:var(--mono); font-size:34px; font-weight:800; color:var(--mint); line-height:1;">—</div>
+                <div id="demoTruthBadge" style="margin-top:6px;"></div>
+              </div>
+            </div>
+
+            <!-- Top-5 Olasılık Çubukları -->
+            <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:9px;" id="demoTop5">
+              <div style="text-align:center; color:var(--subtle); font-size:13px;">Model çalıştığında ilk 5 sınıf olasılığı burada canlı görünecek.</div>
+            </div>
+
+            <!-- Alt Bilgi / Sunucu İpucu -->
+            <div class="card-soft" id="demoFooterNote" style="padding:9px 13px; font-size:12px; display:flex; justify-content:space-between; align-items:center;">
+              <span>Entropi (Belirsizlik): <strong id="demoEntropy">—</strong></span>
+              <span style="font-family:var(--mono); font-size:10.5px; color:var(--muted);">Gerçek PyTorch çıkarımı</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 22: HATA MATRİSİ VE DİNOZORLU KAPANIŞ               -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="06 · Sonuç" data-title="En İyi Modelin Hata Matrisi ve Kapanış">
+        <div class="slide-head">
+          <span class="kicker">06 · SONUÇ · HATA MATRİSİ VE KAPANIŞ</span>
+          <span class="slide-meta">13-BANT SE-CNN (%97,93) · 22 / 22</span>
+        </div>
+        <h2 class="slide-title">En İyi Modelin Karışıklık Matrisi ve Özet</h2>
+
+        <div class="grid-left-wide" style="align-items:stretch;">
+          <div class="hero-chart" style="padding:8px; background:var(--bg);">
+            <img src="assets/grafik_cm_en_iyi.png" alt="13-Bant SE-CNN Karışıklık Matrisi" />
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="card accent-left-mint" style="gap:8px;">
+              <div class="card-title" style="color:var(--mint);">Temel Çıkarımlar</div>
+              <ul class="clean-list mint" style="gap:8px;">
+                <li><strong>81× küçük model, +34,86 puan:</strong> 6,46M MLP’den <strong>79,7K</strong> 13-Bant SE-CNN’e (<strong>2.644 / 2.700</strong> doğru; Orman 300/300, Deniz/Göl 299/300).</li>
+                <li><strong>Kızılötesi bantlar belirleyici:</strong> B12 (SWIR 2) ve B08 (NIR) tüm sınıflarda doğruluğu yukarı çekti.</li>
+                <li><strong>Ablasyon bilimsel disiplin sağladı:</strong> Sığ ağda Residual’ı çıkarmanın en iyi genellemeyi verdiğini deneyle gördük.</li>
+                <li><strong>Gerçek dünya testi:</strong> Veri seti dışı 2024 İstanbul görüntülerinde güçlü genelleme ve sağlıklı güven kalibrasyonu.</li>
+              </ul>
+            </div>
+
+            <div class="card-soft" style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; margin-top:auto;">
+              <div>
+                <div style="font-size:20px; font-weight:800; color:var(--accent);">Dinlediğiniz İçin Teşekkürler!</div>
+                <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">Sorularınız için hazırım.</div>
+              </div>
+              <img src="assets/dinolar/mint.png" alt="Dino Atlas" class="dino-badge" style="width:82px; height:82px;" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Overview -->
+  <div id="overview">
+    <div style="max-width:1320px; margin:0 auto 16px auto; display:flex; justify-content:space-between; align-items:center; color:#FFF4F8;">
+      <span style="font-size:20px; font-weight:800;">Dino Atlas · Slayt Genel Bakış (22 Slayt)</span>
+      <button class="ctrl-btn" onclick="toggleOverview()">Kapat [ESC]</button>
+    </div>
+    <div class="ov-grid" id="ovGrid"></div>
+  </div>
+
+  <!-- Controls -->
+  <div id="controls">
+    <div class="ctrl-group">
+      <button class="ctrl-btn" id="btnPrev">← Önceki</button>
+      <button class="ctrl-btn" id="btnNext">Sonraki →</button>
+      <span id="counter" style="margin-left:6px; color:#FFF; font-weight:700;">01 / 22</span>
+      <span id="secLabel" style="color:#F0BBD0; margin-left:6px;">Kapak</span>
+    </div>
+    <div class="ctrl-group">
+      <div id="progressTrack"><div id="progressFill"></div></div>
+      <button class="ctrl-btn" onclick="toggleOverview()">Genel Bakış [O]</button>
+      <button class="ctrl-btn" onclick="toggleFullscreen()">Tam Ekran [F]</button>
+      <button class="ctrl-btn" onclick="window.print()">PDF Yazdır</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+
+    function fitDeck() {
+      const stage = document.getElementById('stage');
+      const deck = document.getElementById('deck');
+      const pad = 18;
+      const sx = (stage.clientWidth - pad) / 1280;
+      const sy = (stage.clientHeight - pad) / 720;
+      deck.style.transform = `scale(${Math.max(0.2, Math.min(sx, sy))})`;
+    }
+
+    function showSlide(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      const pad2 = n => String(n).padStart(2, '0');
+      document.getElementById('counter').textContent = `${pad2(current + 1)} / ${pad2(slides.length)}`;
+      document.getElementById('secLabel').textContent = slides[current].dataset.section || '';
+      document.getElementById('progressFill').style.width = `${((current + 1) / slides.length) * 100}%`;
+      location.hash = `#${current + 1}`;
+      renderOverviewSelection();
+    }
+
+    function next() { showSlide(current + 1); }
+    function prev() { showSlide(current - 1); }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+
+    function buildOverview() {
+      const grid = document.getElementById('ovGrid');
+      grid.innerHTML = '';
+      slides.forEach((s, i) => {
+        const div = document.createElement('div');
+        div.className = 'ov-item';
+        div.innerHTML = `<div class="ov-num">${String(i + 1).padStart(2, '0')} · ${s.dataset.section}</div><div class="ov-title">${s.dataset.title}</div>`;
+        div.addEventListener('click', () => { showSlide(i); toggleOverview(false); });
+        grid.appendChild(div);
+      });
+    }
+
+    function renderOverviewSelection() {
+      document.querySelectorAll('.ov-item').forEach((el, i) => el.classList.toggle('current', i === current));
+    }
+
+    function toggleOverview(force) {
+      const ov = document.getElementById('overview');
+      const open = typeof force === 'boolean' ? force : !ov.classList.contains('open');
+      ov.classList.toggle('open', open);
+      renderOverviewSelection();
+    }
+
+    document.getElementById('btnNext').addEventListener('click', next);
+    document.getElementById('btnPrev').addEventListener('click', prev);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+      else if (e.key === 'Home') showSlide(0);
+      else if (e.key === 'End') showSlide(slides.length - 1);
+      else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+      else if (e.key === 'o' || e.key === 'O') toggleOverview();
+      else if (e.key === 'Escape') toggleOverview(false);
+    });
+
+    // Reusable Before/After comparison sliders (Gazze + Antakya)
+    document.querySelectorAll('.ba-wrap').forEach((wrap) => {
+      const after = wrap.querySelector('.ba-after');
+      const line = wrap.querySelector('.ba-line');
+      const knob = wrap.querySelector('.ba-knob');
+      let dragging = false;
+      function update(clientX) {
+        const rect = wrap.getBoundingClientRect();
+        const pct = Math.max(2, Math.min(98, ((clientX - rect.left) / rect.width) * 100));
+        after.style.clipPath = `inset(0 0 0 ${pct}%)`;
+        line.style.left = `${pct}%`;
+        knob.style.left = `${pct}%`;
+      }
+      wrap.addEventListener('pointerdown', (e) => { dragging = true; wrap.setPointerCapture(e.pointerId); update(e.clientX); });
+      wrap.addEventListener('pointermove', (e) => { if (dragging) update(e.clientX); });
+      wrap.addEventListener('pointerup', () => { dragging = false; });
+      wrap.addEventListener('click', (e) => update(e.clientX));
+    });
+
+    // Slide 7: Crisp repeating FIFA football pitch SVG grid (... x 57)
+    (function drawPitchGrid() {
+      const svg = document.getElementById('pitchGridSvg');
+      if (!svg) return;
+      const ns = 'http://www.w3.org/2000/svg';
+      const cols = 6, rows = 3;
+      const pw = 84, ph = 56, gx = 14, gy = 18;
+      const ox = 12, oy = 18;
+
+      function pitch(x, y, idx) {
+        const g = document.createElementNS(ns, 'g');
+        const bg = document.createElementNS(ns, 'rect');
+        bg.setAttribute('x', x); bg.setAttribute('y', y);
+        bg.setAttribute('width', pw); bg.setAttribute('height', ph);
+        bg.setAttribute('rx', '4'); bg.setAttribute('fill', idx % 2 === 0 ? '#1E8A6E' : '#259B7C');
+        bg.setAttribute('stroke', '#FFFFFF'); bg.setAttribute('stroke-width', '1.4');
+        g.appendChild(bg);
+
+        // Center line
+        const mid = document.createElementNS(ns, 'line');
+        mid.setAttribute('x1', x + pw/2); mid.setAttribute('y1', y);
+        mid.setAttribute('x2', x + pw/2); mid.setAttribute('y2', y + ph);
+        mid.setAttribute('stroke', 'rgba(255,255,255,0.85)'); mid.setAttribute('stroke-width', '1');
+        g.appendChild(mid);
+
+        // Center circle
+        const c = document.createElementNS(ns, 'circle');
+        c.setAttribute('cx', x + pw/2); c.setAttribute('cy', y + ph/2); c.setAttribute('r', '8');
+        c.setAttribute('fill', 'none'); c.setAttribute('stroke', 'rgba(255,255,255,0.85)'); c.setAttribute('stroke-width', '1');
+        g.appendChild(c);
+
+        // Left & right penalty boxes
+        for (const px of [x, x + pw - 13]) {
+          const box = document.createElementNS(ns, 'rect');
+          box.setAttribute('x', px); box.setAttribute('y', y + 14);
+          box.setAttribute('width', '13'); box.setAttribute('height', ph - 28);
+          box.setAttribute('fill', 'none'); box.setAttribute('stroke', 'rgba(255,255,255,0.85)'); box.setAttribute('stroke-width', '1');
+          g.appendChild(box);
+        }
+        return g;
+      }
+
+      let count = 0;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = ox + c * (pw + gx);
+          const y = oy + r * (ph + gy);
+          if (r === rows - 1 && c >= cols - 2) {
+            if (c === cols - 2) {
+              // "... × 57" continuation badge spanning last 2 cells
+              const box = document.createElementNS(ns, 'rect');
+              box.setAttribute('x', x); box.setAttribute('y', y);
+              box.setAttribute('width', pw * 2 + gx); box.setAttribute('height', ph);
+              box.setAttribute('rx', '8'); box.setAttribute('fill', '#FCE0ED');
+              box.setAttribute('stroke', '#B92967'); box.setAttribute('stroke-width', '2');
+              box.setAttribute('stroke-dasharray', '5 3');
+              svg.appendChild(box);
+
+              const t = document.createElementNS(ns, 'text');
+              t.setAttribute('x', x + (pw * 2 + gx) / 2); t.setAttribute('y', y + ph/2 + 6);
+              t.setAttribute('text-anchor', 'middle');
+              t.setAttribute('font-family', 'SF Mono, Menlo, monospace');
+              t.setAttribute('font-size', '20'); t.setAttribute('font-weight', '800');
+              t.setAttribute('fill', '#B92967');
+              t.textContent = '· · ·  × 57 SAHA';
+              svg.appendChild(t);
+            }
+            continue;
+          }
+          svg.appendChild(pitch(x, y, count++));
+        }
+      }
+    })();
+
+    // Slide 21: Canlı Demo İstemcisi (sunum/sunucu.py ile haberleşir)
+    (function setupLiveDemo() {
+      const API = (location.protocol === 'http:' || location.protocol === 'https:') ? '' : 'http://127.0.0.1:8088';
+      const badge = document.getElementById('demoServerBadge');
+      const dropZone = document.getElementById('demoDropZone');
+      const fileInput = document.getElementById('demoFileInput');
+      const btnPick = document.getElementById('btnPickFile');
+      const btnRand = document.getElementById('btnRandomTest');
+      const previewImg = document.getElementById('demoPreviewImg');
+      const placeholder = document.getElementById('demoPlaceholder');
+      const viewToggle = document.getElementById('demoViewToggle');
+      const btnRgb = document.getElementById('btnViewRgb');
+      const btnNir = document.getElementById('btnViewNir');
+      let lastRgb = null, lastNir = null;
+
+      async function checkServer() {
+        try {
+          const r = await fetch(`${API}/api/durum`);
+          if (r.ok) {
+            badge.textContent = '● CANLI MODEL SUNUCUSU BAĞLI · 21 / 22';
+            badge.style.color = '#19876E';
+            return true;
+          }
+        } catch (_) {}
+        badge.textContent = '○ SUNUCU KAPALI (.venv/bin/python sunum/sunucu.py) · 21 / 22';
+        badge.style.color = '#B92967';
+        return false;
+      }
+
+      function renderResult(data) {
+        if (data.hata) {
+          document.getElementById('demoPredTr').textContent = 'Hata';
+          document.getElementById('demoPredEn').textContent = data.hata;
+          document.getElementById('demoConfNum').textContent = '!';
+          return;
+        }
+        document.getElementById('demoFileName').textContent = data.dosya || 'Yüklenen Görüntü';
+        document.getElementById('demoModelPill').textContent = data.model;
+        document.getElementById('demoLatencyPill').textContent = `${data.sure_ms} ms`;
+        document.getElementById('demoPredTr').textContent = data.en_iyi.ad_tr;
+        document.getElementById('demoPredEn').textContent = data.en_iyi.sinif;
+        document.getElementById('demoConfNum').textContent = `%${data.en_iyi.yuzde.toFixed(1)}`;
+        document.getElementById('demoEntropy').textContent = data.entropi.toFixed(3);
+        document.getElementById('demoMetaLeft').textContent = `${data.kanal} Kanal · 64×64 giriş`;
+
+        lastRgb = data.onizleme_rgb;
+        lastNir = data.onizleme_nir;
+        placeholder.style.display = 'none';
+        previewImg.style.display = 'block';
+        previewImg.src = lastRgb;
+        viewToggle.style.display = lastNir ? 'flex' : 'none';
+
+        const truthEl = document.getElementById('demoTruthBadge');
+        if (data.gercek_sinif) {
+          const ok = data.gercek_sinif === data.en_iyi.sinif;
+          truthEl.innerHTML = ok
+            ? `<span class="pill pill-mint">✓ DOĞRU (Gerçek: ${data.gercek_tr})</span>`
+            : `<span class="pill pill-berry">✕ Gerçek: ${data.gercek_tr}</span>`;
+        } else {
+          truthEl.innerHTML = `<span class="pill pill-lilac">Canlı Tahmin</span>`;
+        }
+
+        const top5 = document.getElementById('demoTop5');
+        top5.innerHTML = data.top5.map((item, idx) => `
+          <div style="display:flex; flex-direction:column; gap:3px;">
+            <div style="display:flex; justify-content:space-between; font-size:12.5px;">
+              <span style="font-weight:${idx === 0 ? '800' : '600'}; color:var(--ink);">${item.ad_tr} <span style="color:var(--subtle); font-weight:400;">(${item.sinif})</span></span>
+              <span style="font-family:var(--mono); font-weight:700; color:${idx === 0 ? 'var(--mint)' : 'var(--muted)'};">%${item.yuzde.toFixed(2)}</span>
+            </div>
+            <div style="height:8px; background:var(--soft); border-radius:999px; overflow:hidden; border:1px solid var(--border);">
+              <div style="height:100%; width:${Math.max(1.5, item.yuzde)}%; background:${idx === 0 ? 'var(--mint)' : 'var(--accent)'}; border-radius:999px; transition:width 0.3s ease;"></div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      async function sendFile(file) {
+        if (!file) return;
+        document.getElementById('demoPredTr').textContent = 'Model çalışıyor…';
+        document.getElementById('demoPredEn').textContent = file.name;
+        document.getElementById('demoConfNum').textContent = '…';
+        try {
+          const buf = await file.arrayBuffer();
+          const res = await fetch(`${API}/api/tahmin`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/octet-stream', 'X-Filename': encodeURIComponent(file.name) },
+            body: buf,
+          });
+          const data = await res.json();
+          renderResult(data);
+        } catch (err) {
+          renderResult({ hata: 'Sunucuya bağlanılamadı. Önce sunum/SUNUMU_BASLAT.command veya .venv/bin/python sunum/sunucu.py çalıştırın.' });
+        }
+      }
+
+      async function runRandom() {
+        document.getElementById('demoPredTr').textContent = 'Model çalışıyor…';
+        document.getElementById('demoConfNum').textContent = '…';
+        try {
+          const res = await fetch(`${API}/api/rastgele-test`);
+          renderResult(await res.json());
+        } catch (err) {
+          renderResult({ hata: 'Sunucuya bağlanılamadı. Önce .venv/bin/python sunum/sunucu.py çalıştırın.' });
+        }
+      }
+
+      btnPick.addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
+      dropZone.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => { if (e.target.files[0]) sendFile(e.target.files[0]); fileInput.value = ''; });
+      btnRand.addEventListener('click', (e) => { e.stopPropagation(); runRandom(); });
+
+      dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.style.borderColor = '#B92967'; dropZone.style.background = '#FCECF3'; });
+      dropZone.addEventListener('dragleave', () => { dropZone.style.borderColor = ''; dropZone.style.background = ''; });
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.style.borderColor = ''; dropZone.style.background = '';
+        if (e.dataTransfer.files[0]) sendFile(e.dataTransfer.files[0]);
+      });
+
+      btnRgb.addEventListener('click', (e) => { e.stopPropagation(); if (lastRgb) previewImg.src = lastRgb; });
+      btnNir.addEventListener('click', (e) => { e.stopPropagation(); if (lastNir) previewImg.src = lastNir; });
+
+      checkServer();
+    })();
+
+    window.addEventListener('resize', fitDeck);
+    buildOverview();
+    fitDeck();
+    const initHash = parseInt(location.hash.replace('#', ''), 10);
+    showSlide(Number.isFinite(initHash) ? initHash - 1 : 0);
+  </script>
+</body>
+</html>

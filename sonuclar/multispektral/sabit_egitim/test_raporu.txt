@@ -1,0 +1,21 @@
+Deney: sabit_egitim (− Cosine & Smoothing Yok)
+Test doğruluğu: %96.56 (2607 / 2700)
+Makro F1: 0.9642
+En iyi epoch: 22 / 30 | Eğitim süresi: 997.4 sn
+
+                      precision    recall  f1-score   support
+
+          AnnualCrop     0.9265    0.9667    0.9462       300
+              Forest     0.9901    0.9967    0.9934       300
+HerbaceousVegetation     0.9663    0.9567    0.9615       300
+             Highway     0.9091    0.9600    0.9339       250
+          Industrial     0.9757    0.9640    0.9698       250
+             Pasture     0.9683    0.9150    0.9409       200
+       PermanentCrop     0.9583    0.9200    0.9388       250
+         Residential     0.9703    0.9800    0.9751       300
+               River     0.9919    0.9800    0.9859       250
+             SeaLake     1.0000    0.9933    0.9967       300
+
+            accuracy                         0.9656      2700
+           macro avg     0.9657    0.9632    0.9642      2700
+        weighted avg     0.9661    0.9656    0.9656      2700

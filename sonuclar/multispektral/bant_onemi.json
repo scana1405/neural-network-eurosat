@@ -1,0 +1,110 @@
+{
+  "temel_test_dogruluk": 0.9744444444444444,
+  "tekrar": 5,
+  "bantlar_sirali": [
+    {
+      "indeks": 11,
+      "kod": "B12",
+      "nm": "2190 nm",
+      "ad": "SWIR 2",
+      "ort_dusus_puan": 57.437037037037044,
+      "std_dusus_puan": 0.9472796948640819
+    },
+    {
+      "indeks": 7,
+      "kod": "B08",
+      "nm": "842 nm",
+      "ad": "Yakın Kızılötesi (NIR)",
+      "ort_dusus_puan": 49.2962962962963,
+      "std_dusus_puan": 0.6228392002837913
+    },
+    {
+      "indeks": 1,
+      "kod": "B02",
+      "nm": "490 nm",
+      "ad": "Mavi (Blue)",
+      "ort_dusus_puan": 48.32592592592594,
+      "std_dusus_puan": 0.571571606632904
+    },
+    {
+      "indeks": 3,
+      "kod": "B04",
+      "nm": "665 nm",
+      "ad": "Kırmızı (Red)",
+      "ort_dusus_puan": 47.42962962962963,
+      "std_dusus_puan": 0.6791425239971637
+    },
+    {
+      "indeks": 6,
+      "kod": "B07",
+      "nm": "783 nm",
+      "ad": "Red Edge 3",
+      "ort_dusus_puan": 40.0,
+      "std_dusus_puan": 0.10475656017578329
+    },
+    {
+      "indeks": 10,
+      "kod": "B11",
+      "nm": "1610 nm",
+      "ad": "SWIR 1",
+      "ort_dusus_puan": 34.1037037037037,
+      "std_dusus_puan": 0.5734883511361727
+    },
+    {
+      "indeks": 2,
+      "kod": "B03",
+      "nm": "560 nm",
+      "ad": "Yeşil (Green)",
+      "ort_dusus_puan": 30.08148148148148,
+      "std_dusus_puan": 0.6019629527084475
+    },
+    {
+      "indeks": 12,
+      "kod": "B8A",
+      "nm": "865 nm",
+      "ad": "Dar NIR (Red Edge 4)",
+      "ort_dusus_puan": 24.970370370370368,
+      "std_dusus_puan": 0.3706665482428678
+    },
+    {
+      "indeks": 5,
+      "kod": "B06",
+      "nm": "740 nm",
+      "ad": "Red Edge 2",
+      "ort_dusus_puan": 24.133333333333333,
+      "std_dusus_puan": 0.6586347437324994
+    },
+    {
+      "indeks": 4,
+      "kod": "B05",
+      "nm": "705 nm",
+      "ad": "Red Edge 1",
+      "ort_dusus_puan": 24.11851851851852,
+      "std_dusus_puan": 0.3706665482428672
+    },
+    {
+      "indeks": 0,
+      "kod": "B01",
+      "nm": "443 nm",
+      "ad": "Kıyı / Aerosol",
+      "ort_dusus_puan": 16.525925925925925,
+      "std_dusus_puan": 0.4842654556646269
+    },
+    {
+      "indeks": 8,
+      "kod": "B09",
+      "nm": "945 nm",
+      "ad": "Su Buharı",
+      "ort_dusus_puan": 11.888888888888886,
+      "std_dusus_puan": 0.30451562653473424
+    },
+    {
+      "indeks": 9,
+      "kod": "B10",
+      "nm": "1375 nm",
+      "ad": "Sirüs (SWIR)",
+      "ort_dusus_puan": 0.06666666666666599,
+      "std_dusus_puan": 0.14703283882429197
+    }
+  ]
+}

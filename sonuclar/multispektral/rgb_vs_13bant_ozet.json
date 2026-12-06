@@ -1,0 +1,27 @@
+{
+  "kurtarilan_ornek_sayisi": 113,
+  "gerileyen_ornek_sayisi": 40,
+  "net_kazanc_ornek": 73,
+  "silhouette_rgb": 0.4294436275959015,
+  "silhouette_13bant": 0.5866901278495789,
+  "sinif_f1_farki_puan": {
+    "AnnualCrop": 3.18,
+    "Forest": 0.33,
+    "HerbaceousVegetation": 4.67,
+    "Highway": 3.8,
+    "Industrial": 1.16,
+    "Pasture": 1.06,
+    "PermanentCrop": 5.4,
+    "Residential": 1.48,
+    "River": 5.82,
+    "SeaLake": 0.67
+  },
+  "secilen_kurtarilan_dosyalar": [
+    "River/River_157.jpg",
+    "Highway/Highway_2221.jpg",
+    "AnnualCrop/AnnualCrop_238.jpg",
+    "PermanentCrop/PermanentCrop_1407.jpg",
+    "Residential/Residential_655.jpg",
+    "HerbaceousVegetation/HerbaceousVegetation_959.jpg"
+  ]
+}

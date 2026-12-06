@@ -1,0 +1,266 @@
+{
+  "deney": "se_yok",
+  "baslik": "− SE-Attention Yok",
+  "aciklama": "13 bant + Residual + Cosine/Smoothing (kanal dikkat bloğu devre dışı)",
+  "ayar": {
+    "baslik": "− SE-Attention Yok",
+    "aciklama": "13 bant + Residual + Cosine/Smoothing (kanal dikkat bloğu devre dışı)",
+    "bantlar": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "filtreler": [
+      16,
+      32,
+      64
+    ],
+    "residual": true,
+    "se": false,
+    "dropout": 0.2,
+    "cosine": true,
+    "label_smoothing": 0.05,
+    "agirlik_azaltma": 0.0001,
+    "veri_cogaltma": true
+  },
+  "test_dogruluk": 0.9737037037037037,
+  "test_kayip": 0.11408148668430469,
+  "makro_f1": 0.9730213957020932,
+  "dogru": 2629,
+  "yanlis": 71,
+  "test_sayisi": 2700,
+  "dogrulama_en_iyi_dogruluk": 0.9777777777777777,
+  "dogrulama_en_iyi_kayip": 0.1071130605869823,
+  "en_iyi_epoch": 25,
+  "toplam_epoch": 30,
+  "parametre_sayisi": 79482,
+  "egitim_suresi_sn": 720.7154945000075,
+  "ortalama_entropi": 0.31038036942481995,
+  "siniflar": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "karisiklik_matrisi": [
+    [
+      289,
+      0,
+      3,
+      1,
+      0,
+      1,
+      6,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      298,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      292,
+      2,
+      0,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      241,
+      4,
+      0,
+      0,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      4,
+      245,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      3,
+      1,
+      4,
+      0,
+      0,
+      191,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      0,
+      6,
+      0,
+      0,
+      2,
+      237,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      3,
+      0,
+      1,
+      293,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      247,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      296
+    ]
+  ],
+  "rapor": {
+    "AnnualCrop": {
+      "precision": 0.9633333333333334,
+      "recall": 0.9633333333333334,
+      "f1-score": 0.9633333333333334,
+      "support": 300.0
+    },
+    "Forest": {
+      "precision": 0.9966555183946488,
+      "recall": 0.9933333333333333,
+      "f1-score": 0.994991652754591,
+      "support": 300.0
+    },
+    "HerbaceousVegetation": {
+      "precision": 0.948051948051948,
+      "recall": 0.9733333333333334,
+      "f1-score": 0.9605263157894737,
+      "support": 300.0
+    },
+    "Highway": {
+      "precision": 0.9525691699604744,
+      "recall": 0.964,
+      "f1-score": 0.9582504970178927,
+      "support": 250.0
+    },
+    "Industrial": {
+      "precision": 0.9722222222222222,
+      "recall": 0.98,
+      "f1-score": 0.9760956175298805,
+      "support": 250.0
+    },
+    "Pasture": {
+      "precision": 0.9794871794871794,
+      "recall": 0.955,
+      "f1-score": 0.9670886075949368,
+      "support": 200.0
+    },
+    "PermanentCrop": {
+      "precision": 0.948,
+      "recall": 0.948,
+      "f1-score": 0.948,
+      "support": 250.0
+    },
+    "Residential": {
+      "precision": 0.9965986394557823,
+      "recall": 0.9766666666666667,
+      "f1-score": 0.9865319865319865,
+      "support": 300.0
+    },
+    "River": {
+      "precision": 0.9762845849802372,
+      "recall": 0.988,
+      "f1-score": 0.9821073558648111,
+      "support": 250.0
+    },
+    "SeaLake": {
+      "precision": 1.0,
+      "recall": 0.9866666666666667,
+      "f1-score": 0.9932885906040269,
+      "support": 300.0
+    },
+    "accuracy": 0.9737037037037037,
+    "macro avg": {
+      "precision": 0.9733202595885825,
+      "recall": 0.9728333333333333,
+      "f1-score": 0.9730213957020932,
+      "support": 2700.0
+    },
+    "weighted avg": {
+      "precision": 0.9739104673921789,
+      "recall": 0.9737037037037037,
+      "f1-score": 0.9737528343800581,
+      "support": 2700.0
+    }
+  },
+  "model_sha256": "6cd8b6c3b6a766cb54c9a49cf444d30cc830e3f0087374d7d5f410a61f1ba441",
+  "bolme_sha256": "437ef95b502305034b73dc016de756af3a1e51a1094598131a95a5b704c3e419",
+  "ortam": {
+    "python": "3.12.16",
+    "torch": "2.9.1",
+    "numpy": "2.5.5",
+    "cihaz": "mps"
+  }
+}

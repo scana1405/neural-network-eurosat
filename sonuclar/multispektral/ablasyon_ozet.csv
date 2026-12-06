@@ -1,0 +1,10 @@
+deney,baslik,grup,kanal,parametre,test_dogruluk_yuzde,makro_f1,dogru_2700,delta_tam_model_puan
+eski_sade,Basit MLP (RGB),onceki,3,6457482,63.07,0.6298,1703,-34.37
+eski_gelismis,Geliştirilmiş MLP (RGB),onceki,3,6459274,74.67,0.7394,2016,-22.78
+eski_oznitelik,Öznitelik MLP (RGB),onceki,3,120202,93.93,0.936,2536,-3.52
+eski_cnn,Önceki Sade CNN (RGB),onceki,3,94986,97.15,0.9709,2623,-0.3
+tam_model,Tam Model (13-Bant ResSE-CNN),yeni,13,82442,97.44,0.9732,2631,0.0
+sadece_rgb,− 13 Bant (Sadece RGB),yeni,3,81002,94.74,0.9456,2558,-2.7
+se_yok,− SE-Attention Yok,yeni,13,79482,97.37,0.973,2629,-0.07
+residual_yok,− Residual Bağlantı Yok,yeni,13,79690,97.93,0.9786,2644,0.48
+sabit_egitim,− Cosine & Smoothing Yok,yeni,13,82442,96.56,0.9642,2607,-0.89

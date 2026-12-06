@@ -1,0 +1,21 @@
+Deney: se_yok (− SE-Attention Yok)
+Test doğruluğu: %97.37 (2629 / 2700)
+Makro F1: 0.9730
+En iyi epoch: 25 / 30 | Eğitim süresi: 720.7 sn
+
+                      precision    recall  f1-score   support
+
+          AnnualCrop     0.9633    0.9633    0.9633       300
+              Forest     0.9967    0.9933    0.9950       300
+HerbaceousVegetation     0.9481    0.9733    0.9605       300
+             Highway     0.9526    0.9640    0.9583       250
+          Industrial     0.9722    0.9800    0.9761       250
+             Pasture     0.9795    0.9550    0.9671       200
+       PermanentCrop     0.9480    0.9480    0.9480       250
+         Residential     0.9966    0.9767    0.9865       300
+               River     0.9763    0.9880    0.9821       250
+             SeaLake     1.0000    0.9867    0.9933       300
+
+            accuracy                         0.9737      2700
+           macro avg     0.9733    0.9728    0.9730      2700
+        weighted avg     0.9739    0.9737    0.9738      2700

@@ -1,0 +1,101 @@
+[
+  {
+    "deney": "eski_sade",
+    "baslik": "Basit MLP (RGB)",
+    "grup": "onceki",
+    "kanal": 3,
+    "parametre": 6457482,
+    "test_dogruluk_yuzde": 63.07,
+    "makro_f1": 0.6298,
+    "dogru_2700": 1703,
+    "delta_tam_model_puan": -34.37
+  },
+  {
+    "deney": "eski_gelismis",
+    "baslik": "Geliştirilmiş MLP (RGB)",
+    "grup": "onceki",
+    "kanal": 3,
+    "parametre": 6459274,
+    "test_dogruluk_yuzde": 74.67,
+    "makro_f1": 0.7394,
+    "dogru_2700": 2016,
+    "delta_tam_model_puan": -22.78
+  },
+  {
+    "deney": "eski_oznitelik",
+    "baslik": "Öznitelik MLP (RGB)",
+    "grup": "onceki",
+    "kanal": 3,
+    "parametre": 120202,
+    "test_dogruluk_yuzde": 93.93,
+    "makro_f1": 0.936,
+    "dogru_2700": 2536,
+    "delta_tam_model_puan": -3.52
+  },
+  {
+    "deney": "eski_cnn",
+    "baslik": "Önceki Sade CNN (RGB)",
+    "grup": "onceki",
+    "kanal": 3,
+    "parametre": 94986,
+    "test_dogruluk_yuzde": 97.15,
+    "makro_f1": 0.9709,
+    "dogru_2700": 2623,
+    "delta_tam_model_puan": -0.3
+  },
+  {
+    "deney": "tam_model",
+    "baslik": "Tam Model (13-Bant ResSE-CNN)",
+    "grup": "yeni",
+    "kanal": 13,
+    "parametre": 82442,
+    "test_dogruluk_yuzde": 97.44,
+    "makro_f1": 0.9732,
+    "dogru_2700": 2631,
+    "delta_tam_model_puan": 0.0
+  },
+  {
+    "deney": "sadece_rgb",
+    "baslik": "− 13 Bant (Sadece RGB)",
+    "grup": "yeni",
+    "kanal": 3,
+    "parametre": 81002,
+    "test_dogruluk_yuzde": 94.74,
+    "makro_f1": 0.9456,
+    "dogru_2700": 2558,
+    "delta_tam_model_puan": -2.7
+  },
+  {
+    "deney": "se_yok",
+    "baslik": "− SE-Attention Yok",
+    "grup": "yeni",
+    "kanal": 13,
+    "parametre": 79482,
+    "test_dogruluk_yuzde": 97.37,
+    "makro_f1": 0.973,
+    "dogru_2700": 2629,
+    "delta_tam_model_puan": -0.07
+  },
+  {
+    "deney": "residual_yok",
+    "baslik": "− Residual Bağlantı Yok",
+    "grup": "yeni",
+    "kanal": 13,
+    "parametre": 79690,
+    "test_dogruluk_yuzde": 97.93,
+    "makro_f1": 0.9786,
+    "dogru_2700": 2644,
+    "delta_tam_model_puan": 0.48
+  },
+  {
+    "deney": "sabit_egitim",
+    "baslik": "− Cosine & Smoothing Yok",
+    "grup": "yeni",
+    "kanal": 13,
+    "parametre": 82442,
+    "test_dogruluk_yuzde": 96.56,
+    "makro_f1": 0.9642,
+    "dogru_2700": 2607,
+    "delta_tam_model_puan": -0.89
+  }
+]

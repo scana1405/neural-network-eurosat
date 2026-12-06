@@ -1,0 +1,21 @@
+Deney: sadece_rgb (− 13 Bant (Sadece RGB))
+Test doğruluğu: %94.74 (2558 / 2700)
+Makro F1: 0.9456
+En iyi epoch: 29 / 30 | Eğitim süresi: 320.5 sn
+
+                      precision    recall  f1-score   support
+
+          AnnualCrop     0.9269    0.9300    0.9285       300
+              Forest     0.9900    0.9933    0.9917       300
+HerbaceousVegetation     0.9236    0.9267    0.9251       300
+             Highway     0.9412    0.8960    0.9180       250
+          Industrial     0.9457    0.9760    0.9606       250
+             Pasture     0.9238    0.9700    0.9463       200
+       PermanentCrop     0.9118    0.8680    0.8893       250
+         Residential     0.9703    0.9800    0.9751       300
+               River     0.9317    0.9280    0.9299       250
+             SeaLake     0.9900    0.9933    0.9917       300
+
+            accuracy                         0.9474      2700
+           macro avg     0.9455    0.9461    0.9456      2700
+        weighted avg     0.9473    0.9474    0.9472      2700
