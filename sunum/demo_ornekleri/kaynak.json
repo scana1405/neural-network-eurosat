@@ -1,0 +1,188 @@
+{
+  "kaynak": "https://zenodo.org/records/7711810",
+  "arsiv": "EuroSAT_MS.zip",
+  "lisans": "MIT",
+  "secim": "bolme.json test bölümü. Her sınıfta dosya adının SHA-256 sırasına göre üç örnek; hata kaydındaki Forest_2238.tif öne alındı. Model çıktısı seçimi etkilemedi.",
+  "ornekler": [
+    {
+      "dosya": "AnnualCrop_938.tif",
+      "sinif": "AnnualCrop",
+      "arsiv_uyesi": "EuroSAT_MS/AnnualCrop/AnnualCrop_938.tif",
+      "sha256": "e565f582bd2c0606701e02f7fd2ca0ce43e47a57dfcf756a50b81c93ea81b648"
+    },
+    {
+      "dosya": "AnnualCrop_1234.tif",
+      "sinif": "AnnualCrop",
+      "arsiv_uyesi": "EuroSAT_MS/AnnualCrop/AnnualCrop_1234.tif",
+      "sha256": "6a072133e32721182fc4b4c6de5d6d0dbc4a1924e175efd4167350a8d732891d"
+    },
+    {
+      "dosya": "AnnualCrop_771.tif",
+      "sinif": "AnnualCrop",
+      "arsiv_uyesi": "EuroSAT_MS/AnnualCrop/AnnualCrop_771.tif",
+      "sha256": "b7d2fbb640a44cad90dd2077599adf44136e094c52a8ef5279f6042944d7e262"
+    },
+    {
+      "dosya": "Forest_2238.tif",
+      "sinif": "Forest",
+      "arsiv_uyesi": "EuroSAT_MS/Forest/Forest_2238.tif",
+      "sha256": "9419d288aec263ce8ae743c2d2bc8304e12eae9b89ab695578949f69a5eb7db3"
+    },
+    {
+      "dosya": "Forest_2312.tif",
+      "sinif": "Forest",
+      "arsiv_uyesi": "EuroSAT_MS/Forest/Forest_2312.tif",
+      "sha256": "85106d1b2f29f2bc220a779512692cb366226f1ed6d98140f242863db070d395"
+    },
+    {
+      "dosya": "Forest_2941.tif",
+      "sinif": "Forest",
+      "arsiv_uyesi": "EuroSAT_MS/Forest/Forest_2941.tif",
+      "sha256": "21d04b34c048b84fe1c763c6b748b29ef079c53617f6e138f28f74f907e4b9e3"
+    },
+    {
+      "dosya": "HerbaceousVegetation_338.tif",
+      "sinif": "HerbaceousVegetation",
+      "arsiv_uyesi": "EuroSAT_MS/HerbaceousVegetation/HerbaceousVegetation_338.tif",
+      "sha256": "77d74de0ef1143381bbc580ff747a80a6f816cc6cc34fea96544ab9d3b57eaee"
+    },
+    {
+      "dosya": "HerbaceousVegetation_2860.tif",
+      "sinif": "HerbaceousVegetation",
+      "arsiv_uyesi": "EuroSAT_MS/HerbaceousVegetation/HerbaceousVegetation_2860.tif",
+      "sha256": "4093f4fe33cce6fca3f58fb2a3a8f6caf4958ed71a29d81b2116ba7845992c65"
+    },
+    {
+      "dosya": "HerbaceousVegetation_2244.tif",
+      "sinif": "HerbaceousVegetation",
+      "arsiv_uyesi": "EuroSAT_MS/HerbaceousVegetation/HerbaceousVegetation_2244.tif",
+      "sha256": "9ca6ebb8bac80c8dc7d95b48eb5d67e45938f6ba585e512adb6e12be23f1c7b1"
+    },
+    {
+      "dosya": "Highway_2010.tif",
+      "sinif": "Highway",
+      "arsiv_uyesi": "EuroSAT_MS/Highway/Highway_2010.tif",
+      "sha256": "e6192627a51356b0d08908da9b1d5796200f81b595dfe8c8b44eada9b66d35d7"
+    },
+    {
+      "dosya": "Highway_509.tif",
+      "sinif": "Highway",
+      "arsiv_uyesi": "EuroSAT_MS/Highway/Highway_509.tif",
+      "sha256": "a59b36141f17ac1a376a7024f13dbabde35606725ba3972c35d9531e5f98cc8e"
+    },
+    {
+      "dosya": "Highway_865.tif",
+      "sinif": "Highway",
+      "arsiv_uyesi": "EuroSAT_MS/Highway/Highway_865.tif",
+      "sha256": "efa7cbf868a25cb0aee0fb149a612db9eca5e90514bf467b8d2bd7e4d0002ea2"
+    },
+    {
+      "dosya": "Industrial_1051.tif",
+      "sinif": "Industrial",
+      "arsiv_uyesi": "EuroSAT_MS/Industrial/Industrial_1051.tif",
+      "sha256": "ae585af710cd3a7bc15a142aa5d89f773d6ed33f0835abdbe7374e2aa623edcc"
+    },
+    {
+      "dosya": "Industrial_997.tif",
+      "sinif": "Industrial",
+      "arsiv_uyesi": "EuroSAT_MS/Industrial/Industrial_997.tif",
+      "sha256": "3c4664ed6ff490ff249cb763f67b4ee9918372ed38fd2f3a6bf6b4b527b50f78"
+    },
+    {
+      "dosya": "Industrial_959.tif",
+      "sinif": "Industrial",
+      "arsiv_uyesi": "EuroSAT_MS/Industrial/Industrial_959.tif",
+      "sha256": "64529e78765e3d85ebab7f1c547ca12a47b3997aee88ab9fd803bac2c61b6567"
+    },
+    {
+      "dosya": "Pasture_514.tif",
+      "sinif": "Pasture",
+      "arsiv_uyesi": "EuroSAT_MS/Pasture/Pasture_514.tif",
+      "sha256": "b0500f4d7e4e20f9d8272b383561804b54088f2fb06e658f7bab102002e87100"
+    },
+    {
+      "dosya": "Pasture_1735.tif",
+      "sinif": "Pasture",
+      "arsiv_uyesi": "EuroSAT_MS/Pasture/Pasture_1735.tif",
+      "sha256": "193c5969924c75770f203c11c5f2adff98523a7ecfcdcda25681aa511d3ba940"
+    },
+    {
+      "dosya": "Pasture_67.tif",
+      "sinif": "Pasture",
+      "arsiv_uyesi": "EuroSAT_MS/Pasture/Pasture_67.tif",
+      "sha256": "fc3d03e0155e54d3605119fcfbe22e13755040f6bd5300878be1df6aeb15a1f0"
+    },
+    {
+      "dosya": "PermanentCrop_532.tif",
+      "sinif": "PermanentCrop",
+      "arsiv_uyesi": "EuroSAT_MS/PermanentCrop/PermanentCrop_532.tif",
+      "sha256": "10df494f2ff065bfa7d3d26e691bcf2fa1ce55ff815a8642942aafdf6f3370b0"
+    },
+    {
+      "dosya": "PermanentCrop_1530.tif",
+      "sinif": "PermanentCrop",
+      "arsiv_uyesi": "EuroSAT_MS/PermanentCrop/PermanentCrop_1530.tif",
+      "sha256": "b45786708b91afea5235f636b9d2dbf7bbe6db1571cc2904b11595de59fe98c4"
+    },
+    {
+      "dosya": "PermanentCrop_1191.tif",
+      "sinif": "PermanentCrop",
+      "arsiv_uyesi": "EuroSAT_MS/PermanentCrop/PermanentCrop_1191.tif",
+      "sha256": "0fc107bb80d5ce992329e605ef5584156273038a61b3cb9c68a36b8b5476763c"
+    },
+    {
+      "dosya": "Residential_365.tif",
+      "sinif": "Residential",
+      "arsiv_uyesi": "EuroSAT_MS/Residential/Residential_365.tif",
+      "sha256": "d4df10627f7ea8c8b3763751afba73987f55f52da1b5741ae4e255513a631f68"
+    },
+    {
+      "dosya": "Residential_2594.tif",
+      "sinif": "Residential",
+      "arsiv_uyesi": "EuroSAT_MS/Residential/Residential_2594.tif",
+      "sha256": "f3ae99cc0682ad3997375cbf1e10b900577d8f265ad58adb6b506fc613c05834"
+    },
+    {
+      "dosya": "Residential_1297.tif",
+      "sinif": "Residential",
+      "arsiv_uyesi": "EuroSAT_MS/Residential/Residential_1297.tif",
+      "sha256": "65e83f24249500118f5ac3bd9b0943d0e35fe0055a0fc66d56df86f30f137cbb"
+    },
+    {
+      "dosya": "River_607.tif",
+      "sinif": "River",
+      "arsiv_uyesi": "EuroSAT_MS/River/River_607.tif",
+      "sha256": "bb808abb5854a92f4adce787e5ea93c4e92954a19d01879f628cf6b36057d247"
+    },
+    {
+      "dosya": "River_46.tif",
+      "sinif": "River",
+      "arsiv_uyesi": "EuroSAT_MS/River/River_46.tif",
+      "sha256": "14e1656903f0ec5375f04c08cac14996c64d0c0e56b5b8ce23426fa5ab1e4c78"
+    },
+    {
+      "dosya": "River_161.tif",
+      "sinif": "River",
+      "arsiv_uyesi": "EuroSAT_MS/River/River_161.tif",
+      "sha256": "c1e2e679c7aa15f073c55c37b8b779930f33913f2bfd3ce3ee86a673a7265385"
+    },
+    {
+      "dosya": "SeaLake_874.tif",
+      "sinif": "SeaLake",
+      "arsiv_uyesi": "EuroSAT_MS/SeaLake/SeaLake_874.tif",
+      "sha256": "9b73855afaabfececfcb4e2de4cf172b63f73e4c60cc4969f38ee66a4a9dfb97"
+    },
+    {
+      "dosya": "SeaLake_1746.tif",
+      "sinif": "SeaLake",
+      "arsiv_uyesi": "EuroSAT_MS/SeaLake/SeaLake_1746.tif",
+      "sha256": "9abb8efd0b93711809963f6ec0c8834cc0a07d109368ef842ed4136806829dd6"
+    },
+    {
+      "dosya": "SeaLake_504.tif",
+      "sinif": "SeaLake",
+      "arsiv_uyesi": "EuroSAT_MS/SeaLake/SeaLake_504.tif",
+      "sha256": "16aafdea7afaf8d13fd44eefd588464ae17995d1bd2c1150042067ad8f974fb4"
+    }
+  ]
+}

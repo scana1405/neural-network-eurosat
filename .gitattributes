@@ -5,3 +5,5 @@
 *.jpg binary
 *.jpeg binary
 *.npz binary
+*.tif binary
+sunum/SUNUMU_BASLAT.command text eol=lf

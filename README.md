@@ -37,6 +37,12 @@ python -m venv .venv
 
 Linux ve macOS'ta Python 3.13 sanal ortamı kullanın; `.venv/Scripts/python.exe` yerine `.venv/bin/python` yazın. Masaüstü arayüzü Tk gerektirir; Linux'ta dağıtımın `python3-tk` paketi gerekebilir. Linux/macOS bu çalışmada sınanmadı.
 
+## HTML sunum ve canlı tahmin
+
+Python bağımlılıklarını bir kez kurduktan sonra Windows'ta sunum klasöründeki **SUNUMU_BASLAT.cmd**, macOS'ta **SUNUMU_BASLAT.command** dosyasını açın. Linux'ta depo kökünde `sh sunum/SUNUMU_BASLAT.command` çalıştırın. Başlatıcı, varsa depodaki sanal ortamı kullanır ve sunumu http://localhost:8088 adresinde açar. Sunumun 21. slaydında canlı demo bulunur.
+
+**Rastgele 13-Bant Test** düğmesi, depoyla gelen 30 özgün EuroSAT GeoTIFF örneğinden birini seçip kayıtlı modeli çalıştırır. Örnekler 10 sınıfın her birinden üç test görüntüsü içerir. İlk kurulumdan sonra tam veri setini indirmek, arşiv çıkarmak veya dosya yolu ayarlamak gerekmez. Örneklerin kaynağı ve SHA256 özetleri `sunum/demo_ornekleri/kaynak.json` dosyasındadır.
+
 ## Hocanın önünde hızlı gösterim
 
 Kurulumdan sonra `BASLAT.cmd` dosyasına çift tıklayın veya `.\.venv\Scripts\python.exe arayuz.py` çalıştırın. Sağ panel sığmazsa panelin üzerinde kaydırın. Ayrıntılı akış `SUNUM_KILAVUZU.txt` ve paketteki `Dino_Atlas_Gosterim_Kilavuzu.pdf` içindedir. PDF, `kilavuz_uret.py` ile yeniden üretilir (`pip install reportlab` gerekir); arayüz değişince betikteki metin güncellenip yeniden çalıştırılır.

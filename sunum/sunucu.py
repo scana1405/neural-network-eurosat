@@ -1,9 +1,9 @@
-"""Dino Atlas Sunum Sunucusu — 22 slaytlık sunumu ve canlı model tahmin API'sini sunar.
+"""Dino Atlas sunumunu ve canlı model tahmin API'sini sunar.
 
-Kullanım:
-    .venv/bin/python sunum/sunucu.py
-Ardından tarayıcıda: http://localhost:8088
+Kullanım: python sunum/sunucu.py [--tarayici]
+Sunum adresi: http://localhost:8088
 """
+import argparse
 import base64
 import io
 import json
@@ -13,6 +13,7 @@ import random
 import sys
 import time
 import urllib.parse
+import webbrowser
 
 import numpy as np
 from PIL import Image
@@ -26,11 +27,12 @@ if str(KOK) not in sys.path:
 from cikarim import modeli_yukle as rgb_modeli_yukle, tahmin_et as rgb_tahmin_et
 from multispektral.model_ms import model_olustur_ms, normalize_ms
 from multispektral.veri_ms import (
-    BOLME_DOSYASI, MS_VERI_KLASORU, NIR_RG_INDEKSLERI, RGB_INDEKSLERI,
+    NIR_RG_INDEKSLERI, RGB_INDEKSLERI,
     SINIFLAR, SINIF_ADLARI, gorsel_hazirla,
 )
 
 SUNUM_DIR = KOK / "sunum"
+DEMO_ORNEKLERI = SUNUM_DIR / "demo_ornekleri"
 PORT = 8088
 
 # Modelleri başlangıçta bir kez belleğe yükle (anlık tahmin için)
@@ -45,7 +47,6 @@ _MS_MODEL.eval()
 _MS_ORT, _MS_SP = _MS_KAYIT["istatistik"]
 
 _RGB_MODEL, _RGB_KAYIT, _RGB_CIHAZ = rgb_modeli_yukle(KOK / "sonuclar/cnn/en_iyi_model.pt", "cpu")
-_TEST_DOSYALARI = json.loads(BOLME_DOSYASI.read_text(encoding="utf-8"))["test"]
 print("Hazır! 13-Bant SE-CNN (%97,93) ve RGB CNN (%97,15) yüklendi.", flush=True)
 
 
@@ -135,6 +136,22 @@ def _tahmin_rgb(pil_img):
     }
 
 
+def _rastgele_test_tahmini():
+    ornekler = [
+        yol for yol in sorted(DEMO_ORNEKLERI.glob("*.tif"))
+        if yol.is_file() and yol.stem.partition("_")[0] in SINIFLAR
+    ]
+    if not ornekler:
+        raise FileNotFoundError("Sunumun 13 bantlı örnekleri eksik.")
+
+    secilen = random.choice(ornekler)
+    gercek_sinif = secilen.stem.partition("_")[0]
+    sonuc = _tahmin_13bant(tifffile.imread(secilen))
+    sonuc.update(dosya=secilen.name, gercek_sinif=gercek_sinif,
+                 gercek_tr=SINIF_ADLARI[gercek_sinif])
+    return sonuc
+
+
 class SunumHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(SUNUM_DIR), **kwargs)
@@ -144,6 +161,7 @@ class SunumHandler(SimpleHTTPRequestHandler):
         self.send_response(durum)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(govde)))
+        self.send_header("Cache-Control", "no-store")
         self.send_header("Access-Control-Allow-Origin", "*")
         self.end_headers()
         self.wfile.write(govde)
@@ -162,17 +180,13 @@ class SunumHandler(SimpleHTTPRequestHandler):
 
         if parsed.path == "/api/rastgele-test":
             try:
-                secilen = random.choice(_TEST_DOSYALARI)
-                gercek_sinif = secilen.split("/")[0]
-                tif_yolu = MS_VERI_KLASORU / secilen.replace(".jpg", ".tif")
-                arr = tifffile.imread(tif_yolu)
-                sonuc = _tahmin_13bant(arr)
-                sonuc["dosya"] = Path(secilen).name.replace(".jpg", ".tif")
-                sonuc["gercek_sinif"] = gercek_sinif
-                sonuc["gercek_tr"] = SINIF_ADLARI[gercek_sinif]
+                sonuc = _rastgele_test_tahmini()
                 return self._json_cevap(200, sonuc)
+            except FileNotFoundError:
+                return self._json_cevap(503, {"hata": "Demo örnekleri eksik. Deponun sunum/demo_ornekleri klasörüyle birlikte eksiksiz kopyalandığını kontrol edin."})
             except Exception as exc:
-                return self._json_cevap(500, {"hata": str(exc)})
+                print(f"Rastgele demo tahmini başarısız: {exc}", file=sys.stderr, flush=True)
+                return self._json_cevap(500, {"hata": "Demo örneği işlenemedi. Başka bir örnek deneyin."})
 
         return super().do_GET()
 
@@ -217,9 +231,15 @@ class SunumHandler(SimpleHTTPRequestHandler):
 
 
 def main():
+    secenekler = argparse.ArgumentParser(description=__doc__)
+    secenekler.add_argument("--tarayici", action="store_true", help="Sunumu tarayıcıda aç.")
+    ayarlar = secenekler.parse_args()
     sunucu = ThreadingHTTPServer(("127.0.0.1", PORT), SunumHandler)
-    print(f"Dino Atlas Sunumu hazır -> http://localhost:{PORT}", flush=True)
+    adres = f"http://localhost:{PORT}"
+    print(f"Dino Atlas Sunumu hazır -> {adres}", flush=True)
     print("Canlı demo için Slayt 21'e gidin. Durdurmak için Ctrl+C.", flush=True)
+    if ayarlar.tarayici:
+        webbrowser.open(adres, new=2)
     try:
         sunucu.serve_forever()
     except KeyboardInterrupt:
