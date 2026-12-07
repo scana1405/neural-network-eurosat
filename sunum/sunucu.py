@@ -235,9 +235,9 @@ class SunumHandler(SimpleHTTPRequestHandler):
                 sonuc = _tahmin_rgb(im)
 
             sonuc["dosya"] = dosya_adi
-            # Eğer dosya adı bilinen bir EuroSAT sınıfıyla başlıyorsa gerçek etiketi de bildir
+            # Eğer dosya adında bilinen bir EuroSAT sınıf adı geçiyorsa gerçek etiketi de bildir
             for s in SINIFLAR:
-                if dosya_adi.startswith(s + "_"):
+                if f"_{s}" in dosya_adi or dosya_adi.startswith(s + "_"):
                     sonuc["gercek_sinif"] = s
                     sonuc["gercek_tr"] = SINIF_ADLARI[s]
                     break
