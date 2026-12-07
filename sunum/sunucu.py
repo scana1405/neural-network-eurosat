@@ -260,7 +260,7 @@ def main():
     sunucu = ThreadingHTTPServer(("127.0.0.1", PORT), SunumHandler)
     adres = f"http://localhost:{PORT}"
     print(f"Dino Atlas Sunumu hazır -> {adres}", flush=True)
-    print("Canlı demolar için Slayt 25–26'ya gidin. Durdurmak için Ctrl+C.", flush=True)
+    print("Canlı demolar için Slayt 26–27'ye gidin. Durdurmak için Ctrl+C.", flush=True)
     if ayarlar.tarayici:
         webbrowser.open(adres, new=2)
     try:
