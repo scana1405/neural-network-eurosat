@@ -1317,80 +1317,37 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- SLIDE 21: CANLI MODEL DEMO EKRANI (YÜKLE & TAHMİN ET!)    -->
+      <!-- SLIDE 21: SONUÇ 6 — HATA MATRİSİ VE EUROSAT ÖZETİ               -->
       <!-- ========================================================= -->
-      <section class="slide" data-section="06 · Canlı Demo" data-title="Canlı Demo: Görüntü Yükle ve Modeli Çalıştır">
+      <section class="slide" data-section="06 · Sonuç" data-title="Sonuç 6: En İyi Modelin Karışıklık Matrisi ve Özet">
         <div class="slide-head">
-          <span class="kicker">06 · CANLI MODEL DEMOSU · GERÇEK ZAMANLI ÇIKARIM</span>
-          <span class="slide-meta" id="demoServerBadge">● SUNUCU KONTROL EDİLİYOR... · 21 / 26</span>
+          <span class="kicker">06 · SONUÇ · HATA MATRİSİ VE ÖZET</span>
+          <span class="slide-meta">13-BANT SE-CNN (%97,93) · 21 / 26</span>
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:10px;">
-          <div>
-            <h2 class="slide-title" style="margin-bottom:2px;">Canlı Demo: Görüntü Yükle, Model Anında Sınıflandırsın</h2>
-            <p class="card-text"><strong>13-Bant <code>.tif</code></strong> yüklersen en iyi modelimiz <strong>13-Bant SE-CNN (%97,93)</strong>, <strong><code>.jpg/.png</code></strong> yüklersen <strong>RGB CNN (%97,15)</strong> arka planda çalışır.</p>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="ctrl-btn" id="btnPickFile" style="background:var(--accent); border-color:var(--accent); padding:7px 14px; font-size:12px;">📁 Görüntü Seç (.tif / .jpg / .png)</button>
-            <button type="button" class="ctrl-btn" id="btnRandomTest" style="background:var(--mint); border-color:var(--mint); padding:7px 14px; font-size:12px;">🎲 Rastgele 13-Bant Test</button>
-            <input type="file" id="demoFileInput" accept=".tif,.tiff,.jpg,.jpeg,.png" style="display:none;" />
-          </div>
-        </div>
+        <h2 class="slide-title">En İyi Modelin Karışıklık Matrisi ve Özet</h2>
 
-        <div class="grid-2" style="gap:18px; align-items:stretch;">
-          <!-- Sol: Sürükle-Bırak Yükleme Alanı + Önizleme -->
-          <div class="card" id="demoDropZone" style="padding:14px; gap:10px; justify-content:space-between; border:2px dashed var(--border); cursor:pointer; transition:border-color 0.15s, background 0.15s;">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="card-title" id="demoFileName" style="margin:0;">Görüntü Yükleme Alanı</span>
-              <div id="demoViewToggle" style="display:none; gap:6px;">
-                <button type="button" class="ctrl-btn" id="btnViewRgb" style="padding:3px 9px; font-size:10.5px; background:var(--accent); border-color:var(--accent);">RGB</button>
-                <button type="button" class="ctrl-btn" id="btnViewNir" style="padding:3px 9px; font-size:10.5px; background:var(--lilac); border-color:var(--lilac);">NIR (B08)</button>
-              </div>
-            </div>
-
-            <div style="flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--soft); border-radius:12px; overflow:hidden; position:relative;">
-              <div id="demoPlaceholder" style="text-align:center; padding:24px; display:flex; flex-direction:column; align-items:center; gap:10px;">
-                <img src="assets/dinolar/mint.png" alt="Dino" class="dino-badge" style="width:110px; height:110px;" />
-                <div style="font-size:16px; font-weight:800; color:var(--ink);">Bir uydu görüntüsünü buraya sürükle veya tıkla</div>
-                <div style="font-size:12.5px; color:var(--muted);">Desteklenen formatlar: <strong>Sentinel-2 13-Bant (.tif)</strong> veya <strong>RGB (.jpg, .png)</strong></div>
-              </div>
-              <img id="demoPreviewImg" alt="Yüklenen Görüntü" style="display:none; width:100%; height:100%; object-fit:contain; image-rendering:pixelated;" />
-            </div>
-
-            <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:11px; color:var(--muted);">
-              <span id="demoMetaLeft">Bekleniyor…</span>
-              <span id="demoMetaRight">http://localhost:8088</span>
-            </div>
+        <div class="grid-left-wide" style="align-items:stretch;">
+          <div class="hero-chart" style="padding:8px; background:var(--bg);">
+            <img src="assets/grafik_cm_en_iyi.png" alt="13-Bant SE-CNN Karışıklık Matrisi" />
           </div>
 
-          <!-- Sağ: Canlı Model Tahmin Sonucu -->
-          <div class="card" style="padding:16px 18px; justify-content:space-between; gap:12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px;">
-              <span class="pill pill-lilac" id="demoModelPill">Model: Bekleniyor</span>
-              <span class="pill pill-mint" id="demoLatencyPill">— ms</span>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="card accent-left-mint" style="gap:8px;">
+              <div class="card-title" style="color:var(--mint);">Temel Çıkarımlar</div>
+              <ul class="clean-list mint" style="gap:8px;">
+                <li><strong>81× küçük model, +34,86 puan:</strong> 6,46M MLP’den <strong>79,7K</strong> 13-Bant SE-CNN’e (<strong>2.644 / 2.700</strong> doğru; Orman 300/300, Deniz/Göl 299/300).</li>
+                <li><strong>Kızılötesi bantlar belirleyici:</strong> B12 (SWIR 2) ve B08 (NIR) tüm sınıflarda doğruluğu yukarı çekti.</li>
+                <li><strong>Ablasyon bilimsel disiplin sağladı:</strong> Sığ ağda Residual’ı çıkarmanın en iyi genellemeyi verdiğini deneyle gördük.</li>
+                <li><strong>Gerçek dünya testi:</strong> Veri seti dışı 2024 İstanbul görüntülerinde güçlü genelleme ve sağlıklı güven kalibrasyonu.</li>
+              </ul>
             </div>
 
-            <!-- Ana Tahmin Kutusu -->
-            <div class="card-mint" id="demoResultBox" style="padding:16px 18px; display:flex; justify-content:space-between; align-items:center;">
+            <div class="card-soft" style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; margin-top:auto;">
               <div>
-                <div style="font-family:var(--mono); font-size:11px; color:var(--mint); font-weight:700; letter-spacing:0.06em;">MODEL TAHMİNİ</div>
-                <div id="demoPredTr" style="font-size:32px; font-weight:800; color:var(--ink); line-height:1.15; margin-top:2px;">Görüntü Yükleyin</div>
-                <div id="demoPredEn" style="font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:2px;">Dosya seçin veya hazır 13 bantlı test örneklerinden birini açın</div>
+                <div style="font-size:20px; font-weight:800; color:var(--accent);">Sıradaki Bölüm: Dino Atlas →</div>
+                <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">Sınıflandırmadan otomatik engel tespitine ve A* rota planlamaya.</div>
               </div>
-              <div style="text-align:right;">
-                <div id="demoConfNum" style="font-family:var(--mono); font-size:34px; font-weight:800; color:var(--mint); line-height:1;">—</div>
-                <div id="demoTruthBadge" style="margin-top:6px;"></div>
-              </div>
-            </div>
-
-            <!-- Top-5 Olasılık Çubukları -->
-            <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:9px;" id="demoTop5">
-              <div style="text-align:center; color:var(--subtle); font-size:13px;">Model çalıştığında ilk 5 sınıf olasılığı burada canlı görünecek.</div>
-            </div>
-
-            <!-- Alt Bilgi / Sunucu İpucu -->
-            <div class="card-soft" id="demoFooterNote" style="padding:9px 13px; font-size:12px; display:flex; justify-content:space-between; align-items:center;">
-              <span>Entropi (Belirsizlik): <strong id="demoEntropy">—</strong></span>
-              <span style="font-family:var(--mono); font-size:10.5px; color:var(--muted);">Gerçek PyTorch çıkarımı</span>
+              <img src="assets/dinolar/mint.png" alt="Dino Atlas" class="dino-badge" style="width:82px; height:82px;" />
             </div>
           </div>
         </div>
@@ -1624,11 +1581,91 @@
         </p>
       </section>
 
-      <!-- SLIDE 25: CANLI ROTA DEMOSU -->
-      <section class="slide" id="rota-demo" data-section="07 · Uygulama" data-title="Canlı Rota Demosu: Engel Maskesini İncele">
+      <!-- ========================================================= -->
+      <!-- SLIDE 25: CANLI DEMO 1 — EUROSAT MODELİ (YÜKLE & TAHMİN ET!)    -->
+      <!-- ========================================================= -->
+      <section class="slide" data-section="08 · Canlı Demolar" data-title="Canlı Demo: Görüntü Yükle ve Modeli Çalıştır">
         <div class="slide-head">
-          <span class="kicker">07 · UYGULAMA · CANLI ROTA DEMOSU</span>
-          <span class="slide-meta">10 SEÇİLMİŞ EUROSAT ÖRNEĞİ · 25 / 26</span>
+          <span class="kicker">08 · CANLI DEMO 1 · EUROSAT SINIFLANDIRMA</span>
+          <span class="slide-meta" id="demoServerBadge">● SUNUCU KONTROL EDİLİYOR... · 25 / 26</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:10px;">
+          <div>
+            <h2 class="slide-title" style="margin-bottom:2px;">Canlı Demo: Görüntü Yükle, Model Anında Sınıflandırsın</h2>
+            <p class="card-text"><strong>13-Bant <code>.tif</code></strong> yüklersen en iyi modelimiz <strong>13-Bant SE-CNN (%97,93)</strong>, <strong><code>.jpg/.png</code></strong> yüklersen <strong>RGB CNN (%97,15)</strong> arka planda çalışır.</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="ctrl-btn" id="btnPickFile" style="background:var(--accent); border-color:var(--accent); padding:7px 14px; font-size:12px;">📁 Görüntü Seç (.tif / .jpg / .png)</button>
+            <button type="button" class="ctrl-btn" id="btnRandomTest" style="background:var(--mint); border-color:var(--mint); padding:7px 14px; font-size:12px;">🎲 Rastgele 13-Bant Test</button>
+            <input type="file" id="demoFileInput" accept=".tif,.tiff,.jpg,.jpeg,.png" style="display:none;" />
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:18px; align-items:stretch;">
+          <!-- Sol: Sürükle-Bırak Yükleme Alanı + Önizleme -->
+          <div class="card" id="demoDropZone" style="padding:14px; gap:10px; justify-content:space-between; border:2px dashed var(--border); cursor:pointer; transition:border-color 0.15s, background 0.15s;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="card-title" id="demoFileName" style="margin:0;">Görüntü Yükleme Alanı</span>
+              <div id="demoViewToggle" style="display:none; gap:6px;">
+                <button type="button" class="ctrl-btn" id="btnViewRgb" style="padding:3px 9px; font-size:10.5px; background:var(--accent); border-color:var(--accent);">RGB</button>
+                <button type="button" class="ctrl-btn" id="btnViewNir" style="padding:3px 9px; font-size:10.5px; background:var(--lilac); border-color:var(--lilac);">NIR (B08)</button>
+              </div>
+            </div>
+
+            <div style="flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--soft); border-radius:12px; overflow:hidden; position:relative;">
+              <div id="demoPlaceholder" style="text-align:center; padding:24px; display:flex; flex-direction:column; align-items:center; gap:10px;">
+                <img src="assets/dinolar/mint.png" alt="Dino" class="dino-badge" style="width:110px; height:110px;" />
+                <div style="font-size:16px; font-weight:800; color:var(--ink);">Bir uydu görüntüsünü buraya sürükle veya tıkla</div>
+                <div style="font-size:12.5px; color:var(--muted);">Desteklenen formatlar: <strong>Sentinel-2 13-Bant (.tif)</strong> veya <strong>RGB (.jpg, .png)</strong></div>
+              </div>
+              <img id="demoPreviewImg" alt="Yüklenen Görüntü" style="display:none; width:100%; height:100%; object-fit:contain; image-rendering:pixelated;" />
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:11px; color:var(--muted);">
+              <span id="demoMetaLeft">Bekleniyor…</span>
+              <span id="demoMetaRight">http://localhost:8088</span>
+            </div>
+          </div>
+
+          <!-- Sağ: Canlı Model Tahmin Sonucu -->
+          <div class="card" style="padding:16px 18px; justify-content:space-between; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px;">
+              <span class="pill pill-lilac" id="demoModelPill">Model: Bekleniyor</span>
+              <span class="pill pill-mint" id="demoLatencyPill">— ms</span>
+            </div>
+
+            <!-- Ana Tahmin Kutusu -->
+            <div class="card-mint" id="demoResultBox" style="padding:16px 18px; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-family:var(--mono); font-size:11px; color:var(--mint); font-weight:700; letter-spacing:0.06em;">MODEL TAHMİNİ</div>
+                <div id="demoPredTr" style="font-size:32px; font-weight:800; color:var(--ink); line-height:1.15; margin-top:2px;">Görüntü Yükleyin</div>
+                <div id="demoPredEn" style="font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:2px;">Dosya seçin veya hazır 13 bantlı test örneklerinden birini açın</div>
+              </div>
+              <div style="text-align:right;">
+                <div id="demoConfNum" style="font-family:var(--mono); font-size:34px; font-weight:800; color:var(--mint); line-height:1;">—</div>
+                <div id="demoTruthBadge" style="margin-top:6px;"></div>
+              </div>
+            </div>
+
+            <!-- Top-5 Olasılık Çubukları -->
+            <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:9px;" id="demoTop5">
+              <div style="text-align:center; color:var(--subtle); font-size:13px;">Model çalıştığında ilk 5 sınıf olasılığı burada canlı görünecek.</div>
+            </div>
+
+            <!-- Alt Bilgi / Sunucu İpucu -->
+            <div class="card-soft" id="demoFooterNote" style="padding:9px 13px; font-size:12px; display:flex; justify-content:space-between; align-items:center;">
+              <span>Entropi (Belirsizlik): <strong id="demoEntropy">—</strong></span>
+              <span style="font-family:var(--mono); font-size:10.5px; color:var(--muted);">Gerçek PyTorch çıkarımı</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 26: CANLI DEMO 2 — DİNO ATLAS ROTA -->
+      <section class="slide" id="rota-demo" data-section="08 · Canlı Demolar" data-title="Canlı Rota Demosu: Engel Maskesini İncele">
+        <div class="slide-head">
+          <span class="kicker">08 · CANLI DEMO 2 · DİNO ATLAS ROTA DEMOSU</span>
+          <span class="slide-meta">10 SEÇİLMİŞ EUROSAT ÖRNEĞİ · 26 / 26</span>
         </div>
         <h2 class="slide-title">Otomatik Engelleri Gör, Rotayı Dene</h2>
         <p class="slide-lead">Kırmızı alanları model tahmin eder. A veya B değiştiğinde A* aynı engel haritasında yeni rota arar.</p>
@@ -1681,43 +1718,6 @@
               <p id="rota-kapsam" class="card-text"></p>
             </div>
             <p class="card-text" style="padding:0 4px;">Gösterim için seçilen bu karelerde ölçüm, uzman onayı olmayan kısmi görsel işaretlere dayanır. A* rotayı modelin tahmini maskesi üzerinde hesaplar.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- SLIDE 26: HATA MATRİSİ VE DİNOZORLU KAPANIŞ               -->
-      <!-- ========================================================= -->
-      <section class="slide" data-section="08 · Kapanış" data-title="En İyi Modelin Hata Matrisi ve Kapanış">
-        <div class="slide-head">
-          <span class="kicker">08 · KAPANIŞ · HATA MATRİSİ VE ÖZET</span>
-          <span class="slide-meta">13-BANT SE-CNN (%97,93) · 26 / 26</span>
-        </div>
-        <h2 class="slide-title">En İyi Modelin Karışıklık Matrisi ve Özet</h2>
-
-        <div class="grid-left-wide" style="align-items:stretch;">
-          <div class="hero-chart" style="padding:8px; background:var(--bg);">
-            <img src="assets/grafik_cm_en_iyi.png" alt="13-Bant SE-CNN Karışıklık Matrisi" />
-          </div>
-
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <div class="card accent-left-mint" style="gap:8px;">
-              <div class="card-title" style="color:var(--mint);">Temel Çıkarımlar</div>
-              <ul class="clean-list mint" style="gap:8px;">
-                <li><strong>81× küçük model, +34,86 puan:</strong> 6,46M MLP’den <strong>79,7K</strong> 13-Bant SE-CNN’e (<strong>2.644 / 2.700</strong> doğru; Orman 300/300, Deniz/Göl 299/300).</li>
-                <li><strong>Kızılötesi bantlar belirleyici:</strong> B12 (SWIR 2) ve B08 (NIR) tüm sınıflarda doğruluğu yukarı çekti.</li>
-                <li><strong>Ablasyon bilimsel disiplin sağladı:</strong> Sığ ağda Residual’ı çıkarmanın en iyi genellemeyi verdiğini deneyle gördük.</li>
-                <li><strong>Gerçek dünya testi:</strong> Veri seti dışı 2024 İstanbul görüntülerinde güçlü genelleme ve sağlıklı güven kalibrasyonu.</li>
-              </ul>
-            </div>
-
-            <div class="card-soft" style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; margin-top:auto;">
-              <div>
-                <div style="font-size:20px; font-weight:800; color:var(--accent);">Dinlediğiniz İçin Teşekkürler!</div>
-                <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">Sorularınız için hazırım.</div>
-              </div>
-              <img src="assets/dinolar/mint.png" alt="Dino Atlas" class="dino-badge" style="width:82px; height:82px;" />
-            </div>
           </div>
         </div>
       </section>
@@ -1914,7 +1914,7 @@
       }
     })();
 
-    // Slide 21: Canlı Demo İstemcisi (sunum/sunucu.py ile haberleşir)
+    // Slide 25: Canlı Demo İstemcisi (sunum/sunucu.py ile haberleşir)
     (function setupLiveDemo() {
       const API = (location.protocol === 'http:' || location.protocol === 'https:') ? '' : 'http://127.0.0.1:8088';
       const serverMessage = 'Sunum sunucusuna bağlanılamadı. Sunum klasöründeki başlatıcıyı çalıştırıp açılan sayfayı kullanın.';
@@ -1934,12 +1934,12 @@
         try {
           const r = await fetch(`${API}/api/durum`);
           if (r.ok) {
-            badge.textContent = '● CANLI MODEL SUNUCUSU BAĞLI · 21 / 26';
+            badge.textContent = '● CANLI MODEL SUNUCUSU BAĞLI · 25 / 26';
             badge.style.color = '#19876E';
             return true;
           }
         } catch (_) {}
-        badge.textContent = '○ SUNUCU KAPALI · SUNUM BAŞLATICISINI AÇIN · 21 / 26';
+        badge.textContent = '○ SUNUCU KAPALI · SUNUM BAŞLATICISINI AÇIN · 25 / 26';
         badge.style.color = '#B92967';
         return false;
       }
